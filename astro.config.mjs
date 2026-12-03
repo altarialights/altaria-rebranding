@@ -31,7 +31,7 @@ export default defineConfig({
     sitemap({
       filter(page) {
         const pathname = decodeURI(new URL(page).pathname).replace(/\/$/, '') || '/';
-        return sitemapPaths.has(pathname);
+        return sitemapPaths.has(pathname) || pathname === '/guias' || pathname.startsWith('/guias/');
       },
       serialize(item) {
         const url = new URL(item.url);

@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FloatingHeader from '../../components/hero/FloatingHeader.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import { createBreadcrumbSchema } from '../../lib/seo';
+import { guideServices, guidesIntro } from '../../data/guides';
+import '../../styles/guides.css';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const guides = (await getCollection('guias')).sort((a, b) => b.data.published.getTime() - a.data.published.getTime() || a.data.title.localeCompare(b.data.title, 'es'));
+const schema = [
+  createBreadcrumbSchema(site, [{ name: 'Guías', path: '/guias' }]),
+  {
+    '@type': 'CollectionPage',
+    '@id': new URL('/guias#pagina', site).href,
+    name: guidesIntro.heading,
+    url: new URL('/guias', site).href,
+    hasPart: guides.map((guide) => ({ '@type': 'Article', headline: guide.data.h1, url: new URL(`/guias/${guide.id}`, site).href })),
+  },
+];
+---
+<Base title={guidesIntro.title} description={guidesIntro.description} canonical="/guias" schema={schema}>
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Servicios', href: '/servicios' }, { label: 'Guías', href: '/guias' }]} cta={{ label: 'Contacto', href: '/contacto' }} />
+  <main class="guides" id="top">
+    <header class="guides__hero">
+      <p class="guides__eyebrow">{guidesIntro.eyebrow}</p>
+      <h1>{guidesIntro.heading}</h1>
+      <p class="guides__lead">{guidesIntro.lead}</p>
+    </header>
+    <ul class="guides__grid">
+      {guides.map((guide) => <li>
+        <a class="guide-card" href={`/guias/${guide.id}`}>
+          <span class="guide-card__tag">{guideServices[guide.data.service].label}</span>
+          <h2>{guide.data.h1}</h2>
+          <p>{guide.data.description}</p>
+          <span class="guide-card__more">Leer guía <span aria-hidden="true">→</span></span>
+        </a>
+      </li>)}
+    </ul>
+  </main>
+  <SiteFooter />
+</Base>
+
+<script>
+  import { initFloatingHeader } from '../../scripts/floating-header';
+  initFloatingHeader();
+</script>

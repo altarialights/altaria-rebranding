@@ -1,4 +1,5 @@
 ---
+import RelatedGuides from '../components/sections/RelatedGuides.astro';
 import FloatingHeader from '../components/hero/FloatingHeader.astro';
 import ServiceInterestTracker from '../components/contact/ServiceInterestTracker.astro';
 import MarketingIcon from '../components/marketing/MarketingIcon.astro';
@@ -315,6 +316,8 @@ const faqs = [
       </section>
     </div>
   </main>
+
+  <RelatedGuides services={['marketing', 'local']} />
 
   <SiteFooter anchorPrefix="/" />
 </Base>

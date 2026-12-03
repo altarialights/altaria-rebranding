@@ -1,4 +1,5 @@
 ---
+import RelatedGuides from '../components/sections/RelatedGuides.astro';
 import Base from '../layouts/Base.astro';
 import FloatingHeader from '../components/hero/FloatingHeader.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
@@ -8,6 +9,7 @@ import CardsCatalogModal from '../components/tarjetas/CardsCatalogModal.astro';
 import CardsArtworkModal from '../components/tarjetas/CardsArtworkModal.astro';
 import { CARDS_WHATSAPP_URL } from '../lib/contact/cards-whatsapp';
 import CardsInquiry from '../components/tarjetas/CardsInquiry.astro';
+import CardsRealWork from '../components/tarjetas/CardsRealWork.astro';
 import ProductIcon from '../components/tarjetas/ProductIcon.astro';
 import { featuredCardsCatalog as cardsCatalog } from '../data/cards-catalog';
 import '../styles/altaria-cards.css';
@@ -25,7 +27,7 @@ const steps = [
 ];
 ---
 <Base title="Tarjetas NFC para reseñas de Google, personalizadas | Altaria Cards" description="Tarjetas NFC + QR personalizadas para conseguir reseñas en Google con un toque. También llevan a tus redes, WhatsApp, reservas o carta digital. Diseña la tuya." canonical="/tarjetas-nfc-personalizadas" schema={schema}>
-  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Tipos de tarjeta', href: '#tipos-de-tarjeta' }]} cta={{ label: 'Cuéntanos tu idea', href: CARDS_WHATSAPP_URL }} />
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Tipos de tarjeta', href: '#tipos-de-tarjeta' }, { label: 'Hechas por nosotros', href: '#tarjetas-reales' }]} cta={{ label: 'Cuéntanos tu idea', href: CARDS_WHATSAPP_URL }} />
   <main class="ac-page" id="top">
     <CardsHero />
     <section class="ac-section ac-shell ac-types" id="tipos-de-tarjeta" aria-labelledby="types-title">
@@ -43,6 +45,7 @@ const steps = [
         </article>
       </div>
     </section>
+    <CardsRealWork />
     <section class="ac-process ac-shell" aria-labelledby="process-title">
       <div><p class="ac-eyebrow">Muy fácil, como debe ser</p><h2 id="process-title">Elige tu tarjeta. Hablemos de tu idea.</h2><p>Tú nos dices qué quieres que haga la tarjeta y nosotros la configuramos para ti. Sin complicaciones.</p><div class="ac-actions"><a class="ac-button" href="#comprar">Configurar mi tarjeta <span aria-hidden="true">→</span></a><a class="ac-button ac-button--soft" href={CARDS_WHATSAPP_URL}>Cuéntanos tu idea</a></div></div>
       <ol>{steps.map(([icon, title, description], index) => <li><div class="ac-process__icon"><span>{index + 1}</span><ProductIcon icon={icon} size={46} /></div><h3>{title}</h3><p>{description}</p></li>)}</ol>
@@ -50,6 +53,7 @@ const steps = [
     <CardsConfigurator />
     <CardsInquiry />
   </main>
+  <RelatedGuides services={['tarjetas']} />
   <SiteFooter />
   <CardsCatalogModal />
   <CardsArtworkModal />

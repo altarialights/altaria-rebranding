@@ -53,6 +53,10 @@ Estas no son preferencias de estilo. Romper cualquiera invalida el trabajo.
 2. **Cero datos inventados.** Ni métricas, ni testimonios, ni resultados, ni
    clientes además de De Zamorano. Si no hay dato verificable, la sección se
    resuelve cualitativamente. Esto ya está aplicado en el beat de sistema.
+   Excepción: las tarjetas reales de `src/data/real-cards.ts`, elegidas una
+   a una por el usuario. Solo negocios; los cargos públicos, con cara,
+   nombre, cargo, datos y QR pixelados en la propia imagen. Nada de famosos.
+   Fuera, a petición: Sahas Terps / Ryoky / All Terps Matter y El Hotelito.
 3. **No inventar el logo.** No existe todavía. El wordmark es HTML temporal
    con su hueco reservado en `FloatingHeader.astro` y en
    `public/brand/favicon.svg`.

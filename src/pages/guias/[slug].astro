@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FloatingHeader from '../../components/hero/FloatingHeader.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import { createBreadcrumbSchema, createFaqSchema } from '../../lib/seo';
+import { formatGuideDate, guideServices } from '../../data/guides';
+import '../../styles/guides.css';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guias');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide, all: guides } }));
+}
+
+const { guide, all } = Astro.props;
+const { Content } = await render(guide);
+const data = guide.data;
+const service = guideServices[data.service];
+const path = `/guias/${guide.id}`;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const related = data.related.map((id) => all.find((item) => item.id === id)).filter((item): item is (typeof all)[number] => Boolean(item));
+const faqs = data.faqs.map(({ q, a }) => ({ question: q, answer: a }));
+
+const schema = [
+  createBreadcrumbSchema(site, [{ name: 'Guías', path: '/guias' }, { name: data.h1, path }]),
+  {
+    '@type': 'Article',
+    '@id': new URL(`${path}#articulo`, site).href,
+    headline: data.h1,
+    description: data.description,
+    inLanguage: 'es-ES',
+    datePublished: data.published.toISOString(),
+    dateModified: (data.updated ?? data.published).toISOString(),
+    mainEntityOfPage: new URL(path, site).href,
+    author: { '@id': new URL('/#organization', site).href },
+    publisher: { '@id': new URL('/#organization', site).href },
+  },
+  ...(faqs.length ? [createFaqSchema(site, path, faqs)] : []),
+];
+---
+<Base title={data.title} description={data.description} canonical={path} type="article" schema={schema}>
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Guías', href: '/guias' }, { label: service.label, href: service.href }]} cta={{ label: 'Contacto', href: '/contacto' }} />
+  <main class="guides guide" id="top">
+    <nav class="guide__crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/guias">Guías</a></nav>
+    <header class="guide__header">
+      <p class="guides__eyebrow">{service.label}</p>
+      <h1>{data.h1}</h1>
+      <p class="guides__lead">{data.lead}</p>
+      <p class="guide__meta">Altaria Lights · <time datetime={(data.updated ?? data.published).toISOString()}>{data.updated ? 'Actualizada el ' : ''}{formatGuideDate(data.updated ?? data.published)}</time></p>
+    </header>
+    <div class="guide__layout">
+      <article class="guide__body"><Content /></article>
+      <aside class="guide__cta" aria-label="Servicio relacionado">
+        <p class="guide__cta-title">{service.ctaTitle}</p>
+        <p>{service.ctaText}</p>
+        <a class="guide__button" href={service.href}>{service.ctaLabel} <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+    {faqs.length > 0 && <section class="guide__faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      {faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+    </section>}
+    {related.length > 0 && <section class="guide__related" aria-labelledby="related-title">
+      <h2 id="related-title">Sigue leyendo</h2>
+      <ul class="guides__grid">
+        {related.map((item) => <li><a class="guide-card" href={`/guias/${item.id}`}><span class="guide-card__tag">{guideServices[item.data.service].label}</span><h3>{item.data.h1}</h3><span class="guide-card__more">Leer guía <span aria-hidden="true">→</span></span></a></li>)}
+      </ul>
+    </section>}
+  </main>
+  <SiteFooter />
+</Base>
+
+<script>
+  import { initFloatingHeader } from '../../scripts/floating-header';
+  initFloatingHeader();
+</script>
