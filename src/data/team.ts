@@ -21,10 +21,10 @@ export type TeamIcon = 'compass' | 'layout' | 'shield' | 'megaphone' | 'handshak
 
 export const team: readonly TeamMember[] = [
   { name: 'Martín', surname: 'Camarero', role: 'Fundador y CEO', photo: '/media/equipo/martin-camarero', icon: 'compass' },
-  { name: 'Marcos', role: 'Diseño y desarrollo frontend', icon: 'layout' },
-  { name: 'Diego', role: 'Arquitectura backend y ciberseguridad', icon: 'shield' },
-  { name: 'Daniel', role: 'Publicidad y marketing', icon: 'megaphone' },
-  { name: 'Guillermo', role: 'Atención al cliente, legal y dirección ejecutiva', icon: 'handshake' },
+  { name: 'Marcos', surname: 'Escudero', role: 'Diseño y desarrollo frontend', icon: 'layout' },
+  { name: 'Diego', surname: 'Ruano', role: 'Arquitectura backend y ciberseguridad', icon: 'shield' },
+  { name: 'Daniel', surname: 'Gámez', role: 'Publicidad y marketing', icon: 'megaphone' },
+  { name: 'Guillermo', surname: 'Zamorano', role: 'Atención al cliente, legal y dirección ejecutiva', icon: 'handshake' },
 ];
 
 export const founder = team[0];

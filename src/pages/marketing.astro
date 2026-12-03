@@ -36,6 +36,7 @@ const regularFromPrice = formatEuros(marketingPlans[0].price);
 const firstMonthPrice = formatEuros(launchPlan?.firstMonthPrice ?? launchPlan?.launchPrice ?? marketingPlans[0].price);
 const demoHref = createWhatsAppTextUrl('Hola, me gustaría pedir el reel de prueba gratis para mi negocio.');
 const mascotHref = createWhatsAppTextUrl('Hola, me interesa el pack de mascota para mi negocio. ¿Cómo empezamos?');
+const mascotMoreHref = createWhatsAppTextUrl('Hola, quiero hacer más cosas con mi mascota (vídeos, animaciones o más PNG). ¿Me preparáis una propuesta?');
 
 const processSteps = [
   { number: '01', asset: 1, title: 'Nos conocemos', description: 'Una llamada o un café. Nos cuentas qué vendes, a quién y qué quieres conseguir.' },
@@ -229,8 +230,10 @@ const faqs = [
 
         <article class="marketing-mascot" aria-labelledby="mascot-title">
           <figure class="marketing-mascot__art">
-            <img src="/media/marketing/mascota/nube-saluda-480.webp" srcset="/media/marketing/mascota/nube-saluda-480.webp 480w, /media/marketing/mascota/nube-saluda-800.webp 800w" sizes="(max-width: 699px) 60vw, 300px" width="480" height="405" alt="La Nube, la mascota de Altaria Lights, saludando con la mano" loading="lazy" decoding="async" />
-            <figcaption>La nuestra: la Nube que sale en nuestros reels.</figcaption>
+            <video class="marketing-mascot__video" data-mascot-video muted loop playsinline preload="none" width="480" height="480" poster="/media/marketing/mascota/nube-bucle-poster.webp" aria-label="Animación de la Nube, la mascota de Altaria Lights: saluda, se pone pajarita y medalla, se le cae el café, se enfada, se limpia, se pone gafas de sol, cambia de estilo (sticker, 3D, píxel, boceto, holográfico) y se transforma en cohete">
+              <source src="/media/marketing/mascota/nube-bucle.mp4" type="video/mp4" />
+            </video>
+            <figcaption>No es un dibujo quieto: se pone elegante, se mancha, se enfada, cambia de estilo y se transforma. Así vive la nuestra en los reels.</figcaption>
           </figure>
           <div class="marketing-mascot__copy">
             <p class="marketing-mascot__kicker">Mini pack · pago único</p>
@@ -239,6 +242,7 @@ const faqs = [
             <ul class="marketing-mascot__uses" aria-label="Dónde puedes usarla">{mascotPack.uses.map((use) => <li>{use}</li>)}</ul>
             <ul class="marketing-mascot__includes">{mascotPack.includes.map((item) => <li>{item}</li>)}</ul>
             <p class="marketing-mascot__limits">{mascotPack.limits}</p>
+            <p class="marketing-mascot__more"><span>{mascotPack.more}</span> <a href={mascotMoreHref} target="_blank" rel="noopener" data-marketing-cta="mascot-more">Pedir propuesta →</a></p>
           </div>
           <div class="marketing-mascot__buy">
             <p class="marketing-mascot__price"><strong>{formatEuros(mascotPack.price)}</strong><span>una sola vez</span></p>
@@ -342,6 +346,16 @@ const faqs = [
     video.addEventListener('play', () => reel.classList.add('is-playing'));
     video.addEventListener('ended', () => { reel.classList.remove('is-playing'); video.controls = false; });
   });
+
+  // Mascota: el bucle solo corre mientras se ve y nunca con movimiento
+  // reducido (entonces se queda el póster).
+  const mascot = document.querySelector<HTMLVideoElement>('[data-mascot-video]');
+  if (mascot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { mascot.preload = 'auto'; void mascot.play().catch(() => {}); }
+      else mascot.pause();
+    }, { rootMargin: '200px 0px' }).observe(mascot);
+  }
 
   // Precio de lanzamiento: la página es estática, así que el corte de fecha
   // se resuelve en el navegador. Pasado el plazo se oculta todo lo de
@@ -475,7 +489,7 @@ const faqs = [
 
   .marketing-mascot { display: grid; max-width: 1400px; margin: 30px auto 0; padding: clamp(22px, 2.4vw, 36px); grid-template-columns: minmax(180px, 300px) minmax(0, 1fr) auto; align-items: center; gap: clamp(18px, 3vw, 48px); border: 2px dashed rgba(20,113,206,.3); border-radius: 30px; background: linear-gradient(135deg, #f4faff, #e6f3fd); }
   .marketing-mascot__art { margin: 0; text-align: center; }
-  .marketing-mascot__art img { width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(15,60,110,.18)); }
+  .marketing-mascot__video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; background: #0f2c56; box-shadow: 0 22px 36px -28px rgba(15,60,110,.6), inset 0 0 0 1px rgba(20,113,206,.08); }
   .marketing-mascot__art figcaption { margin-top: 8px; font-size: 12px; color: #527597; }
   .marketing-mascot__kicker { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #1a6fbe; text-transform: uppercase; }
   .marketing-mascot h3 { margin-top: 8px; padding-top: .1em; font-family: var(--font-display); font-size: clamp(26px, 2.2vw, 38px); font-weight: 900; line-height: 1; color: #0b3268; text-transform: uppercase; }
@@ -486,6 +500,8 @@ const faqs = [
   .marketing-mascot__uses { display: flex; margin: 14px 0 0; padding: 0; flex-wrap: wrap; gap: 6px; list-style: none; }
   .marketing-mascot__uses li { padding: 6px 11px; border-radius: 999px; color: #0d4d8f; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,113,206,.18); font-size: 12px; font-weight: 700; }
   .marketing-mascot__limits { margin-top: 14px; font-size: 12px; line-height: 1.45; color: #718aa3; }
+  .marketing-mascot__more { margin-top: 12px; padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.45; color: #0d4d8f; background: #e3f1fd; box-shadow: inset 0 0 0 1px rgba(20,113,206,.16); }
+  .marketing-mascot__more a { font-weight: 800; color: #0b3268; white-space: nowrap; }
   .marketing-mascot__included { max-width: 22ch; padding: 8px 12px; border-radius: 14px; color: #7a4a00; background: #ffe7ad; font-size: 12.5px; font-weight: 700; line-height: 1.35; text-align: center; }
   .marketing-demo__terms { display: flex; margin: 14px 0 0; padding: 0; flex-wrap: wrap; gap: 6px; list-style: none; }
   .marketing-demo__terms li { padding: 5px 11px; border-radius: 999px; color: #6e4a10; background: rgba(255,255,255,.6); font-size: 12px; font-weight: 700; }

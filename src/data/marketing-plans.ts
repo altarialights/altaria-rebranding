@@ -95,7 +95,7 @@ export const marketingPlans: readonly MarketingPlan[] = [
 /** Paquete único, sin mensualidad. */
 export const mascotPack = {
   name: 'Tu mascota',
-  price: 50,
+  price: 60,
   tagline: 'Creamos el personaje de tu negocio. Es tuyo: úsalo en tus reels y en todo lo que quieras.',
   /** Dónde la puede usar el cliente. */
   uses: ['Reels y redes', 'Logo o cartel', 'Pegatinas', 'Carta y menús', 'Bolsas y envases', 'Camisetas'],
@@ -106,7 +106,8 @@ export const mascotPack = {
     'Archivos en PNG sin fondo, en alta resolución, y en vector para imprimir a cualquier tamaño',
     'Pago único: sin mensualidad ni permanencia',
   ],
-  limits: 'No incluye animación, rediseño de tu logo actual ni registro de marca. Poses o cambios extra se presupuestan aparte.',
+  limits: 'El pack no incluye vídeos ni animaciones, ni el rediseño de tu logo actual ni el registro de marca.',
+  more: 'La mascota es el principio, no el final. ¿Quieres vídeos con ella, animaciones o más PNG? Cuéntanos qué necesitas y te armamos la propuesta rápido.',
   includedNote: 'Incluida gratis en Impulso, Crecimiento y Partner.',
 } as const;
 

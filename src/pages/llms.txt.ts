@@ -30,7 +30,7 @@ No somos exclusivamente una agencia de marketing, una empresa de desarrollo web 
 
 - [Todos los servicios](${url('/servicios')}): visión completa de las soluciones digitales de Altaria Lights.
 - [Desarrollo web](${url('/desarrollo-web')}): experiencias web modernas orientadas a imagen, conversión, velocidad y facilidad de uso.
-- [Reels y redes sociales](${url('/marketing')}): reels y contenido mensual para redes sociales, con publicación y métricas. Cuatro paquetes mensuales con precio público (el primer mes de Esencial, 99 €), reel de prueba gratis (uno por negocio) y un pack único de mascota por 50 €, incluida en los paquetes desde Impulso.
+- [Reels y redes sociales](${url('/marketing')}): reels y contenido mensual para redes sociales, con publicación y métricas. Cuatro paquetes mensuales con precio público (el primer mes de Esencial, 99 €), reel de prueba gratis (uno por negocio) y un pack único de mascota por 60 €, incluida en los paquetes desde Impulso.
 - [Software a medida](${url('/software')}): herramientas y automatizaciones para organizar procesos, ahorrar tiempo, reducir errores y operar mejor.
 - [Branding](${url('/branding')}): identidades coherentes en entornos digitales y físicos.
 
