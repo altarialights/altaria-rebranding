@@ -571,10 +571,18 @@ const included = [
     position: relative;
     z-index: 3;
     display: grid;
+    /* minmax(0, …): sin esto la columna no baja del contenido más ancho y
+       a 320 px las secciones se salían de la pantalla. */
+    grid-template-columns: minmax(0, 1fr);
     width: min(1780px, calc(100% - 40px));
     margin: -42px auto 0;
     padding-bottom: 72px;
     gap: 28px;
+  }
+
+  .web-content > *,
+  .web-business-grid > * {
+    min-width: 0;
   }
 
   .web-hero-transition {
@@ -1004,7 +1012,7 @@ const included = [
     }
 
     .web-business-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

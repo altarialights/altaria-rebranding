@@ -156,8 +156,10 @@
   }
 }
 
-/* Móvil: el bloque usa casi todo el ancho y la nube, más ancha que la
-   pantalla, se lee como un banco de nubes (la sección recorta). */
+/* Móvil: la silueta de elipses, envolviendo un bloque alto y estrecho,
+   salía gigante (doble de alto que el texto) y tapaba la ilustración.
+   Aquí el texto va en una tarjeta blanca con esquinas redondeadas, que
+   crece exactamente lo que crece el texto. */
 @media (max-width: 699px) {
   :root body :is(
     .services-hero__cloud,
@@ -169,7 +171,24 @@
     .dz-hero__cloud
   ) {
     width: 100% !important;
-    margin-block: 72px 56px !important;
+    margin-block: 24px 28px !important;
+    margin-inline: 0 !important;
+    padding: 28px clamp(20px, 6vw, 28px) !important;
+    border-radius: 28px;
+    background: #fff !important;
+    box-shadow: 0 20px 40px -24px rgba(20, 80, 140, 0.45);
+  }
+
+  :root body :is(
+    .services-hero__cloud,
+    .web-hero__cloud,
+    .marketing-hero__cloud,
+    .software-hero__cloud,
+    .branding-hero__cloud,
+    .contact-hero__cloud,
+    .dz-hero__cloud
+  ) > svg {
+    display: none !important;
   }
 
   :root body :is(
@@ -183,9 +202,9 @@
   ) {
     width: auto !important;
     max-width: none !important;
-    padding-inline: clamp(8px, 4vw, 20px) !important;
   }
 
+  /* Mismo peso que la regla del titular de escritorio, para ganarle. */
   :root body :is(
     .services-hero__copy,
     .web-hero__copy,
@@ -194,7 +213,7 @@
     .branding-hero__copy,
     .contact-hero__copy,
     .dz-hero__copy
-  ) > * {
+  ) > :is(*, h1, h2) {
     max-width: none;
   }
 }
