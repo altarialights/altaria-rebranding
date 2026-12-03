@@ -28,20 +28,20 @@ export type LocalPage = {
   whatsappText: string;
 };
 
-const esencial = marketingPlans.find((plan) => plan.launchPrice);
-const fromPrice = formatEuros(esencial?.launchPrice ?? marketingPlans[0].price);
-const reelsPriceAnswer = esencial?.launchPrice
-  ? `El paquete Esencial cuesta ${fromPrice} al mes + IVA hasta el 31 de diciembre de 2026, y ${formatEuros(esencial.price)} después. El primer mes cuesta ${formatEuros(esencial.firstMonthPrice ?? esencial.launchPrice)}. Hay tres paquetes más, con todos los precios publicados en la página de reels.`
-  : `Desde ${fromPrice} al mes + IVA. Todos los precios están publicados en la página de reels.`;
+// Estos textos son estáticos y los indexa Google, así que no citan el
+// precio de lanzamiento (caduca): solo el primer mes, que no cambia.
+const esencial = marketingPlans[0];
+const firstMonth = formatEuros(esencial.firstMonthPrice ?? esencial.launchPrice ?? esencial.price);
+const reelsPriceAnswer = `Con el paquete Esencial, el primer mes cuesta ${firstMonth} + IVA y después pagas la cuota mensual del paquete. Hay ${marketingPlans.length} paquetes mensuales y un pack de mascota de pago único, con todos los precios publicados en la página de reels.`;
 
-export const reelsFromPrice = fromPrice;
+export const reelsFirstMonthPrice = firstMonth;
 
 export const localPages: readonly LocalPage[] = [
   {
     slug: 'marketing-y-diseno-web-avila',
     province: 'Ávila',
     metaTitle: 'Marketing, Reels y Diseño Web en Ávila | Altaria Lights',
-    metaDescription: `Estudio digital en ${businessBaseLabel}: reels para redes sociales, diseño web, software a medida y branding para negocios de la provincia de Ávila. Reels desde ${fromPrice}/mes.`,
+    metaDescription: `Estudio digital en ${businessBaseLabel}: reels para redes sociales, diseño web, software a medida y branding para negocios de la provincia de Ávila. Reels con el primer mes a ${firstMonth}.`,
     titleLines: ['Marketing', 'y diseño web', 'en Ávila.'],
     lead: `Hacemos los reels, la web y las herramientas de negocios de la provincia de Ávila. Estamos en ${businessBaseLabel} y vamos en persona a grabar y a reunirnos contigo.`,
     towns: ['Ávila', 'Navaluenga', 'El Tiemblo', 'Arenas de San Pedro'],
@@ -67,7 +67,7 @@ export const localPages: readonly LocalPage[] = [
     slug: 'marketing-y-diseno-web-toledo',
     province: 'Toledo',
     metaTitle: 'Marketing, Reels y Diseño Web en Toledo | Altaria Lights',
-    metaDescription: `Reels para redes sociales, diseño web, software a medida y branding para negocios de Toledo, Talavera, Torrijos, Escalona y Quismondo. Reels desde ${fromPrice}/mes.`,
+    metaDescription: `Reels para redes sociales, diseño web, software a medida y branding para negocios de Toledo, Talavera, Torrijos, Escalona y Quismondo. Reels con el primer mes a ${firstMonth}.`,
     titleLines: ['Marketing', 'y diseño web', 'en Toledo.'],
     lead: 'Hacemos los reels, la web y las herramientas de negocios de la provincia de Toledo. Nos movemos por la provincia para grabar y para reunirnos contigo en tu negocio.',
     towns: ['Toledo', 'Talavera de la Reina', 'Torrijos', 'Escalona', 'Quismondo'],
@@ -92,7 +92,7 @@ export const localPages: readonly LocalPage[] = [
 ];
 
 export const localServices = [
-  { title: 'Reels y redes sociales', detail: `Hacemos, publicamos y medimos tu contenido cada mes. Desde ${fromPrice}/mes + IVA.`, href: '/marketing', icon: 'video' },
+  { title: 'Reels y redes sociales', detail: `Hacemos, publicamos y medimos tu contenido cada mes. Primer mes a ${firstMonth} + IVA.`, href: '/marketing', icon: 'video' },
   { title: 'Diseño web', detail: 'Webs rápidas, pensadas para el móvil y para que te encuentren en tu zona.', href: '/desarrollo-web', icon: 'web' },
   { title: 'Software a medida', detail: 'Reservas, pedidos, avisos y tareas repetidas, automatizados.', href: '/software', icon: 'code' },
   { title: 'Branding', detail: 'Logotipo, colores y tipografías para que tu negocio se reconozca.', href: '/branding', icon: 'brand' },

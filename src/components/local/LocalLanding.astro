@@ -4,7 +4,7 @@ import SiteFooter from '../sections/SiteFooter.astro';
 import Base from '../../layouts/Base.astro';
 import { business, businessBaseLabel } from '../../data/business';
 import { deZamoranoDeliverables, deZamoranoTestimonial, deliverableIconPath } from '../../data/de-zamorano';
-import { localPages, localReasons, localServices, reelsFromPrice, type LocalPage } from '../../data/local-pages';
+import { localPages, localReasons, localServices, reelsFirstMonthPrice, type LocalPage } from '../../data/local-pages';
 import { marketingReels } from '../../data/marketing-reels';
 import { fullName, team } from '../../data/team';
 import { createWhatsAppTextUrl } from '../../lib/contact/service-interests';
@@ -204,7 +204,7 @@ const marqueeServices = ['Reels', 'Diseño web', 'SEO local', 'Reservas online',
               <span class="lp-tile__text">{service.detail}</span>
               <span class="lp-tile__more">Ver {service.title.toLowerCase()} <i aria-hidden="true">→</i></span>
 
-              {service.icon === 'video' && <span class="lp-tile__price">desde <b>{reelsFromPrice}</b>/mes</span>}
+              {service.icon === 'video' && <span class="lp-tile__price">primer mes <b>{reelsFirstMonthPrice}</b></span>}
               <span class="lp-tile__art" aria-hidden="true">
                 {service.icon === 'video' && (
                   <span class="lp-fan">

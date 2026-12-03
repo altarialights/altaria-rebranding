@@ -10,7 +10,7 @@ import { marketingReels } from '../data/marketing-reels';
 import { createWhatsAppTextUrl } from '../lib/contact/service-interests';
 
 const contactHref = '/contacto?interes=marketing';
-const seoDescription = 'Reels y contenido para redes sociales para negocios de Ávila y Toledo: los hacemos, los publicamos y medimos resultados cada mes. Primer mes a 99 € y después desde 149 €/mes + IVA. Tú solo dices sí o no a cada reel.';
+const seoDescription = 'Reels y contenido para redes sociales para negocios de Ávila y Toledo: los hacemos, los publicamos y medimos resultados cada mes. Primer mes a 99 € + IVA. Tú solo dices sí o no a cada reel.';
 const serviceSchema = createServiceSchema(
   Astro.site ?? new URL(Astro.url.origin),
   '/marketing',
@@ -32,6 +32,7 @@ const planWhatsAppHref = (planName: string) =>
 
 const launchPlan = marketingPlans.find((plan) => plan.launchPrice);
 const fromPrice = formatEuros(launchPlan?.launchPrice ?? marketingPlans[0].price);
+const regularFromPrice = formatEuros(marketingPlans[0].price);
 const firstMonthPrice = formatEuros(launchPlan?.firstMonthPrice ?? launchPlan?.launchPrice ?? marketingPlans[0].price);
 const demoHref = createWhatsAppTextUrl('Hola, me gustaría pedir el reel de prueba gratis para mi negocio.');
 const mascotHref = createWhatsAppTextUrl('Hola, me interesa el pack de mascota para mi negocio. ¿Cómo empezamos?');
@@ -125,7 +126,7 @@ const faqs = [
               </a>
               <a class="marketing-link" href="#reel-prueba" data-marketing-cta="hero-demo">Reel de prueba gratis</a>
             </div>
-            <p class="marketing-hero__from">Primer mes a <strong>{firstMonthPrice}</strong>. Después, desde <span class="nowrap">{fromPrice}/mes</span>.</p>
+            <p class="marketing-hero__from">Primer mes a <strong>{firstMonthPrice}</strong>. Después, desde <span class="nowrap" data-launch-only>{fromPrice}/mes</span><span class="nowrap" data-launch-after hidden>{regularFromPrice}/mes</span>.</p>
           </div>
         </div>
 
@@ -195,7 +196,7 @@ const faqs = [
 
         <p class="marketing-plans__launch" data-launch-only>
           <span aria-hidden="true">★</span>
-          <span><strong>Precio de lanzamiento hasta el 31 de diciembre.</strong> Desde el 1 de enero, el paquete Esencial pasa a {formatEuros(249)}/mes.<span class="marketing-plans__countdown" data-launch-countdown></span></span>
+          <span><strong>Precio de lanzamiento hasta el 31 de diciembre.</strong> Desde el 1 de enero, el paquete Esencial pasa a {regularFromPrice}/mes.<span class="marketing-plans__countdown" data-launch-countdown></span></span>
         </p>
 
         <div class="marketing-plans__grid">
@@ -344,14 +345,15 @@ const faqs = [
 
   // Precio de lanzamiento: la página es estática, así que el corte de fecha
   // se resuelve en el navegador. Pasado el plazo se oculta todo lo de
-  // lanzamiento y aparece el precio normal.
+  // lanzamiento y aparece el precio normal, también fuera de la tabla
+  // (la línea de precio del hero).
   const plans = document.querySelector<HTMLElement>('[data-launch-ends]');
   const launchEnds = plans ? Date.parse(plans.dataset.launchEnds ?? '') : NaN;
   if (plans && Number.isFinite(launchEnds)) {
     const remaining = launchEnds - Date.now();
     if (remaining <= 0) {
-      plans.querySelectorAll<HTMLElement>('[data-launch-only]').forEach((el) => { el.hidden = true; });
-      plans.querySelectorAll<HTMLElement>('[data-launch-after]').forEach((el) => { el.hidden = false; });
+      document.querySelectorAll<HTMLElement>('[data-launch-only]').forEach((el) => { el.hidden = true; });
+      document.querySelectorAll<HTMLElement>('[data-launch-after]').forEach((el) => { el.hidden = false; });
     } else {
       const days = Math.ceil(remaining / 86_400_000);
       const countdown = plans.querySelector<HTMLElement>('[data-launch-countdown]');
