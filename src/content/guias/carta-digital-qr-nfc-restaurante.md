@@ -1,5 +1,5 @@
 ---
-title: "Carta digital con QR y NFC para restaurantes y bares: cómo montarla bien"
+title: "Carta digital QR y NFC para restaurantes | Altaria Lights"
 description: "Cómo poner la carta de tu bar o restaurante en el móvil del cliente con un QR o una tarjeta NFC: qué enlazar, dónde colocarla y errores que conviene evitar."
 h1: "Carta digital con QR y NFC para tu bar o restaurante"
 lead: "La carta digital ya no es una solución de emergencia: es la forma más cómoda de tener la carta siempre actualizada, en varios idiomas y sin reimprimir cada vez que cambia un precio. La clave está en cómo llega al móvil del cliente."

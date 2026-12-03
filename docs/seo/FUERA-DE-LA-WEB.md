@@ -54,9 +54,21 @@ Marca cada una al terminar y **añade la URL del perfil a `profiles` en
   de Google e **importar desde Search Console**. Confirmar que el sitemap
   está enviado. Mirar cada mes el informe *AI Performance*, que dice cuándo
   nos cita Copilot. La web ya avisa a Bing sola de cada cambio (IndexNow).
-- [ ] **Bing Places** (bingplaces.com): importar desde Google Business.
+- [x] **Bing Webmaster Tools** (3/12/2026): la web ya estaba dada de alta;
+  sitemap reenviado (32 URLs) e IndexNow enviado.
+- [ ] **Bing Places**: creada a mano el 3/12/2026 (la importación desde
+  Google no funciona con fichas sin dirección pública). Categorías: Agencia
+  de marketing + Diseñador web, Diseñador gráfico, Desarrollo de software.
+  **Falta:** meter el PIN que llega por correo postal (5–6 días laborables)
+  y, ya verificada, editar Detalles básicos → Áreas de servicios «Sí»
+  (Ávila y Toledo) para que no se muestre la dirección, correo
+  electrónico, la descripción larga de abajo, Instagram y TikTok, y
+  horario. Después, añadir la URL de la ficha a `profiles`.
 - [ ] **Apple Business Connect** (businessconnect.apple.com): para Apple
-  Maps y Siri.
+  Maps y Siri. Hay Apple ID (altarialights@gmail.com), pero Apple exige un
+  documento con nombre y dirección (NIF, alta censal o factura). **En pausa
+  hasta el alta como autónomo**; con el modelo 036/037 o el certificado de
+  situación censal se termina en 10 minutos.
 - [ ] **Google Business Profile**, revisar:
   - categoría principal «Diseñador de sitios web» o «Agencia de marketing»,
     y las demás como secundarias;
@@ -68,9 +80,15 @@ Marca cada una al terminar y **añade la URL del perfil a `profiles` en
 
 ### Directorios que las IAs leen (3 h)
 
+Estado a 3/12/2026: **todo pendiente**. Trustlocal exige NIF/CIF; esperar
+al alta como autónomo. Sortlist se queda en el último paso (casilla de
+autoridad + verificación de Cloudflare + crear perfil), sin NIF.
+
 - [ ] **Trustlocal.es**: domina «diseño web Ávila» y «diseño web Toledo».
+  Pide NIF/CIF: tras el alta.
 - [ ] **proveedores.com**: aparece en Toledo y en tarjetas NFC.
-- [ ] **Sortlist.es**: agencias en Ávila y Toledo (perfil gratis).
+- [ ] **Sortlist.es**: agencias en Ávila y Toledo (perfil gratis). No pide
+  NIF; sortlist.es/join → «Soy agencia».
 - [ ] **Clutch.co** y **GoodFirms**: directorios de agencias.
 - [ ] **Cylex** y **QDQ**: ficha básica gratis, para coherencia de datos.
 - [ ] **Trustpilot**: muy citado cuando alguien pregunta por tarjetas NFC.

@@ -55,7 +55,7 @@ for (const item of all) {
   // Longitudes que se ven en Google.
   if (title.length > 70) warnings.push(`${id}: el título tiene ${title.length} caracteres; Google corta hacia los 60.`);
   if (description.length < 110) warnings.push(`${id}: la descripción tiene ${description.length} caracteres; mejor 140–165.`);
-  if (!/altaria/i.test(title) && title.length < 50) warnings.push(`${id}: el título no lleva la marca y tiene hueco para «| Altaria Lights».`);
+  if (!/altaria/i.test(title) && title.length <= 43) warnings.push(`${id}: el título no lleva la marca y tiene hueco para «| Altaria Lights».`);
 
   // Duplicados: dos páginas peleando por lo mismo.
   for (const key of [title.toLowerCase(), h1.toLowerCase()]) {

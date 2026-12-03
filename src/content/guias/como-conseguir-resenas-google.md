@@ -1,5 +1,5 @@
 ---
-title: "Cómo conseguir más reseñas en Google para tu negocio (sin saltarte las normas)"
+title: "Cómo conseguir más reseñas en Google | Altaria Lights"
 description: "Guía práctica para pedir reseñas en Google: dónde está tu enlace, cuándo pedirlas, cómo responderlas y qué prácticas prohíbe Google."
 h1: "Cómo conseguir más reseñas en Google para tu negocio"
 lead: "Las reseñas son lo primero que mira alguien que te busca en Google Maps. La buena noticia: la mayoría de clientes satisfechos dejaría una si se lo pusieras fácil. Esta guía va de eso, de ponérselo fácil, sin trucos que Google castiga."

@@ -1,5 +1,5 @@
 ---
-title: "Reels para negocios locales: cuántos publicar, qué grabar y cuánto cuesta externalizarlos"
+title: "Reels para negocios locales: cuántos y qué grabar"
 description: "Guía de reels para bares, comercios y servicios: qué contenido funciona en un negocio local, con qué frecuencia publicar y precios reales de externalizarlo."
 h1: "Reels para tu negocio local: qué publicar y cuánto cuesta"
 lead: "Casi todos los negocios saben que deberían publicar reels. Casi ninguno tiene tiempo de pensarlos, grabarlos, editarlos y subirlos cada semana. Aquí va lo que funciona en un negocio local y qué opciones hay para no tener que hacerlo tú."

@@ -1,5 +1,5 @@
 ---
-title: "Tarjeta de contacto VCF: guarda tu contacto con un toque (iPhone y Android)"
+title: "Tarjeta de contacto VCF para iPhone y Android"
 description: "Qué es un archivo VCF o vCard, cómo funciona una tarjeta de contacto NFC + QR y qué ve tu cliente al guardarte en iPhone y en Android."
 h1: "Tarjeta de contacto VCF: que te guarden en el móvil con un toque"
 lead: "Dictar un teléfono, deletrear un correo, buscar la tarjeta de papel en la cartera una semana después… Un archivo VCF resuelve todo eso: el cliente acerca el móvil y tu ficha completa queda guardada en su agenda. Te explicamos cómo funciona y qué pasa en cada teléfono."

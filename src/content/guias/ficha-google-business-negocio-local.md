@@ -1,10 +1,11 @@
 ---
-title: "Cómo aparecer en Google Maps: guía de la ficha de Google Business para negocios locales"
+title: "Cómo aparecer en Google Maps con tu ficha | Altaria Lights"
 description: "Qué hace falta para que tu negocio salga en Google Maps y en las búsquedas «cerca de mí»: categorías, horarios, fotos, reseñas, web y coherencia de datos."
 h1: "Cómo aparecer en Google Maps con tu ficha de Google Business"
 lead: "Para un negocio local, la ficha de Google es a menudo más importante que la propia web: es lo que aparece en el mapa, con tu teléfono, tus horarios y tus reseñas. Esto es lo que revisamos siempre para que funcione."
 service: local
 published: 2026-12-03
+updated: 2026-12-03
 faqs:
   - q: "¿Cuánto cuesta tener una ficha de Google Business?"
     a: "Nada. Crear y mantener el Perfil de Empresa de Google es gratuito. Lo que cuesta es el tiempo de cuidarla: fotos, publicaciones y respuestas a reseñas."
@@ -22,7 +23,7 @@ related:
 
 ## Cómo decide Google a quién enseñar en el mapa
 
-Google explica que ordena los resultados locales por tres factores:
+[Google explica en su ayuda](https://support.google.com/business/answer/7091?hl=es) que ordena los resultados locales por tres factores:
 
 - **Relevancia**: lo bien que tu ficha encaja con lo que se busca.
 - **Distancia**: lo cerca que estás de quien busca o del lugar buscado.
@@ -60,6 +61,21 @@ La ficha permite publicar novedades, ofertas y eventos. No hace falta hacerlo ca
 ## 6. Una web que respalde la ficha
 
 La ficha enlaza a tu web, y Google la usa para entender mejor qué haces y dónde. Una web rápida, que diga claramente tus servicios y **los municipios donde trabajas**, refuerza la relevancia de la ficha y además posiciona búsquedas que la ficha sola no cubre.
+
+## 7. Preguntas y respuestas
+
+En la ficha, cualquiera puede preguntar («¿tenéis terraza?», «¿se puede ir con perro?»). Respóndelas tú, y si hay preguntas que te hacen mucho por teléfono, contéstalas también en tu web. Es información que Google y su IA usan para recomendar sitios: lo contamos en la noticia sobre [«Pregunta a Maps»](/actualidad/google-maps-pregunta-a-maps-gemini-espana).
+
+## Cómo saber si está funcionando
+
+Desde el panel de tu ficha puedes ver el **rendimiento**: cuántas personas la han visto, con qué búsquedas te han encontrado, y cuántas han llamado, pedido indicaciones para llegar o entrado en tu web. Míralo una vez al mes y fíjate en dos cosas:
+
+- **Las búsquedas que te traen.** Si nadie te encuentra por lo que más vendes, revisa categoría, servicios y descripción.
+- **Las acciones.** Si te ven mucho pero nadie llama ni pide cómo llegar, el problema suele estar en las fotos, las reseñas o el horario.
+
+## No solo Google: Bing y Apple
+
+ChatGPT y Copilot usan Bing para buscar, y los iPhone usan Apple Maps. Merece la pena tener la ficha también en **Bing Places** (se puede importar desde Google) y en **Apple Business Connect**, con los mismos datos exactos.
 
 ## Negocios sin local: zona de servicio
 
