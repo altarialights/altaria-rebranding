@@ -3,6 +3,7 @@
   "crons": [{ "path": "/api/reuniones/recuperar", "schedule": "0 6 * * *" }],
   "redirects": [
     { "source": "/tarjetas-rese%C3%B1as-google", "destination": "/tarjetas-nfc-personalizadas", "permanent": true },
-    { "source": "/tarjetas-resenas-google", "destination": "/tarjetas-nfc-personalizadas", "permanent": true }
+    { "source": "/tarjetas-resenas-google", "destination": "/tarjetas-nfc-personalizadas", "permanent": true },
+    { "source": "/terminos-condiciones", "destination": "/condiciones-de-compra", "permanent": true }
   ]
 }
