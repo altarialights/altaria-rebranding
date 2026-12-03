@@ -8,7 +8,7 @@ export const guideServices: Record<GuideService, { label: string; ctaTitle: stri
   tarjetas: {
     label: 'Tarjetas NFC + QR',
     ctaTitle: 'Tu tarjeta NFC + QR, diseñada y configurada',
-    ctaText: 'Reseñas, contacto VCF, carta, WhatsApp o tu producto. Desde 15 € la unidad, IVA incluido.',
+    ctaText: 'Reseñas, contacto VCF, carta, WhatsApp o tu producto. Cuéntanos tu idea y te pasamos presupuesto sin compromiso.',
     ctaLabel: 'Ver Altaria Cards',
     href: '/tarjetas-nfc-personalizadas',
   },

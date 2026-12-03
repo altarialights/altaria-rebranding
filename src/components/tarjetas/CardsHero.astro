@@ -1,5 +1,4 @@
 ---
-import { CARDS_WHATSAPP_URL } from '../../lib/contact/cards-whatsapp';
 import ProductIcon from './ProductIcon.astro';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
@@ -22,8 +21,8 @@ const benefits = home ? [
       <Heading id={home ? 'altaria-cards-title' : 'cards-title'}>Tarjetas NFC personalizadas</Heading>
       <p class="ac-lead">Conecta con tus clientes de la forma más simple. Nuestras tarjetas NFC + QR pueden llevar a tus reseñas, redes sociales, WhatsApp, tu web, reservas, cartas digitales y mucho más. Tú decides.</p>
       <div class="ac-actions">
-        <a class="ac-button" href={home ? base : CARDS_WHATSAPP_URL}>{home ? 'Ver tarjetas' : 'Cuéntanos tu idea'}<ProductIcon icon="arrow" size={20} /></a>
-        <a class="ac-button ac-button--soft" href={home ? CARDS_WHATSAPP_URL : '#tipos-de-tarjeta'}>{home ? 'Cuéntanos tu idea' : 'Ver opciones'}</a>
+        <a class="ac-button" href={home ? base : '#pedir'}>{home ? 'Ver tarjetas' : 'Pide la tuya'}<ProductIcon icon="arrow" size={20} /></a>
+        <a class="ac-button ac-button--soft" href={home ? `${base}#pedir` : '#tarjetas-reales'}>{home ? 'Cuéntanos tu idea' : 'Ver tarjetas reales'}</a>
       </div>
     </div>
     <figure class="ac-hero__art">

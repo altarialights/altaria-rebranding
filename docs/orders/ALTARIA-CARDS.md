@@ -1,4 +1,9 @@
 > Estado actualizado 2026-10-02: el usuario autoriz? omitir TEST y aplicar 004 y 005
+
+> **Obsoleto desde diciembre de 2026.** Ya no hay pago online ni configurador: la página
+> recoge un brief que se envía por WhatsApp (`CardsBrief.astro`, `src/data/cards-brief.ts`)
+> y **la tarifa de tarjetas no se publica**: es el producto gancho y el presupuesto se da
+> por WhatsApp. Lo que sigue describe el flujo con Stripe retirado.
 > en producci?n (`altaria-digital-index-altarialights.aws-eu-west-1.turso.io`).
 > Ambas se confirmaron en una transacci?n; copia privada de las 8 tablas en
 > `review/migrations-production/2026-10-02T12-44-51.574Z-before.json` (no versionada).

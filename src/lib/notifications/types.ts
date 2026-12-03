@@ -5,8 +5,7 @@ import type {
 } from '../assessment/types';
 
 export const NEW_ASSESSMENT_NOTIFICATION = 'new_assessment' as const;
-export const PAID_CARD_ORDER_NOTIFICATION = 'paid_card_order' as const;
-export type NotificationType = typeof NEW_ASSESSMENT_NOTIFICATION | typeof PAID_CARD_ORDER_NOTIFICATION | 'meeting_booked';
+export type NotificationType = typeof NEW_ASSESSMENT_NOTIFICATION | 'meeting_booked';
 
 export interface NewAssessmentNotificationInput {
   lead: LeadInput;

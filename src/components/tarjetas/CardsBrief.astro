@@ -1,0 +1,104 @@
+---
+import ProductIcon from './ProductIcon.astro';
+import { CARDS_WHATSAPP_URL } from '../../lib/contact/cards-whatsapp';
+import { briefArtwork, briefQuantities, briefSteps, briefStyles, briefUses } from '../../data/cards-brief';
+---
+<section class="ac-brief" id="pedir" aria-labelledby="brief-title">
+  <div class="ac-shell">
+    <header class="ac-brief__head">
+      <p class="ac-eyebrow">Pide tu tarjeta en 2 minutos</p>
+      <h2 id="brief-title">Cuéntanos tu idea.</h2>
+      <p>Cuatro preguntas rápidas y te llega todo redactado a WhatsApp. Cuanto más nos cuentes de tu negocio y de cómo te imaginas la tarjeta, mejor te la vamos a proponer.</p>
+    </header>
+
+    <form class="ac-brief__layout" data-cards-brief novalidate>
+      <div class="ac-brief__panel">
+        <div class="ac-brief__progress" aria-hidden="true"><span data-brief-bar></span></div>
+        <ol class="ac-brief__dots" aria-label="Pasos">
+          {briefSteps.map((step, index) => <li><button type="button" data-brief-goto={index} aria-current={index === 0 ? 'step' : undefined}><span>{index + 1}</span><em>{['Uso', 'Negocio', 'Estética', 'Cantidad'][index]}</em></button></li>)}
+        </ol>
+
+        <fieldset class="ac-brief__step" data-brief-step="0">
+          <legend>{briefSteps[0].title}</legend>
+          <p class="ac-brief__intro">{briefSteps[0].intro}</p>
+          <div class="ac-chips ac-chips--uses">
+            {briefUses.map((use) => <label class="ac-chip ac-chip--card"><input type="checkbox" name="uses" value={use.id} /><span class="ac-chip__icon"><ProductIcon icon={use.icon} size={24} /></span><span class="ac-chip__text"><strong>{use.label}</strong>{use.hint && <small>{use.hint}</small>}</span><span class="ac-chip__tick" aria-hidden="true"></span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset class="ac-brief__step" data-brief-step="1">
+          <legend>{briefSteps[1].title}</legend>
+          <p class="ac-brief__intro">{briefSteps[1].intro}</p>
+          <div class="ac-brief__fields">
+            <label>Nombre del negocio<input name="business" autocomplete="organization" maxlength="80" placeholder="Bar El Cruce" /></label>
+            <label>¿A qué os dedicáis?<input name="sector" maxlength="80" placeholder="Bar de tapas, peluquería, bodega…" /></label>
+            <label>Localidad<input name="locality" autocomplete="address-level2" maxlength="60" placeholder="Navaluenga" /></label>
+            <label>Web o Instagram <span class="ac-brief__optional">(si tienes)</span><input name="reference" maxlength="120" placeholder="@tunegocio o tuweb.com" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ac-brief__step" data-brief-step="2">
+          <legend>{briefSteps[2].title}</legend>
+          <p class="ac-brief__intro">{briefSteps[2].intro}</p>
+          <p class="ac-brief__label">Estilo <span class="ac-brief__optional">(elige los que quieras)</span></p>
+          <div class="ac-chips">
+            {briefStyles.map((style) => <label class="ac-chip"><input type="checkbox" name="styles" value={style.id} /><ProductIcon icon={style.icon} size={18} /><span>{style.label}</span></label>)}
+          </div>
+          <div class="ac-brief__fields ac-brief__fields--one">
+            <label>Colores <span class="ac-brief__optional">(los de tu marca o los que te gusten)</span><input name="colors" maxlength="80" placeholder="Azul marino y blanco" /></label>
+          </div>
+          <p class="ac-brief__label">¿Qué tienes ya?</p>
+          <div class="ac-chips ac-chips--artwork">
+            {briefArtwork.map((option, index) => <label class="ac-chip ac-chip--card"><input type="radio" name="artwork" value={option.id} checked={index === 0} /><span class="ac-chip__text"><strong>{option.label}</strong><small>{option.hint}</small></span><span class="ac-chip__tick" aria-hidden="true"></span></label>)}
+          </div>
+          <div class="ac-brief__fields ac-brief__fields--one">
+            <label>Tu idea, con tus palabras <span class="ac-brief__optional">(opcional)</span><textarea name="idea" rows="3" maxlength="900" placeholder="Algo sencillo para la barra, con el logo en grande y que invite a dejar reseña…"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ac-brief__step" data-brief-step="3">
+          <legend>{briefSteps[3].title}</legend>
+          <p class="ac-brief__intro">{briefSteps[3].intro}</p>
+          <div class="ac-chips ac-chips--qty">
+            {briefQuantities.map((qty) => <label class="ac-chip ac-chip--qty"><input type="radio" name="quantity" value={qty} checked={qty === 5} /><span>{qty}</span></label>)}
+            <label class="ac-chip ac-chip--qty ac-chip--custom"><input type="radio" name="quantity" value="custom" /><span>Otra</span></label>
+          </div>
+          <div class="ac-brief__fields" data-brief-custom hidden>
+            <label>¿Cuántas exactamente?<input name="customQuantity" type="number" inputmode="numeric" min="1" max="500" value="30" /></label>
+          </div>
+          <div class="ac-brief__fields ac-brief__fields--one">
+            <label>Tu nombre<input name="name" autocomplete="given-name" maxlength="60" placeholder="Para saber con quién hablamos" data-brief-name /></label>
+          </div>
+          <p class="ac-brief__error" data-brief-error role="alert" hidden>Dinos tu nombre para saber con quién hablamos.</p>
+        </fieldset>
+
+        <div class="ac-brief__nav">
+          <button type="button" class="ac-button ac-button--soft" data-brief-prev>← Atrás</button>
+          <button type="button" class="ac-button" data-brief-next>Siguiente <ProductIcon icon="arrow" size={20} /></button>
+          <a class="ac-button ac-button--whatsapp" href={CARDS_WHATSAPP_URL} target="_blank" rel="noopener" data-brief-send>Enviar por WhatsApp <ProductIcon icon="chat" size={20} /></a>
+        </div>
+      </div>
+
+      <aside class="ac-brief__summary" aria-label="Resumen de tu tarjeta">
+        <div class="ac-brief__card" aria-hidden="true">
+          <span class="ac-brief__card-nfc"><ProductIcon icon="tap" size={22} /></span>
+          <span class="ac-brief__card-name" data-brief-card-name>Tu negocio</span>
+          <span class="ac-brief__card-use" data-brief-card-use>Tu tarjeta NFC + QR</span>
+          <span class="ac-brief__card-qr"></span>
+        </div>
+        <dl class="ac-brief__facts">
+          <div><dt>Para</dt><dd data-brief-sum="uses">Por elegir</dd></div>
+          <div><dt>Negocio</dt><dd data-brief-sum="business">—</dd></div>
+          <div><dt>Estilo</dt><dd data-brief-sum="styles">Abierto a propuestas</dd></div>
+          <div><dt>Cantidad</dt><dd data-brief-sum="quantity">5 tarjetas</dd></div>
+        </dl>
+        <p class="ac-brief__quote"><ProductIcon icon="chat" size={20} /><span>Te pasamos el presupuesto por WhatsApp, sin compromiso.</span></p>
+        <details class="ac-brief__preview">
+          <summary>Ver el mensaje que se enviará</summary>
+          <pre data-brief-preview></pre>
+        </details>
+        <p class="ac-brief__privacy">No guardamos nada en la web: el mensaje solo sale cuando tú lo envías desde tu WhatsApp.</p>
+      </aside>
+    </form>
+  </div>
+</section>

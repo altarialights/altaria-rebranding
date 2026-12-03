@@ -37,8 +37,9 @@ Es donde ya tenemos tracción: más fácil subir aquí que empezar de cero.
   - `/tarjetas-nfc-personalizadas/producto` (vino y cualquier producto).
   - `/tarjetas-nfc-personalizadas/club-fidelizacion`
   - `/tarjetas-nfc-personalizadas/qr-publicidad`
-- [ ] Datos estructurados `Product` con precio (20 / 17,50 / 15 €) y, cuando
-  existan, valoraciones reales de clientes.
+- [ ] Datos estructurados `Product` **sin precio** (decisión: las tarjetas son el
+  producto gancho y su tarifa no se publica) y, cuando existan, valoraciones
+  reales de clientes.
 - [ ] Más reseñas en la ficha de Google de Altaria: predicar con el ejemplo.
 
 ## 2. Webs: empezar por lo local y por sectores

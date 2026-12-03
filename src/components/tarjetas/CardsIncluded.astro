@@ -1,0 +1,21 @@
+---
+import ProductIcon from './ProductIcon.astro';
+
+const included = [
+  ['tap', 'NFC y QR en la misma tarjeta', 'Funciona con un toque o escaneando con la cámara.'],
+  ['edit', 'La configuramos por ti', 'Reseñas, contacto, carta, redes… el enlace que necesites.'],
+  ['palette', 'Diseño a tu gusto', 'Trae el tuyo o lo hacemos nosotros con tu logo y tus colores.'],
+  ['truck', 'Te llega a casa', 'La recibes lista para usar: solo tienes que dejarla a la vista.'],
+];
+---
+<section class="ac-included-section ac-shell" id="incluye" aria-labelledby="included-title">
+  <header class="ac-included__head">
+    <p class="ac-eyebrow">Todo incluido</p>
+    <h2 id="included-title">Tú pones la idea. Nosotros, el resto.</h2>
+    <p>Cada tarjeta se hace a medida, así que el presupuesto también: dinos para qué la quieres y cuántas necesitas, y te lo pasamos por WhatsApp.</p>
+  </header>
+  <ul class="ac-included ac-included--grid" aria-label="Qué incluye">
+    {included.map(([icon, title, copy]) => <li><span class="ac-included__icon"><ProductIcon icon={icon} size={26} /></span><span><strong>{title}</strong><small>{copy}</small></span></li>)}
+  </ul>
+  <p class="ac-included__note ac-included__note--wide"><ProductIcon icon="chat" size={22} /><span>Presupuesto sin compromiso. Cuantas más pidas, mejor precio por tarjeta.</span><a class="ac-button" href="#pedir">Pedir presupuesto <ProductIcon icon="arrow" size={20} /></a></p>
+</section>

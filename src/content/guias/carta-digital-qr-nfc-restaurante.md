@@ -53,6 +53,6 @@ Si el cliente ya tiene el móvil en la mano, la página de la carta puede ofrece
 - **Carta desactualizada**: peor que no tenerla.
 - **Una carta que es una foto** de la carta en papel: ni se lee en el móvil ni la entiende Google.
 
-## Cuánto cuesta
+## Cómo pedirla
 
-Las tarjetas personalizadas de Altaria Cards con NFC y QR cuestan **20 €**, **17,50 €** a partir de 10 unidades y **15 €** a partir de 20, IVA incluido. Si además necesitas la página de la carta, la [hacemos dentro de tu web](/desarrollo-web).
+Las tarjetas de Altaria Cards con NFC y QR se hacen a medida: cuéntanos tu idea desde la [página de Altaria Cards](/tarjetas-nfc-personalizadas#pedir) y te pasamos presupuesto por WhatsApp. Si además necesitas la página de la carta, la [hacemos dentro de tu web](/desarrollo-web).

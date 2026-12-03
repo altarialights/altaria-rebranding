@@ -4,7 +4,7 @@ import LegalPage from '../layouts/LegalPage.astro';
 
 <LegalPage
   title="Política de Privacidad | Altaria Lights"
-  description="Información sobre cómo Altaria Lights trata datos de contacto, pedidos de tarjetas NFC + QR, pagos y analítica consentida."
+  description="Información sobre cómo Altaria Lights trata datos de contacto, pedidos de tarjetas NFC + QR por WhatsApp y analítica consentida."
   eyebrow="Protección de datos"
   heading="Política de Privacidad"
   intro="Esta política explica cómo Altaria Lights trata los datos del diagnóstico digital, las solicitudes de contacto, los pedidos de tarjetas NFC + QR, las preferencias de privacidad y la analítica consentida."
@@ -39,18 +39,12 @@ import LegalPage from '../layouts/LegalPage.astro';
         del mensaje.
       </p>
       <p>
-        Al iniciar un pedido de tarjetas NFC + QR tratamos nombre, email, teléfono, negocio, tipo de tarjeta,
-        destino, indicaciones de preparación y, para reseñas de Google, Google Place ID; dirección de entrega, ciudad, provincia, código postal, referencias de entrega,
-        cantidad, importes, datos y estado del pedido, estado del pago, identificadores de Stripe y,
-        cuando exista, información de seguimiento. Altaria Lights no almacena ni procesa directamente
-        los datos completos de la tarjeta bancaria.
-      </p>
-      <p>
-        Al enviar una consulta de Altaria Cards guardamos en Turso tu nombre, email o teléfono,
-        idea, selección de tarjeta y, cuando los facilites, negocio, cantidad aproximada y enlace
-        de destino. Registramos la aceptación de privacidad para atender la solicitud.
-        La configuración se conserva temporalmente en el almacenamiento de sesión de tu navegador
-        para poder corregirla o recuperarla al volver del pago, durante un máximo de 24 horas de uso.
+        Los pedidos de tarjetas NFC + QR se hacen por WhatsApp. El formulario de la página de
+        Altaria Cards no envía nada a nuestro servidor: solo redacta en tu navegador un mensaje con
+        lo que escribas (uso de la tarjeta, negocio, localidad, web o redes, estilo, colores, idea,
+        cantidad y tu nombre) y lo abre en WhatsApp para que decidas si lo envías. Si lo envías,
+        tratamos esa conversación y los datos que nos facilites después para preparar el pedido,
+        como el destino de la tarjeta, tu diseño o logo y la dirección de entrega.
       </p>
 
       <h3>Navegación y analítica</h3>
@@ -94,14 +88,11 @@ import LegalPage from '../layouts/LegalPage.astro';
       <p>La pestaña conserva en sessionStorage una referencia y un token privado para recuperar el estado de la reserva, sin guardar el formulario. Para limitar abusos usamos identificadores derivados de la dirección de red o del correo mediante HMAC y ventanas temporales; no guardamos la dirección de red original en la tabla de límites. Los contadores caducados se eliminan en el proceso de mantenimiento. Las reservas se conservan para gestionar la cita y las consultas relacionadas; puedes solicitar su eliminación por las vías de contacto de esta política, atendiendo a las obligaciones aplicables.</p>
       <h3>Comunicaciones opcionales</h3>
       <p>Enviar contenidos y recursos de Altaria Lights únicamente cuando se haya marcado el consentimiento específico de marketing.</p>
-      <h3>Diseños aportados</h3>
-      <p>Si subes tu diseño, conservamos en Turso el original, nombre, tipo, tamaño, dimensiones, estado de revisión y fecha para preparar tu tarjeta o atender tu propuesta. El archivo se asocia al pedido o consulta. Una cookie funcional privada de 24 horas protege el acceso desde tu sesión; conocer el ID o URL no permite descargarlo desde otra sesión. La notificación interna y WhatsApp contienen referencias, no enlaces públicos al archivo. Puedes eliminar un borrador no asociado desde el modal o solicitar la eliminación a través de nuestro contacto, teniendo en cuenta pedidos o incidencias pendientes.</p>
-      <h3>Pedidos</h3>
+      <h3>Pedidos de tarjetas</h3>
       <ul>
-        <li>tramitar y cobrar pedidos de tarjetas NFC + QR;</li>
-        <li>programar el NFC y preparar el QR para el negocio seleccionado;</li>
+        <li>preparar el presupuesto y el diseño de tarjetas NFC + QR;</li>
+        <li>programar el NFC y preparar el QR con el destino que nos indiques;</li>
         <li>organizar la entrega y gestionar su seguimiento cuando exista;</li>
-        <li>reconciliar de forma segura el pago de Stripe con el pedido interno;</li>
         <li>atender incidencias, reclamaciones y faltas de conformidad;</li>
         <li>cumplir las obligaciones legales, contables y fiscales aplicables.</li>
       </ul>
@@ -131,7 +122,7 @@ import LegalPage from '../layouts/LegalPage.astro';
         comunicaciones comerciales opcionales tienen un consentimiento separado y revocable.
       </p>
       <p>
-        El tratamiento de los datos necesarios para preparar, cobrar, configurar y entregar un pedido
+        El tratamiento de los datos necesarios para presupuestar, preparar, configurar y entregar un pedido
         se basa en la aplicación de medidas precontractuales y en la ejecución del contrato. La
         conservación y comunicación de determinada información cuando resulte exigible se basa en el
         cumplimiento de obligaciones legales, incluidas las contables, fiscales y de consumo.
@@ -158,7 +149,7 @@ import LegalPage from '../layouts/LegalPage.astro';
         procedimiento periódico de supresión antes de consolidar el tratamiento en producción.
       </p>
       <p>
-        Los pedidos y sus eventos se conservan durante el tiempo necesario para tramitar la compra,
+        Los pedidos y sus conversaciones se conservan durante el tiempo necesario para tramitar la compra,
         preparar y entregar el producto, atender incidencias y reclamaciones y, posteriormente,
         durante los plazos exigidos por las obligaciones legales o necesarios para formular, ejercer
         o defender reclamaciones. No se ha definido un plazo operativo adicional distinto de esos
@@ -178,25 +169,14 @@ import LegalPage from '../layouts/LegalPage.astro';
       <h2>Destinatarios y proveedores</h2>
       <div class="legal-callout">
         <h3>Vercel y Turso</h3>
-        <p>Vercel presta la infraestructura de ejecución web y Turso aloja la base libSQL donde se conservan diagnósticos, respuestas, datos profesionales y pedidos.</p>
+        <p>Vercel presta la infraestructura de ejecución web y Turso aloja la base libSQL donde se conservan diagnósticos, respuestas, datos profesionales y reservas de reuniones.</p>
       </div>
       <div class="legal-callout">
-        <h3>Stripe</h3>
+        <h3>WhatsApp</h3>
         <p>
-          Stripe aloja el proceso de pago y comunica a Altaria Lights el resultado mediante webhooks
-          firmados. Los datos de tarjeta se introducen directamente en Stripe y no se almacenan en
-          nuestra base. Stripe trata determinados datos como proveedor de servicios de pago y, para
-          algunas finalidades propias como la seguridad y la prevención del fraude, conforme a su
-          <a href="https://stripe.com/es/privacy" rel="external noreferrer">Política de privacidad</a>.
-        </p>
-      </div>
-      <div class="legal-callout">
-        <h3>Google</h3>
-        <p>
-          Google Places permite buscar y seleccionar la ficha pública del negocio. Google Maps solo
-          se carga si el usuario selecciona un resultado, para mostrar su ubicación. Google puede
-          tratar datos técnicos de la solicitud conforme a sus propias condiciones y política de
-          privacidad.
+          Los pedidos y consultas de tarjetas se atienden por WhatsApp. El mensaje lo envías tú desde
+          tu cuenta y WhatsApp (Meta) lo trata conforme a sus propias condiciones y
+          <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="external noreferrer">política de privacidad</a>.
         </p>
       </div>
       <div class="legal-callout">
@@ -209,7 +189,7 @@ import LegalPage from '../layouts/LegalPage.astro';
       </div>
       <div class="legal-callout">
         <h3>Telegram</h3>
-        <p>Telegram recibe notificaciones internas sobre diagnósticos, pedidos pagados y reservas de reuniones con los datos necesarios para atender la solicitud, preparar la entrega o coordinar la cita. Esta comunicación no se utiliza para publicidad de terceros.</p>
+        <p>Telegram recibe notificaciones internas sobre diagnósticos y reservas de reuniones con los datos necesarios para atender la solicitud, preparar la entrega o coordinar la cita. Esta comunicación no se utiliza para publicidad de terceros.</p>
       </div>
       <div class="legal-callout">
         <h3>PostHog</h3>
@@ -232,7 +212,7 @@ import LegalPage from '../layouts/LegalPage.astro';
     <div>
       <h2>Transferencias internacionales</h2>
       <p>
-        PostHog utiliza su región europea. Vercel, Turso, Stripe y Telegram pueden recurrir a infraestructura,
+        PostHog utiliza su región europea. Vercel, Turso, WhatsApp y Telegram pueden recurrir a infraestructura,
         subencargados o accesos desde otros países. Cuando ello implique una transferencia
         internacional, deberán aplicarse las garantías previstas por la normativa, como una decisión
         de adecuación o cláusulas contractuales tipo, según corresponda.
@@ -240,8 +220,7 @@ import LegalPage from '../layouts/LegalPage.astro';
       <p>
         Puedes consultar la <a href="https://posthog.com/privacy" rel="external noreferrer">política de privacidad de PostHog</a>,
         su <a href="https://posthog.com/dpa" rel="external noreferrer">acuerdo de tratamiento de datos</a>
-        y la <a href="https://posthog.com/subprocessors" rel="external noreferrer">información sobre subencargados</a>,
-        así como la <a href="https://stripe.com/es/privacy" rel="external noreferrer">Política de privacidad de Stripe</a>.
+        y la <a href="https://posthog.com/subprocessors" rel="external noreferrer">información sobre subencargados</a>.
       </p>
     </div>
   </section>

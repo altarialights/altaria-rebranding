@@ -60,6 +60,6 @@ Una tarjeta con **NFC y QR** cubre a todo el mundo: quien acerca el móvil va po
 - **En recepción o al despedir**, en alojamientos, clínicas o peluquerías.
 - **Que la pida el equipo**: una tarjeta que nadie menciona se queda en el mostrador. Una frase como «¿Nos dejas una reseña? Acerca el móvil aquí» marca la diferencia.
 
-## Precio
+## Cómo pedirla
 
-Cada tarjeta personalizada con NFC y QR cuesta **20 €**, **17,50 €** a partir de 10 unidades y **15 €** a partir de 20, IVA incluido. Te la entregamos configurada con el enlace de reseñas de tu negocio.
+Cuéntanos tu negocio y cuántas necesitas desde la [página de Altaria Cards](/tarjetas-nfc-personalizadas#pedir) y te pasamos presupuesto por WhatsApp, sin compromiso. Te la entregamos configurada con el enlace de reseñas de tu negocio.

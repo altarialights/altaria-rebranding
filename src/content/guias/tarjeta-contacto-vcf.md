@@ -75,6 +75,6 @@ Menos es más. Una buena ficha VCF lleva:
 
 Evita meter datos que cambian a menudo o que no quieres que circulen: la tarjeta pasa de mano en mano.
 
-## Cuánto cuesta
+## Cómo pedirla
 
-En **Altaria Cards** cada tarjeta NFC + QR personalizada cuesta **20 €**, **17,50 €** a partir de 10 unidades y **15 €** a partir de 20, IVA incluido. El diseño se hace a medida y te la entregamos configurada: tú solo tienes que repartirla.
+En **Altaria Cards** cada tarjeta NFC + QR se hace a medida, con tu diseño o con uno nuestro. Cuéntanos tu idea desde la [página de Altaria Cards](/tarjetas-nfc-personalizadas#pedir) y te pasamos presupuesto por WhatsApp. Te la entregamos configurada: tú solo tienes que repartirla.
