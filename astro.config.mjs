@@ -19,6 +19,8 @@ const sitemapPaths = new Set([
   '/agendar-reunion',
   '/medir-nivel-digital',
   '/proyectos/de-zamorano',
+  '/marketing-y-diseno-web-avila',
+  '/marketing-y-diseno-web-toledo',
 ]);
 
 export default defineConfig({
