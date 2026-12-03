@@ -49,3 +49,18 @@
   .guide__body { font-size: 16.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .guide-card { transition: none; } .guide-card:hover { transform: none; } }
+
+/* Actualidad */
+.guide-card__date { font-size: 12.5px; color: #6a89a8; }
+.news__more { max-width: 1240px; margin: 40px auto 0; text-align: center; font-size: 15px; color: #3d6389; }
+.news__more a { color: #1762ad; font-weight: 800; }
+.news__takeaways { margin: 0 0 34px; padding: 22px 24px; border-radius: 22px; background: #e9f6ee; box-shadow: inset 0 0 0 1px #c8ead5; }
+.news__takeaways h2 { margin: 0 0 10px !important; font-size: 18px !important; color: #0b5a2e !important; }
+.news__takeaways ul { margin: 0 !important; }
+.news__takeaways li { color: #164a2c; font-size: 16px; }
+.news__takeaways li::marker { color: #12924a !important; }
+.news__sources { margin-top: 44px; padding-top: 22px; border-top: 1px solid #d7e7f4; font-size: 14.5px; line-height: 1.6; color: #4a6d90; }
+.news__sources h2 { margin: 0 0 10px !important; font-size: 18px !important; }
+.news__sources ol { padding-left: 1.2em; }
+.news__sources a { overflow-wrap: anywhere; }
+.news__sources p { margin-top: 14px; font-size: 13px; }

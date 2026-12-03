@@ -31,7 +31,7 @@ export default defineConfig({
     sitemap({
       filter(page) {
         const pathname = decodeURI(new URL(page).pathname).replace(/\/$/, '') || '/';
-        return sitemapPaths.has(pathname) || pathname === '/guias' || pathname.startsWith('/guias/');
+        return sitemapPaths.has(pathname) || ['/guias', '/actualidad', '/tarjetas-nfc-personalizadas'].some((section) => pathname === section || (pathname.startsWith(`${section}/`) && !pathname.endsWith('.xml')));
       },
       serialize(item) {
         const url = new URL(item.url);

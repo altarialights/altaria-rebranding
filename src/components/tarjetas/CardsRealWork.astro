@@ -1,19 +1,22 @@
 ---
 import { realCards, realCardUses, type RealCardUse } from '../../data/real-cards';
 
-const uses = (Object.keys(realCardUses) as RealCardUse[]).filter((use) => realCards.some((card) => card.use === use));
+interface Props { only?: readonly RealCardUse[]; heading?: string; intro?: string }
+const { only, heading = 'Tarjetas que ya hemos hecho', intro = 'Diseños entregados a negocios de verdad: reseñas, cartas, producto, comercio y contacto. En las de cargos públicos hemos tapado los datos personales.' } = Astro.props;
+const cards = only ? realCards.filter((card) => only.includes(card.use)) : realCards;
+const uses = (Object.keys(realCardUses) as RealCardUse[]).filter((use) => cards.some((card) => card.use === use));
 ---
 <section class="ac-section ac-shell ac-real" id="tarjetas-reales" aria-labelledby="real-title">
   <header class="ac-section-heading">
-    <div><p class="ac-eyebrow">Trabajo real</p><h2 id="real-title">Tarjetas que ya hemos hecho</h2></div>
-    <p>Diseños entregados a negocios de verdad: reseñas, cartas, producto, comercio y contacto. En las de cargos públicos hemos tapado los datos personales.</p>
+    <div><p class="ac-eyebrow">Trabajo real</p><h2 id="real-title">{heading}</h2></div>
+    <p>{intro}</p>
   </header>
-  <div class="ac-real__filters" role="group" aria-label="Filtrar por uso">
-    <button type="button" data-real-filter="all" aria-pressed="true">Todas <span>{realCards.length}</span></button>
+  {!only && <div class="ac-real__filters" role="group" aria-label="Filtrar por uso">
+    <button type="button" data-real-filter="all" aria-pressed="true">Todas <span>{cards.length}</span></button>
     {uses.map((use) => <button type="button" data-real-filter={use} aria-pressed="false">{realCardUses[use]} <span>{realCards.filter((card) => card.use === use).length}</span></button>)}
-  </div>
+  </div>}
   <ul class="ac-real__grid">
-    {realCards.map((card) => <li class="ac-real__item" data-real-use={card.use}>
+    {cards.map((card) => <li class="ac-real__item" data-real-use={card.use}>
       <figure>
         <img src={`/media/altaria-cards/reales/${card.slug}-480.webp`} srcset={`/media/altaria-cards/reales/${card.slug}-480.webp 480w, /media/altaria-cards/reales/${card.slug}-960.webp 960w`} sizes="(max-width: 699px) 92vw, (max-width: 1199px) 45vw, 300px" width="480" height="303" alt={card.alt} loading="lazy" decoding="async" />
         <figcaption><strong>{card.business}</strong><span>{card.sector}</span><em>{realCardUses[card.use]}{card.censored ? ' · datos ocultos' : ''}</em></figcaption>

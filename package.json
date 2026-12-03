@@ -17,7 +17,10 @@
     "seo:images": "node scripts/generate-seo-images.mjs",
     "shoot": "node scripts/shoot.mjs",
     "shoot:video": "node scripts/preview-video.mjs",
-    "qa:assessment": "node scripts/assessment-visual-qa.mjs"
+    "qa:assessment": "node scripts/assessment-visual-qa.mjs",
+    "seo:check": "node scripts/seo/content-check.mjs",
+    "seo:check:online": "node scripts/seo/content-check.mjs --online",
+    "seo:indexnow": "node scripts/seo/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

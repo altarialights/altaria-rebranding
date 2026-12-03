@@ -1,12 +1,17 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { cardUsePages } from '../data/card-uses';
+import { launchEndsAt } from '../data/marketing-plans';
 import { business, businessAreaLabel, businessBaseLabel } from '../data/business';
 import { fullName, team } from '../data/team';
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   if (!site) throw new Error('Astro site must be configured to generate llms.txt.');
 
   const url = (pathname: string) => new URL(pathname, site).href;
   const NL = String.fromCharCode(10);
+  const guides = (await getCollection('guias')).sort((a, b) => a.data.h1.localeCompare(b.data.h1, 'es'));
+  const news = (await getCollection('actualidad', ({ data }) => !data.draft)).sort((a, b) => b.data.published.getTime() - a.data.published.getTime()).slice(0, 12);
   const body = `# Altaria Lights
 
 > Altaria Lights es un estudio digital fundado por Martín Camarero que ayuda a negocios y empresas a construir, mejorar y conectar toda su parte digital.
@@ -30,17 +35,28 @@ No somos exclusivamente una agencia de marketing, una empresa de desarrollo web 
 
 - [Todos los servicios](${url('/servicios')}): visión completa de las soluciones digitales de Altaria Lights.
 - [Desarrollo web](${url('/desarrollo-web')}): experiencias web modernas orientadas a imagen, conversión, velocidad y facilidad de uso.
-- [Reels y redes sociales](${url('/marketing')}): reels y contenido mensual para redes sociales, con publicación y métricas. Cuatro paquetes mensuales con precio público (el primer mes de Esencial, 99 €), reel de prueba gratis (uno por negocio) y un pack único de mascota por 60 €, incluida en los paquetes desde Impulso.
+- [Reels y redes sociales](${url('/marketing')}): reels y contenido mensual para redes sociales, con publicación y métricas. Cuatro paquetes mensuales con precio público${Date.now() < Date.parse(launchEndsAt) ? ' (el primer mes de Esencial, 99 €)' : ' desde 249 € + IVA al mes'}, reel de prueba gratis (uno por negocio) y un pack único de mascota por 60 €, incluida en los paquetes desde Impulso.
 - [Software a medida](${url('/software')}): herramientas y automatizaciones para organizar procesos, ahorrar tiempo, reducir errores y operar mejor.
 - [Branding](${url('/branding')}): identidades coherentes en entornos digitales y físicos.
 
 ## Producto
 
-- [Altaria Cards](${url('/tarjetas-nfc-personalizadas')}): tarjetas NFC + QR para reseñas, redes sociales, WhatsApp, reservas y cartas digitales; configuración y consultas a medida.
+- [Altaria Cards](${url('/tarjetas-nfc-personalizadas')}): tarjetas NFC + QR personalizadas para reseñas de Google, contacto, redes sociales, WhatsApp, reservas y cartas digitales. Las diseñamos y configuramos nosotros; el presupuesto se pide por WhatsApp.
+${cardUsePages.map((page) => `- [${page.eyebrow}](${url(`/tarjetas-nfc-personalizadas/${page.slug}`)}): ${page.description}`).join(NL)}
 
 ## Caso real
 
 - [De Zamorano](${url('/proyectos/de-zamorano')}): restaurante de Navaluenga (Ávila): web, reservas online, carta digital, SEO local, vídeos para redes, tarjetas de reseñas y de contacto, sistema de hostelería y club de fidelización.
+
+## Guías para negocios
+
+${guides.map((guide) => `- [${guide.data.h1}](${url(`/guias/${guide.id}`)}): ${guide.data.description}`).join(NL)}
+
+## Actualidad para negocios locales
+
+Novedades de Google, normativa y redes que afectan a hostelería, alojamientos rurales y comercio local, siempre con sus fuentes: ${url('/actualidad')}
+
+${news.map((item) => `- [${item.data.h1}](${url(`/actualidad/${item.id}`)}) (${item.data.published.toISOString().slice(0, 10)}): ${item.data.description}`).join(NL)}
 
 ## Contacto
 

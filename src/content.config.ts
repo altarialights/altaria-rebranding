@@ -23,4 +23,35 @@ const guias = defineCollection({
   }),
 });
 
-export const collections = { guias };
+/**
+ * Actualidad: novedades que afectan a los sectores con los que trabajamos
+ * (hostelería, alojamiento rural, comercio local, profesionales). Cada pieza
+ * se apoya en fuentes verificables, obligatorias en el esquema: sin fuente
+ * no hay noticia. Lo que aportamos es el «qué significa para tu negocio».
+ */
+const actualidad = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/actualidad' }),
+  schema: z.object({
+    title: z.string().max(70),
+    description: z.string().min(70).max(170),
+    h1: z.string(),
+    lead: z.string(),
+    sectors: z.array(z.enum(['hosteleria', 'alojamiento', 'comercio', 'profesionales', 'todos'])).min(1),
+    service: z.enum(['tarjetas', 'web', 'marketing', 'local']),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    /** Lo que tiene que hacer el lector, en frases cortas. */
+    takeaways: z.array(z.string()).min(2).max(5),
+    sources: z.array(z.object({
+      title: z.string(),
+      publisher: z.string(),
+      url: z.string().url(),
+      date: z.coerce.date().optional(),
+    })).min(1),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    relatedGuides: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { guias, actualidad };

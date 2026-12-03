@@ -71,7 +71,17 @@ export const createOrganizationSchema = (site: URL): JsonLd => ({
         name: fullName(member),
         jobTitle: member.role,
     })),
-    sameAs: business.socials.map((social) => social.url),
+    knowsAbout: [
+        "Diseño web para negocios locales",
+        "SEO local y Google Business Profile",
+        "Reseñas de Google",
+        "Tarjetas NFC y QR",
+        "Reels y redes sociales para negocios",
+        "Software a medida para hostelería",
+        "Branding",
+    ],
+    brand: { "@type": "Brand", name: "Altaria Cards" },
+    sameAs: [...business.socials.map((social) => social.url), ...business.profiles.map((profile) => profile.url)],
     contactPoint: {
         "@type": "ContactPoint",
         telephone: business.phoneE164,

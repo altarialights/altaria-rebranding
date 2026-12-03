@@ -2,6 +2,8 @@
 import ProductIcon from './ProductIcon.astro';
 import { CARDS_WHATSAPP_URL } from '../../lib/contact/cards-whatsapp';
 import { briefArtwork, briefQuantities, briefSteps, briefStyles, briefUses } from '../../data/cards-brief';
+interface Props { prefillUse?: string }
+const { prefillUse } = Astro.props;
 ---
 <section class="ac-brief" id="pedir" aria-labelledby="brief-title">
   <div class="ac-shell">
@@ -22,7 +24,7 @@ import { briefArtwork, briefQuantities, briefSteps, briefStyles, briefUses } fro
           <legend>{briefSteps[0].title}</legend>
           <p class="ac-brief__intro">{briefSteps[0].intro}</p>
           <div class="ac-chips ac-chips--uses">
-            {briefUses.map((use) => <label class="ac-chip ac-chip--card"><input type="checkbox" name="uses" value={use.id} /><span class="ac-chip__icon"><ProductIcon icon={use.icon} size={24} /></span><span class="ac-chip__text"><strong>{use.label}</strong>{use.hint && <small>{use.hint}</small>}</span><span class="ac-chip__tick" aria-hidden="true"></span></label>)}
+            {briefUses.map((use) => <label class="ac-chip ac-chip--card"><input type="checkbox" name="uses" value={use.id} checked={use.id === prefillUse} /><span class="ac-chip__icon"><ProductIcon icon={use.icon} size={24} /></span><span class="ac-chip__text"><strong>{use.label}</strong>{use.hint && <small>{use.hint}</small>}</span><span class="ac-chip__tick" aria-hidden="true"></span></label>)}
           </div>
         </fieldset>
 

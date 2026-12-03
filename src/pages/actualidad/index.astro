@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FloatingHeader from '../../components/hero/FloatingHeader.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import { createBreadcrumbSchema } from '../../lib/seo';
+import { formatNewsDate, newsIntro, newsSectors } from '../../data/news';
+import '../../styles/guides.css';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const items = (await getCollection('actualidad', ({ data }) => !data.draft)).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const schema = [
+  createBreadcrumbSchema(site, [{ name: 'Actualidad', path: '/actualidad' }]),
+  {
+    '@type': 'CollectionPage',
+    '@id': new URL('/actualidad#pagina', site).href,
+    name: newsIntro.heading,
+    url: new URL('/actualidad', site).href,
+    hasPart: items.map((item) => ({ '@type': 'NewsArticle', headline: item.data.h1, datePublished: item.data.published.toISOString(), url: new URL(`/actualidad/${item.id}`, site).href })),
+  },
+];
+---
+<Base title={newsIntro.title} description={newsIntro.description} canonical="/actualidad" schema={schema}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Actualidad · Altaria Lights" href="/actualidad/rss.xml" />
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Guías', href: '/guias' }, { label: 'Actualidad', href: '/actualidad' }]} cta={{ label: 'Contacto', href: '/contacto' }} />
+  <main class="guides" id="top">
+    <header class="guides__hero">
+      <p class="guides__eyebrow">{newsIntro.eyebrow}</p>
+      <h1>{newsIntro.heading}</h1>
+      <p class="guides__lead">{newsIntro.lead}</p>
+    </header>
+    {items.length === 0 ? <p class="guides__lead">Pronto, las primeras noticias.</p> : <ul class="guides__grid">
+      {items.map((item) => <li>
+        <a class="guide-card" href={`/actualidad/${item.id}`}>
+          <span class="guide-card__tag">{item.data.sectors.map((sector) => newsSectors[sector]).join(' · ')}</span>
+          <h2>{item.data.h1}</h2>
+          <p>{item.data.description}</p>
+          <time class="guide-card__date" datetime={item.data.published.toISOString()}>{formatNewsDate(item.data.published)}</time>
+          <span class="guide-card__more">Leer <span aria-hidden="true">→</span></span>
+        </a>
+      </li>)}
+    </ul>}
+    <p class="news__more">¿Buscas respuestas más de fondo? <a href="/guias">Mira nuestras guías para negocios</a>.</p>
+  </main>
+  <SiteFooter />
+</Base>
+
+<script>
+  import { initFloatingHeader } from '../../scripts/floating-header';
+  initFloatingHeader();
+</script>

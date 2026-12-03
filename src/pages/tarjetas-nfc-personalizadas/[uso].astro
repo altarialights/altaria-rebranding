@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import FloatingHeader from '../../components/hero/FloatingHeader.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import RelatedGuides from '../../components/sections/RelatedGuides.astro';
+import CardsBrief from '../../components/tarjetas/CardsBrief.astro';
+import CardsIncluded from '../../components/tarjetas/CardsIncluded.astro';
+import CardsRealWork from '../../components/tarjetas/CardsRealWork.astro';
+import ProductIcon from '../../components/tarjetas/ProductIcon.astro';
+import { cardUsePages, type CardUsePage } from '../../data/card-uses';
+import { createBreadcrumbSchema, createFaqSchema } from '../../lib/seo';
+import '../../styles/altaria-cards.css';
+import '../../styles/cards-order.css';
+
+export function getStaticPaths() {
+  return cardUsePages.map((page) => ({ params: { uso: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: CardUsePage };
+const path = `/tarjetas-nfc-personalizadas/${page.slug}`;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const others = cardUsePages.filter((other) => other.slug !== page.slug);
+const schema = [
+  createBreadcrumbSchema(site, [{ name: 'Altaria Cards', path: '/tarjetas-nfc-personalizadas' }, { name: page.eyebrow, path }]),
+  {
+    '@type': 'Product',
+    '@id': new URL(`${path}#producto`, site).href,
+    name: page.h1,
+    description: page.description,
+    category: 'Tarjetas NFC personalizadas',
+    brand: { '@type': 'Brand', name: 'Altaria Cards' },
+    manufacturer: { '@id': new URL('/#organization', site).href },
+    url: new URL(path, site).href,
+  },
+  createFaqSchema(site, path, page.faqs.map(({ q, a }) => ({ question: q, answer: a }))),
+];
+---
+<Base title={page.title} description={page.description} canonical={path} schema={schema}>
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Altaria Cards', href: '/tarjetas-nfc-personalizadas' }, { label: 'Cómo funciona', href: '#como-funciona' }]} cta={{ label: 'Pide la tuya', href: '#pedir' }} />
+  <main class="ac-page ac-use" id="top">
+    <section class="ac-use__hero ac-shell">
+      <nav class="ac-use__crumbs" aria-label="Migas de pan"><a href="/tarjetas-nfc-personalizadas">Altaria Cards</a><span aria-hidden="true">/</span><span>{page.eyebrow}</span></nav>
+      <span class="ac-use__icon"><ProductIcon icon={page.icon} size={40} /></span>
+      <p class="ac-eyebrow">{page.eyebrow}</p>
+      <h1>{page.h1}</h1>
+      <p class="ac-lead">{page.lead}</p>
+      <div class="ac-actions"><a class="ac-button" href="#pedir">Cuéntanos tu idea <ProductIcon icon="arrow" size={20} /></a><a class="ac-button ac-button--soft" href="#como-funciona">Cómo funciona</a></div>
+    </section>
+
+    <section class="ac-use__how ac-shell" id="como-funciona" aria-labelledby="how-title">
+      <h2 id="how-title">Cómo funciona</h2>
+      <ol>{page.how.map((step, index) => <li><span>{index + 1}</span><p>{step}</p></li>)}</ol>
+    </section>
+
+    <section class="ac-use__ideas ac-shell" aria-labelledby="ideas-title">
+      <h2 id="ideas-title">Ideas para usarla</h2>
+      <ul>{page.ideas.map((idea) => <li><h3>{idea.title}</h3><p>{idea.text}</p></li>)}</ul>
+    </section>
+
+    {page.realUses.length > 0 && <CardsRealWork only={page.realUses} heading="Hechas por nosotros" intro="Tarjetas reales que hemos diseñado para negocios con este uso." />}
+
+    <section class="ac-use__tips ac-shell" aria-labelledby="tips-title">
+      <h2 id="tips-title">Antes de pedirla</h2>
+      <ul>{page.tips.map((tip) => <li><ProductIcon icon="check" size={20} /><span>{tip}</span></li>)}</ul>
+    </section>
+
+    <CardsIncluded />
+    <CardsBrief prefillUse={page.briefUse} />
+
+    <section class="ac-use__faq ac-shell" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      {page.faqs.map((faq) => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}
+    </section>
+
+    <nav class="ac-use__others ac-shell" aria-labelledby="others-title">
+      <h2 id="others-title">Otros usos de las tarjetas</h2>
+      <ul>
+        <li><a href="/tarjetas-nfc-personalizadas"><ProductIcon icon="star" size={22} />Reseñas en Google</a></li>
+        {others.map((other) => <li><a href={`/tarjetas-nfc-personalizadas/${other.slug}`}><ProductIcon icon={other.icon} size={22} />{other.eyebrow}</a></li>)}
+      </ul>
+    </nav>
+  </main>
+  <RelatedGuides services={['tarjetas']} />
+  <SiteFooter />
+</Base>
+
+<script>
+  import { initFloatingHeader } from '../../scripts/floating-header';
+  import { initAltariaCards } from '../../scripts/altaria-cards';
+  initFloatingHeader();
+  initAltariaCards();
+</script>

@@ -1,0 +1,17 @@
+# Tras cada despliegue a producción con contenido nuevo, avisa a Bing por
+# IndexNow. Vercel despliega main en 1–3 minutos: esperamos y enviamos.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/**', 'src/pages/**', 'src/data/**']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sleep 240
+      - run: node scripts/seo/indexnow.mjs https://altarialights.com

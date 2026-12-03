@@ -28,6 +28,17 @@ El QR o el chip NFC tienen que llevar a **una página de la carta**, no a un PDF
 - Puede tener varios idiomas, alérgenos y fotos.
 - Si está en tu web, **ayuda a tu posicionamiento**: Google lee tus platos.
 
+## Cómo tiene que ser la página de la carta
+
+Una buena carta digital se parece más a una página bien ordenada que a un documento:
+
+- **Secciones claras** arriba del todo (entrantes, principales, postres, bebidas) para saltar directamente a lo que se busca.
+- **Nombre, una línea de descripción y precio** en cada plato. Sin párrafos largos: se lee de pie o con la mano ocupada.
+- **Alérgenos visibles en cada plato.** La normativa europea obliga a informar de los 14 alérgenos también en la comida que no va envasada, y en España el [Real Decreto 126/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-2293) regula cómo hacerlo en hostelería. La [Agencia Española de Seguridad Alimentaria (AESAN)](https://www.aesan.gob.es/AECOSAN/web/seguridad_alimentaria/subdetalle/informacion_alimentaria_alergenos.htm) lo explica en su web. La carta digital es una forma cómoda de tenerlo siempre al día, pero confirma con tu gestoría o tu asesoría sanitaria cómo encaja en tu caso.
+- **Idiomas**, si te visitan turistas: con un selector arriba, no con una carta distinta por idioma.
+- **Platos fuera de carta y menú del día** en un bloque que cambies en un minuto, para que la carta no se quede vieja.
+- **Fotos solo si son buenas.** Una foto oscura hecha con prisa resta más que no tenerla.
+
 ## Tarjeta, soporte o pegatina
 
 La carta digital puede llegar a la mesa de varias formas:
@@ -46,13 +57,21 @@ Si el cliente ya tiene el móvil en la mano, la página de la carta puede ofrece
 - **Reservar** la próxima vez.
 - **Seguiros en Instagram** o ver los platos de temporada.
 
+## Cómo saber si la usan
+
+Si la carta está en tu web, puedes ver cuántas visitas recibe y a qué horas, y comparar entre semanas. Es una forma sencilla de comprobar si las tarjetas están bien colocadas: si una mesa o la terraza no generan visitas, probablemente el código no se ve o falta la frase que invita a usarlo.
+
+También sirve para decidir: los platos que más se miran y menos se piden quizá necesitan otra foto, otra descripción o otro sitio en la carta.
+
 ## Errores que conviene evitar
 
 - **QR demasiado pequeño** o impreso sobre fondos con poco contraste.
 - **Enlaces que caducan**: generadores de QR gratuitos que, pasado un tiempo, dejan de funcionar o meten publicidad.
 - **Carta desactualizada**: peor que no tenerla.
 - **Una carta que es una foto** de la carta en papel: ni se lee en el móvil ni la entiende Google.
+- **Obligar a escanear**: si alguien pide la carta en papel, que la tenga. La digital tiene que ser una comodidad, no una barrera.
+- **Mezclar la carta con publicidad**: la página tiene que abrir directamente en la carta, sin ventanas ni pasos previos.
 
 ## Cómo pedirla
 
-Las tarjetas de Altaria Cards con NFC y QR se hacen a medida: cuéntanos tu idea desde la [página de Altaria Cards](/tarjetas-nfc-personalizadas#pedir) y te pasamos presupuesto por WhatsApp. Si además necesitas la página de la carta, la [hacemos dentro de tu web](/desarrollo-web).
+Las [tarjetas NFC + QR para la carta](/tarjetas-nfc-personalizadas/carta-digital) de Altaria Cards se hacen a medida, con tu diseño: cuéntanos tu idea desde la [página de Altaria Cards](/tarjetas-nfc-personalizadas#pedir) y te pasamos presupuesto por WhatsApp. Si además necesitas la página de la carta, la [hacemos dentro de tu web](/desarrollo-web).

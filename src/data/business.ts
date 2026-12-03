@@ -20,6 +20,13 @@ export const business = {
     { label: 'Instagram', handle: '@altaria.lights', url: 'https://www.instagram.com/altaria.lights/' },
     { label: 'TikTok', handle: '@altarialights', url: 'https://www.tiktok.com/@altarialights' },
   ],
+  /**
+   * Fichas en directorios y plataformas (Bing Places, Apple Business
+   * Connect, Trustlocal, Sortlist, Cylex…). Solo URLs que existan de verdad:
+   * van al schema `sameAs` y ayudan a Google y a las IAs a saber que
+   * «Altaria Lights» es este estudio y no otra cosa. Ver docs/seo/FUERA-DE-LA-WEB.md.
+   */
+  profiles: [] as readonly { label: string; url: string }[],
   base: {
     locality: 'Navaluenga',
     province: 'Ávila',

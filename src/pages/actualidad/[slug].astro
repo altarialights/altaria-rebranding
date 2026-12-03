@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FloatingHeader from '../../components/hero/FloatingHeader.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import { createBreadcrumbSchema, createFaqSchema } from '../../lib/seo';
+import { guideServices } from '../../data/guides';
+import { formatNewsDate, newsSectors } from '../../data/news';
+import '../../styles/guides.css';
+
+export async function getStaticPaths() {
+  const items = await getCollection('actualidad', ({ data }) => !data.draft);
+  const guides = await getCollection('guias');
+  return items.map((item) => ({ params: { slug: item.id }, props: { item, items, guides } }));
+}
+
+const { item, items, guides } = Astro.props;
+const { Content } = await render(item);
+const data = item.data;
+const service = guideServices[data.service];
+const path = `/actualidad/${item.id}`;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const modified = data.updated ?? data.published;
+const relatedGuides = data.relatedGuides.map((id) => guides.find((guide) => guide.id === id)).filter((guide): guide is (typeof guides)[number] => Boolean(guide));
+const more = items.filter((other) => other.id !== item.id).sort((a, b) => b.data.published.getTime() - a.data.published.getTime()).slice(0, 3);
+const faqs = data.faqs.map(({ q, a }) => ({ question: q, answer: a }));
+
+const schema = [
+  createBreadcrumbSchema(site, [{ name: 'Actualidad', path: '/actualidad' }, { name: data.h1, path }]),
+  {
+    '@type': 'NewsArticle',
+    '@id': new URL(`${path}#articulo`, site).href,
+    headline: data.h1,
+    description: data.description,
+    inLanguage: 'es-ES',
+    datePublished: data.published.toISOString(),
+    dateModified: modified.toISOString(),
+    mainEntityOfPage: new URL(path, site).href,
+    image: new URL('/brand/optimized/altaria-og-v2.png', site).href,
+    author: { '@id': new URL('/#organization', site).href },
+    publisher: { '@id': new URL('/#organization', site).href },
+    about: data.sectors.map((sector) => newsSectors[sector]),
+    citation: data.sources.map((source) => ({ '@type': 'CreativeWork', name: source.title, url: source.url, publisher: { '@type': 'Organization', name: source.publisher } })),
+  },
+  ...(faqs.length ? [createFaqSchema(site, path, faqs)] : []),
+];
+---
+<Base title={data.title} description={data.description} canonical={path} type="article" schema={schema}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={data.published.toISOString()} />
+    <meta property="article:modified_time" content={modified.toISOString()} />
+    <link rel="alternate" type="application/rss+xml" title="Actualidad · Altaria Lights" href="/actualidad/rss.xml" />
+  </Fragment>
+  <FloatingHeader alwaysVisible brandHref="/" nav={[{ label: 'Actualidad', href: '/actualidad' }, { label: 'Guías', href: '/guias' }]} cta={{ label: 'Contacto', href: '/contacto' }} />
+  <main class="guides guide" id="top">
+    <nav class="guide__crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/actualidad">Actualidad</a></nav>
+    <header class="guide__header">
+      <p class="guides__eyebrow">{data.sectors.map((sector) => newsSectors[sector]).join(' · ')}</p>
+      <h1>{data.h1}</h1>
+      <p class="guides__lead">{data.lead}</p>
+      <p class="guide__meta">Altaria Lights · <time datetime={modified.toISOString()}>{data.updated ? 'Actualizada el ' : ''}{formatNewsDate(modified)}</time></p>
+    </header>
+    <div class="guide__layout">
+      <div class="guide__body">
+        <aside class="news__takeaways" aria-labelledby="takeaways-title">
+          <h2 id="takeaways-title">Qué hacer</h2>
+          <ul>{data.takeaways.map((takeaway) => <li>{takeaway}</li>)}</ul>
+        </aside>
+        <article><Content /></article>
+        <section class="news__sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Fuentes</h2>
+          <ol>{data.sources.map((source) => <li><a href={source.url} rel="external noopener" target="_blank">{source.title}</a> · {source.publisher}{source.date && <>, <time datetime={source.date.toISOString().slice(0, 10)}>{formatNewsDate(source.date)}</time></>}</li>)}</ol>
+          <p>Esta noticia resume información pública con fines divulgativos. Para decisiones legales o fiscales, consulta con tu gestoría o asesoría.</p>
+        </section>
+      </div>
+      <aside class="guide__cta" aria-label="Servicio relacionado">
+        <p class="guide__cta-title">{service.ctaTitle}</p>
+        <p>{service.ctaText}</p>
+        <a class="guide__button" href={service.href}>{service.ctaLabel} <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+    {faqs.length > 0 && <section class="guide__faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      {faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+    </section>}
+    {(relatedGuides.length > 0 || more.length > 0) && <section class="guide__related" aria-labelledby="related-title">
+      <h2 id="related-title">Sigue leyendo</h2>
+      <ul class="guides__grid">
+        {relatedGuides.map((guide) => <li><a class="guide-card" href={`/guias/${guide.id}`}><span class="guide-card__tag">Guía</span><h3>{guide.data.h1}</h3><span class="guide-card__more">Leer guía <span aria-hidden="true">→</span></span></a></li>)}
+        {more.slice(0, Math.max(0, 3 - relatedGuides.length)).map((other) => <li><a class="guide-card" href={`/actualidad/${other.id}`}><span class="guide-card__tag">Actualidad</span><h3>{other.data.h1}</h3><span class="guide-card__more">Leer <span aria-hidden="true">→</span></span></a></li>)}
+      </ul>
+    </section>}
+  </main>
+  <SiteFooter />
+</Base>
+
+<script>
+  import { initFloatingHeader } from '../../scripts/floating-header';
+  initFloatingHeader();
+</script>

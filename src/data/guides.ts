@@ -2,6 +2,10 @@
  * Cada guía empuja a un servicio. Aquí vive el copy de esa llamada a la
  * acción y la etiqueta del tema, para que los .md solo lleven contenido.
  */
+import { launchEndsAt } from './marketing-plans';
+
+const launchActive = Date.now() < Date.parse(launchEndsAt);
+
 export type GuideService = 'tarjetas' | 'web' | 'marketing' | 'local';
 
 export const guideServices: Record<GuideService, { label: string; ctaTitle: string; ctaText: string; ctaLabel: string; href: string }> = {
@@ -22,7 +26,7 @@ export const guideServices: Record<GuideService, { label: string; ctaTitle: stri
   marketing: {
     label: 'Reels y redes',
     ctaTitle: 'Tus reels hechos y publicados',
-    ctaText: 'Tu única tarea es decir sí o no por WhatsApp. Primer mes a 99 € + IVA y reel de prueba gratis.',
+    ctaText: launchActive ? 'Tu única tarea es decir sí o no por WhatsApp. Primer mes a 99 € + IVA y reel de prueba gratis.' : 'Tu única tarea es decir sí o no por WhatsApp. Desde 249 € + IVA al mes y reel de prueba gratis.',
     ctaLabel: 'Ver reels y marketing',
     href: '/marketing',
   },

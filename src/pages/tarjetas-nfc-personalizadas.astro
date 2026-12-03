@@ -11,6 +11,7 @@ import CardsInquiry from '../components/tarjetas/CardsInquiry.astro';
 import CardsRealWork from '../components/tarjetas/CardsRealWork.astro';
 import ProductIcon from '../components/tarjetas/ProductIcon.astro';
 import { featuredCardsCatalog as cardsCatalog } from '../data/cards-catalog';
+import { cardUsePages } from '../data/card-uses';
 import '../styles/altaria-cards.css';
 import '../styles/cards-order.css';
 const site = Astro.site ?? new URL(Astro.url.origin);
@@ -45,6 +46,10 @@ const steps = [
         </article>
       </div>
     </section>
+    <nav class="ac-use__others ac-shell" aria-labelledby="uses-title">
+      <h2 id="uses-title">Tarjetas para cada uso</h2>
+      <ul>{cardUsePages.map((page) => <li><a href={`/tarjetas-nfc-personalizadas/${page.slug}`}><ProductIcon icon={page.icon} size={22} />{page.eyebrow}</a></li>)}</ul>
+    </nav>
     <CardsRealWork />
     <section class="ac-process ac-shell" aria-labelledby="process-title">
       <div><p class="ac-eyebrow">Muy fácil, como debe ser</p><h2 id="process-title">Tú nos cuentas. Nosotros la hacemos.</h2><p>Sin formularios eternos ni pagos por adelantado: nos cuentas tu idea, hablamos por WhatsApp y te la preparamos.</p><div class="ac-actions"><a class="ac-button" href="#pedir">Empezar mi tarjeta <span aria-hidden="true">→</span></a><a class="ac-button ac-button--soft" href="#tarjetas-reales">Ver tarjetas reales</a></div></div>

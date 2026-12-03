@@ -29,15 +29,16 @@ Es donde ya tenemos tracción: más fácil subir aquí que empezar de cero.
 - [x] Título y descripción orientados a «tarjetas NFC para reseñas de Google».
 - [x] Galería de tarjetas reales (antes eran ejemplos inventados).
 - [x] Guías: NFC o QR para reseñas, cómo conseguir reseñas, VCF y carta digital.
-- [ ] **Páginas por uso**, cada una con su búsqueda propia:
-  - `/tarjetas-nfc-personalizadas/resenas-google`
+- [x] **Páginas por uso** (3/12), cada una con su búsqueda propia, su FAQ,
+  `Product` sin precio y el brief con el uso ya marcado. Reseñas **no** tiene
+  subpágina: la principal ya posiciona por ese término y competirían.
   - `/tarjetas-nfc-personalizadas/contacto-vcf`: casi nadie trabaja este término.
   - `/tarjetas-nfc-personalizadas/carta-digital`
   - `/tarjetas-nfc-personalizadas/casas-rurales`: Wi-Fi, normas, guía local y reseñas.
   - `/tarjetas-nfc-personalizadas/producto` (vino y cualquier producto).
   - `/tarjetas-nfc-personalizadas/club-fidelizacion`
   - `/tarjetas-nfc-personalizadas/qr-publicidad`
-- [ ] Datos estructurados `Product` **sin precio** (decisión: las tarjetas son el
+- [x] Datos estructurados `Product` **sin precio** (decisión: las tarjetas son el
   producto gancho y su tarifa no se publica) y, cuando existan, valoraciones
   reales de clientes.
 - [ ] Más reseñas en la ficha de Google de Altaria: predicar con el ejemplo.
@@ -92,7 +93,27 @@ Es donde ya tenemos tracción: más fácil subir aquí que empezar de cero.
 - [ ] Colaboraciones con asociaciones de hostelería y turismo rural de Ávila
   y Toledo.
 
-## 6. Técnico (ya está bien, mantenerlo)
+## 6. IAs (ChatGPT, Gemini, Claude, Perplexity, Copilot)
+
+Lo documentado, en corto: ChatGPT y Copilot buscan en **Bing**, Claude en
+**Brave** y Google AI Overviews usa el índice normal y la ficha de Google.
+Pesan las **menciones en otras webs**, las **reseñas** y el contenido
+**reciente con fuentes**. `llms.txt` casi no lo lee nadie (se mantiene, no
+se invierte en él).
+
+- [x] `robots.txt` abierto a todos los bots de búsqueda de IA.
+- [x] IndexNow: cada despliegue con contenido nuevo avisa a Bing
+  (`.github/workflows/indexnow.yml`).
+- [x] Schema de organización con `knowsAbout`, marca Altaria Cards y `sameAs`
+  que crece con cada perfil (`business.profiles`).
+- [x] `llms.txt` con servicios, usos de tarjetas, guías y actualidad.
+- [x] Sección **Actualidad** con fuentes obligatorias, `NewsArticle` y RSS.
+- [ ] **Fuera de la web** (lo que más pesa): Bing Webmaster Tools, Bing
+  Places, Apple Business Connect, directorios y reseñas. Lista y textos en
+  `docs/seo/FUERA-DE-LA-WEB.md`.
+- [x] Medición mensual de 10 consultas, que hace el agente (`docs/seo/registro/`).
+
+## 7. Técnico (ya está bien, mantenerlo)
 
 - Sitemap automático: las guías entran solas (`astro.config.mjs`).
 - Las guías llevan `Article`, `FAQPage` y `BreadcrumbList`.
@@ -100,9 +121,11 @@ Es donde ya tenemos tracción: más fácil subir aquí que empezar de cero.
 - Redirecciones permanentes en `vercel.json` cada vez que cambie una URL.
   **Nunca borrar una URL con tráfico sin redirigirla.**
 
-## 7. Ritmo y medición
+## 8. Ritmo y medición
 
-- **Una guía nueva cada semana o cada dos**, alternando servicios.
+- **Automático** (ver `docs/seo/SISTEMA-CONTENIDOS.md`): cada mes, 2–3
+  noticias de actualidad, una guía nueva y una guía ampliada, en un pull
+  request para aprobar. Cada lunes, solo si hay algo urgente.
 - Cada guía responde **una** pregunta real de cliente y enlaza a su servicio
   y a 2–3 guías relacionadas (campo `related`).
 - **Revisión mensual en Search Console:**
