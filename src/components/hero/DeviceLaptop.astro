@@ -109,7 +109,7 @@ import EmbeddedWebExperience from './EmbeddedWebExperience.astro';
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(var(--laptop-w-min), var(--laptop-w), var(--laptop-w-max));
+    width: min(clamp(var(--laptop-w-min), var(--laptop-w), var(--laptop-w-max)), var(--laptop-h-cap));
     z-index: 3;
     opacity: 0;
     /* Promoted once, permanently, above the perspective. See the matching

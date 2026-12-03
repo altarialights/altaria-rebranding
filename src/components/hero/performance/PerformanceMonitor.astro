@@ -464,4 +464,13 @@ const moduleCount = tier === 'balanced' ? 5 : 3;
       width: clamp(460px, 44vw, 530px);
     }
   }
+
+  /* Height cap: widths here follow vw, so on a wide, short screen
+     (1920×600, 2560×700) the device grew taller than the viewport. The
+     cap matches the 16:9 proportion, so normal screens are untouched. */
+  @media (min-width: 1020px) {
+    .perf-monitor {
+      max-width: 66vh;
+    }
+  }
 </style>

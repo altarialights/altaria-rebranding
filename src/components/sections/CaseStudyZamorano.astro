@@ -1,21 +1,20 @@
 ---
 import SectionCloudBridge from './SectionCloudBridge.astro';
+import { deliverableIconPath, deZamoranoDeliverables, deZamoranoTestimonial } from '../../data/de-zamorano';
 
-const metrics = [
-  { value: '+132%', label: 'Más reservas directas', icon: 'calendar' },
-  { value: '+58%', label: 'Mejor imagen de marca', icon: 'star' },
-  { value: '+41%', label: 'Más confianza del usuario', icon: 'shield' },
-  { value: '+62%', label: 'Reservas online en 3 meses', icon: 'chart' },
-] as const;
-
-const metricIcon = (icon: string) => {
-  if (icon === 'calendar') return 'M4 7.5h16v12H4zM7 3.5v7M17 3.5v7M4 11h16';
-  if (icon === 'star') return 'm12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z';
-  if (icon === 'shield') return 'M12 3.5 19 6v5.2c0 4.4-2.8 7.6-7 9.3-4.2-1.7-7-4.9-7-9.3V6zM9 12l2 2 4-5';
-  return 'M5 20V12M10 20V8M15 20V4M20 20V10M3 20h19';
-};
+const testimonial = deZamoranoTestimonial;
 ---
 
+<!--
+  Caso De Zamorano en la home. Una sola composición para todos los tamaños:
+  rejilla de dos columnas en escritorio (texto | bodegón, lo que hicimos |
+  reseña) y una columna por debajo de 1200. Nada va superpuesto, así que no
+  hay tamaño de pantalla en el que la reseña tape el bodegón.
+
+  La nube es fondo, nunca contenedor: la misma familia nítida de las
+  páginas de servicio, estirada a la caja del texto, con una variante alta
+  para móvil (una nube ancha estirada a lo alto parece una gota).
+-->
 <section class="case" id="caso-real" aria-labelledby="case-title" data-case-study>
   <div class="case__atmosphere" aria-hidden="true">
     <span class="case__cloud case__cloud--one"></span>
@@ -26,130 +25,72 @@ const metricIcon = (icon: string) => {
   <div class="case__inner">
     <header class="case__copy" data-case-reveal>
       <div class="case__copy-cloud" aria-hidden="true">
-        <svg class="case__cloud-shape case__cloud-shape--wide" viewBox="0 0 1200 620" preserveAspectRatio="none">
+        <svg class="case__cloud-svg case__cloud-svg--wide" viewBox="0 0 900 650" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="case-cloud-fill" x1="230" y1="52" x2="720" y2="590" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="1" stop-color="#edf8ff" />
-            </linearGradient>
-            <linearGradient id="case-cloud-full-fill" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="620">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="0.52" stop-color="#fbfdff" />
-              <stop offset="1" stop-color="#e6f0fb" />
-            </linearGradient>
-            <radialGradient id="case-cloud-full-sheen" gradientUnits="userSpaceOnUse" cx="396" cy="164" r="396">
-              <stop offset="0" stop-color="#fffaf0" stop-opacity="0.85" />
-              <stop offset="1" stop-color="#fffaf0" stop-opacity="0" />
-            </radialGradient>
-            <filter id="case-cloud-full-soft" x="-20%" y="-28%" width="140%" height="156%">
-              <feGaussianBlur stdDeviation="5" />
-            </filter>
-            <filter id="case-cloud-full-cast" x="-45%" y="-70%" width="190%" height="240%">
-              <feGaussianBlur stdDeviation="26" />
-            </filter>
-            <linearGradient id="case-cloud-tablet-fill" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="620">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="0.55" stop-color="#fafdff" />
+            <linearGradient id="case-cloud-fill" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="640">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".55" stop-color="#fafdff" />
               <stop offset="1" stop-color="#e6f1fa" />
             </linearGradient>
-            <radialGradient id="case-cloud-tablet-sheen" gradientUnits="userSpaceOnUse" cx="396" cy="164" r="396">
-              <stop offset="0" stop-color="#fffdf5" stop-opacity="0.78" />
-              <stop offset="1" stop-color="#fffdf5" stop-opacity="0" />
+            <radialGradient id="case-cloud-sheen" gradientUnits="userSpaceOnUse" cx="315" cy="168" r="315">
+              <stop offset="0" stop-color="#fff" stop-opacity=".88" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
             </radialGradient>
-            <filter id="case-cloud-tablet-soft" x="-14%" y="-18%" width="128%" height="136%">
-              <feGaussianBlur stdDeviation="3" />
-            </filter>
-            <filter id="case-cloud-tablet-shadow" x="-22%" y="-36%" width="144%" height="172%">
-              <feGaussianBlur stdDeviation="18" />
-            </filter>
           </defs>
-          <g class="case__cloud-body-default" fill="url(#case-cloud-fill)">
-            <ellipse cx="600" cy="410" rx="548" ry="192" />
-            <ellipse cx="178" cy="338" rx="164" ry="188" />
-            <ellipse cx="420" cy="242" rx="252" ry="222" />
-            <ellipse cx="735" cy="226" rx="274" ry="226" />
-            <ellipse cx="1015" cy="345" rx="170" ry="178" />
+          <g fill="url(#case-cloud-fill)">
+            <ellipse cx="450" cy="385" rx="330" ry="200" />
+            <ellipse cx="205" cy="390" rx="180" ry="150" />
+            <ellipse cx="315" cy="255" rx="184" ry="175" />
+            <ellipse cx="485" cy="210" rx="210" ry="190" />
+            <ellipse cx="680" cy="320" rx="205" ry="180" />
+            <ellipse cx="300" cy="500" rx="190" ry="120" />
+            <ellipse cx="495" cy="520" rx="230" ry="122" />
+            <ellipse cx="680" cy="490" rx="178" ry="116" />
           </g>
-          <g class="case__cloud-full case__cloud-full--cast" fill="rgba(41, 92, 152, 0.17)" filter="url(#case-cloud-full-cast)" transform="translate(0 31)">
-            <ellipse cx="600" cy="410" rx="548" ry="192" />
-            <ellipse cx="178" cy="338" rx="164" ry="188" />
-            <ellipse cx="420" cy="242" rx="252" ry="222" />
-            <ellipse cx="735" cy="226" rx="274" ry="226" />
-            <ellipse cx="1015" cy="345" rx="170" ry="178" />
-          </g>
-          <g class="case__cloud-full case__cloud-full--body" fill="url(#case-cloud-full-fill)" filter="url(#case-cloud-full-soft)">
-            <ellipse cx="600" cy="410" rx="548" ry="192" />
-            <ellipse cx="178" cy="338" rx="164" ry="188" />
-            <ellipse cx="420" cy="242" rx="252" ry="222" />
-            <ellipse cx="735" cy="226" rx="274" ry="226" />
-            <ellipse cx="1015" cy="345" rx="170" ry="178" />
-          </g>
-          <g class="case__cloud-full case__cloud-full--sheen" fill="url(#case-cloud-full-sheen)" filter="url(#case-cloud-full-soft)">
-            <ellipse cx="178" cy="304" rx="128" ry="117" />
-            <ellipse cx="420" cy="202" rx="197" ry="138" />
-          </g>
-          <g class="case__cloud-tablet" fill="#386e9a" fill-opacity="0.16" filter="url(#case-cloud-tablet-shadow)" transform="translate(0 28)">
-            <ellipse cx="600" cy="410" rx="548" ry="192" />
-            <ellipse cx="178" cy="338" rx="164" ry="188" />
-            <ellipse cx="420" cy="242" rx="252" ry="222" />
-            <ellipse cx="735" cy="226" rx="274" ry="226" />
-            <ellipse cx="1015" cy="345" rx="170" ry="178" />
-          </g>
-          <g class="case__cloud-tablet" fill="url(#case-cloud-tablet-fill)" filter="url(#case-cloud-tablet-soft)">
-            <ellipse cx="600" cy="410" rx="548" ry="192" />
-            <ellipse cx="178" cy="338" rx="164" ry="188" />
-            <ellipse cx="420" cy="242" rx="252" ry="222" />
-            <ellipse cx="735" cy="226" rx="274" ry="226" />
-            <ellipse cx="1015" cy="345" rx="170" ry="178" />
-          </g>
-          <g class="case__cloud-tablet" fill="url(#case-cloud-tablet-sheen)" filter="url(#case-cloud-tablet-soft)">
-            <ellipse cx="178" cy="304" rx="128" ry="117" />
-            <ellipse cx="420" cy="202" rx="197" ry="138" />
+          <g fill="url(#case-cloud-sheen)" opacity=".72">
+            <ellipse cx="305" cy="220" rx="118" ry="92" />
+            <ellipse cx="460" cy="170" rx="145" ry="100" />
           </g>
         </svg>
-        <svg class="case__cloud-shape case__cloud-shape--mobile" viewBox="0 0 600 650" preserveAspectRatio="none">
+        <svg class="case__cloud-svg case__cloud-svg--tall" viewBox="0 0 600 760" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="case-cloud-fill-mobile" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="610">
-              <stop offset="0" stop-color="#ffffff" />
-              <stop offset="0.55" stop-color="#fafdff" />
+            <linearGradient id="case-cloud-fill-tall" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="750">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".55" stop-color="#fafdff" />
               <stop offset="1" stop-color="#e6f1fa" />
             </linearGradient>
-            <radialGradient id="case-cloud-sheen-mobile" gradientUnits="userSpaceOnUse" cx="218" cy="146" r="235">
-              <stop offset="0" stop-color="#fffdf5" stop-opacity="0.78" />
-              <stop offset="1" stop-color="#fffdf5" stop-opacity="0" />
+            <radialGradient id="case-cloud-sheen-tall" gradientUnits="userSpaceOnUse" cx="230" cy="170" r="230">
+              <stop offset="0" stop-color="#fff" stop-opacity=".88" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
             </radialGradient>
-            <filter id="case-cloud-soft-mobile" x="-14%" y="-18%" width="128%" height="136%">
-              <feGaussianBlur stdDeviation="3" />
-            </filter>
-            <filter id="case-cloud-shadow-mobile" x="-22%" y="-36%" width="144%" height="172%">
-              <feGaussianBlur stdDeviation="18" />
-            </filter>
           </defs>
-          <g fill="#386e9a" fill-opacity="0.16" filter="url(#case-cloud-shadow-mobile)" transform="translate(0 28)">
-            <ellipse cx="300" cy="340" rx="292" ry="290" />
-            <ellipse cx="300" cy="100" rx="175" ry="68" />
+          <g fill="url(#case-cloud-fill-tall)">
+            <ellipse cx="300" cy="420" rx="272" ry="262" />
+            <ellipse cx="205" cy="190" rx="150" ry="140" />
+            <ellipse cx="390" cy="160" rx="168" ry="140" />
+            <ellipse cx="92" cy="420" rx="92" ry="160" />
+            <ellipse cx="508" cy="400" rx="92" ry="170" />
+            <ellipse cx="175" cy="640" rx="165" ry="110" />
+            <ellipse cx="420" cy="648" rx="172" ry="102" />
           </g>
-          <g fill="url(#case-cloud-fill-mobile)" filter="url(#case-cloud-soft-mobile)">
-            <ellipse cx="300" cy="340" rx="292" ry="290" />
-            <ellipse cx="300" cy="100" rx="175" ry="68" />
-          </g>
-          <g fill="url(#case-cloud-sheen-mobile)" filter="url(#case-cloud-soft-mobile)">
-            <ellipse cx="252" cy="132" rx="138" ry="82" />
+          <g fill="url(#case-cloud-sheen-tall)" opacity=".72">
+            <ellipse cx="220" cy="170" rx="110" ry="80" />
+            <ellipse cx="370" cy="135" rx="120" ry="78" />
           </g>
         </svg>
       </div>
       <p class="case__eyebrow">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 5.3L19 9l-5.4 1.7L12 16l-1.6-5.3L5 9l5.4-1.7zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
-        Caso real destacado
+        Caso real
       </p>
       <h2 class="case__title" id="case-title">
         <span>De Zamorano.</span>
-        <span>Un proyecto real,</span>
-        <span>resultados reales.</span>
+        <span>Un proyecto real</span>
+        <span>en Navaluenga.</span>
       </h2>
       <p class="case__lead">
-        Descubre cómo ayudamos a De Zamorano a convertir su visión en una experiencia digital
-        que impulsa ventas y fortalece su marca.
+        Un restaurante del valle del Alberche que quería que lo encontraran, lo reservaran y
+        volvieran. Le hicimos todo lo digital: de la web y los vídeos al club de clientes.
       </p>
       <a class="case__cta" href="/proyectos/de-zamorano">
         <span>Ver caso completo</span>
@@ -157,115 +98,59 @@ const metricIcon = (icon: string) => {
       </a>
     </header>
 
-    <div class="case__showcase" aria-label="Web responsive creada para De Zamorano" data-case-reveal>
+    <div class="case__showcase" data-case-reveal>
       <figure class="case-portrait">
-        <img
-          src="/media/de-zamorano/optimized/portrait-1200.webp"
-          width="1448"
-          height="1086"
-          alt="Composición del proyecto De Zamorano con monitor, móvil, vídeo y pedestal sobre nubes"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-
-      <figure class="case-monitor">
-        <div class="case-monitor__frame">
-          <span class="case-monitor__camera" aria-hidden="true"></span>
-          <span class="case-monitor__screen">
-            <picture>
-              <source
-                media="(max-width: 699px)"
-                srcset="/media/de-zamorano/optimized/captura-larga-860.webp 860w"
-                sizes="calc(100vw - 36px)"
-              />
-              <img
-                src="/media/de-zamorano/optimized/desktop-1440.jpg"
-                srcset="/media/de-zamorano/optimized/desktop-768.jpg 768w, /media/de-zamorano/optimized/desktop-1200.jpg 1200w, /media/de-zamorano/optimized/desktop-1440.jpg 1440w, /media/de-zamorano/optimized/desktop-1815.webp 1815w"
-                sizes="(min-width: 1200px) 52vw, (min-width: 700px) 72vw, calc(100vw - 36px)"
-                width="1440"
-                height="688"
-                alt="Página web responsive de De Zamorano"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </span>
-        </div>
-        <span class="case-monitor__neck" aria-hidden="true"></span>
-        <span class="case-monitor__base" aria-hidden="true"></span>
-      </figure>
-
-      <figure class="case-phone">
-        <div class="case-phone__frame">
-          <span class="case-phone__speaker" aria-hidden="true"></span>
+        <picture>
+          <source media="(max-width: 1199px)" srcset="/media/de-zamorano/optimized/portrait-760.webp" />
           <img
-            src="/media/de-zamorano/optimized/movil-720.webp"
-            width="720"
-            height="1436"
-            alt="Página web de De Zamorano adaptada a móvil"
+            src="/media/de-zamorano/optimized/portrait-1200.webp"
+            srcset="/media/de-zamorano/optimized/portrait-760.webp 760w, /media/de-zamorano/optimized/portrait-1200.webp 1200w"
+            sizes="(min-width: 1200px) 50vw, 92vw"
+            width="1448"
+            height="1086"
+            alt="Web de De Zamorano en un monitor y en un móvil, sobre un pedestal entre nubes"
             loading="lazy"
             decoding="async"
           />
-        </div>
-      </figure>
-
-      <figure class="case-video" aria-label="Fotograma de la presentación del proyecto De Zamorano">
-        <img
-          src="/media/de-zamorano/optimized/steak-640.jpg"
-          srcset="/media/de-zamorano/optimized/steak-480.jpg 480w, /media/de-zamorano/optimized/steak-640.jpg 640w"
-          sizes="(min-width: 700px) 17vw, 34vw"
-          width="640"
-          height="360"
-          alt="Steak tartar preparado por De Zamorano"
-          loading="lazy"
-          decoding="async"
-        />
-        <span class="case-video__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z" /></svg>
-        </span>
+        </picture>
       </figure>
     </div>
 
     <div class="case__proof" data-case-reveal>
-      <ul class="case-metrics" aria-label="Resultados del proyecto">
+      <p class="case__proof-title">Lo que hicimos</p>
+      <ul class="case-metrics" aria-label="Lo que hicimos para De Zamorano">
         {
-          metrics.map((metric) => (
+          deZamoranoDeliverables.map((item) => (
             <li class="case-metric">
               <span class="case-metric__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d={metricIcon(metric.icon)} /></svg>
+                <svg viewBox="0 0 24 24"><path d={deliverableIconPath[item.icon]} /></svg>
               </span>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
+              <span class="case-metric__text">
+                <strong>{item.title}</strong>
+                <span>{item.detail}</span>
+              </span>
             </li>
           ))
         }
       </ul>
-
-      <p class="case__verified">
-        <span class="case__verified-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.3-2.8 7.6-7 9.5C7.8 18.6 5 15.3 5 11V6zM8.5 12l2.2 2.2 4.8-5" /></svg>
-        </span>
-        <span><strong>Resultados medidos. Impacto real.</strong> Datos verificados durante los primeros 3 meses en línea.</span>
-      </p>
     </div>
 
-    <aside class="case-testimonial" aria-label="Testimonio de De Zamorano" data-case-reveal>
+    <figure class="case-testimonial" data-case-reveal>
       <p class="case-testimonial__stars" aria-label="Cinco estrellas">★★★★★</p>
-      <blockquote>“Altaria Lights entendió nuestras necesidades y superó nuestras expectativas.”</blockquote>
-      <footer>
+      <blockquote>“{testimonial.quote}”</blockquote>
+      <figcaption>
         <img
           class="case-testimonial__avatar"
-          src="/media/de-zamorano/optimized/alfredo-160.jpg"
+          src={testimonial.avatar}
           width="160"
           height="160"
           alt=""
           loading="lazy"
           decoding="async"
         />
-        <span><strong>Alfredo Zamorano.</strong><small>Director General, De Zamorano</small></span>
-      </footer>
-    </aside>
+        <span><strong>{testimonial.author}</strong><small>{testimonial.role}</small></span>
+      </figcaption>
+    </figure>
   </div>
   <SectionCloudBridge variant="case-how" />
 </section>
@@ -293,7 +178,6 @@ const metricIcon = (icon: string) => {
   .case {
     position: relative;
     isolation: isolate;
-    min-height: 100svh;
     overflow: clip;
     color: #102f5f;
     background:
@@ -301,527 +185,247 @@ const metricIcon = (icon: string) => {
       linear-gradient(180deg, #dceefa 0%, #5aa8df 8%, #8fc8e9 52%, #d9ecf8 100%);
   }
 
-  .case__atmosphere {
-    position: absolute;
-    z-index: -2;
-    pointer-events: none;
-  }
-
-  .case__atmosphere { inset: 0; }
-
+  .case__atmosphere { position: absolute; z-index: -2; inset: 0; pointer-events: none; }
   .case__cloud { position: absolute; border-radius: 50%; background: rgba(244, 251, 255, .82); }
   .case__cloud--one { width: 44vw; height: 18vw; left: -9vw; bottom: -4vw; }
   .case__cloud--two { width: 52vw; height: 21vw; left: 27vw; bottom: -8vw; }
   .case__cloud--three { width: 38vw; height: 18vw; right: -8vw; bottom: -3vw; }
 
+  /* ---- Rejilla ------------------------------------------------------- */
+
   .case__inner {
-    position: relative;
     display: grid;
-    grid-template-columns: minmax(390px, .88fr) minmax(600px, 1.34fr);
-    grid-template-rows: auto auto;
-    gap: clamp(16px, 2.5vh, 28px) clamp(38px, 4vw, 76px);
-    width: min(100% - 2 * var(--gutter), 1680px);
-    height: 100svh;
-    min-height: 100svh;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'copy' 'show' 'proof' 'quote';
+    justify-items: center;
+    gap: clamp(22px, 3vw, 36px);
+    width: min(100% - 2 * var(--gutter), 1560px);
     margin: 0 auto;
-    padding: clamp(36px, 5.5vh, 64px) 0;
-    box-sizing: border-box;
-    align-content: center;
+    padding: clamp(96px, 11vh, 132px) 0 clamp(110px, 13vh, 170px);
   }
+
+  .case__copy { grid-area: copy; }
+  .case__showcase { grid-area: show; }
+  .case__proof { grid-area: proof; }
+  .case-testimonial { grid-area: quote; }
+
+  @media (min-width: 1200px) {
+    .case__inner {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-areas:
+        'copy  show'
+        'proof quote';
+      align-items: center;
+      column-gap: clamp(40px, 4vw, 88px);
+      row-gap: clamp(18px, 3vh, 34px);
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .case__proof { align-self: start; }
+    .case-testimonial { align-self: start; }
+  }
+
+  /* ---- Texto sobre su nube --------------------------------------------- */
 
   .case__copy {
     position: relative;
     z-index: 0;
     isolation: isolate;
-    align-self: end;
-    width: 100%;
-    max-width: 620px;
-    padding: clamp(30px, 4vh, 46px) 0 clamp(30px, 3.5vh, 42px);
+    width: min(100%, 660px);
+    box-sizing: border-box;
+    /* El texto vive en la zona segura de la silueta: las esquinas de una
+       nube están vacías, así que el relleno es proporcional a su anchura. */
+    padding: 13% 15% 14%;
+    text-align: center;
   }
 
-  .case__copy-cloud {
+  .case__copy-cloud { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+  .case__cloud-svg {
     position: absolute;
-    z-index: -1;
-    inset: -10px -24px -12px -80px;
-    pointer-events: none;
-  }
-
-  .case__copy-cloud svg {
-    display: block;
+    inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
+    filter: drop-shadow(0 20px 17px rgba(54, 124, 174, 0.22));
   }
-
-  .case__copy-cloud .case__cloud-shape--mobile { display: none; }
-  .case__cloud-full { display: none; }
-  .case__cloud-tablet { display: none; }
-
-  /* Desktop safe area: the graphic cloud deliberately overhangs the copy
-     column, while the content keeps a fixed minimum distance from its
-     shallow left shoulder. This prevents the title, lead and CTA from
-     visually escaping the silhouette at any desktop width. */
-  @media (min-width: 1200px) {
-    .case {
-      min-height: 100vh;
-    }
-
-    .case__inner {
-      height: 100vh;
-      min-height: 100vh;
-    }
-
-    .case__copy {
-      --case-copy-safe-left: clamp(46px, 3.4vw, 64px);
-      width: calc(100% + var(--case-copy-safe-left));
-      max-width: calc(620px + var(--case-copy-safe-left));
-      padding-left: var(--case-copy-safe-left);
-    }
-    .case__copy-cloud { inset: -10px -76px -52px -140px; }
-
-  }
+  .case__cloud-svg--tall { display: none; }
 
   .case__eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    min-height: 38px;
-    padding: 0 15px;
-    border: 1px solid rgba(255,255,255,.82);
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 14px;
+    border: 1px solid rgba(43,129,212,.14);
     border-radius: 999px;
-    background: rgba(247,252,255,.84);
-    box-shadow: 0 13px 30px -22px rgba(11,53,99,.64);
+    background: rgba(234,245,253,.9);
     font-size: 11px;
     font-weight: 750;
-    letter-spacing: .04em;
+    letter-spacing: .05em;
     text-transform: uppercase;
     color: #196ec0;
   }
-
-  .case__eyebrow svg { width: 18px; fill: none; stroke: #2b81d4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .case__eyebrow svg { width: 17px; fill: none; stroke: #2b81d4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
   .case__title {
     display: grid;
-    margin-top: 19px;
+    margin-top: 16px;
     font-family: var(--font-display);
-    font-size: clamp(42px, 3.2vw, 56px);
+    font-size: clamp(30px, 2.7vw, 50px);
     font-weight: 900;
-    line-height: .94;
-    letter-spacing: -.015em;
+    line-height: .98;
+    letter-spacing: -.01em;
     text-transform: uppercase;
     color: #102f5f;
   }
 
-  .case__lead { max-width: 48ch; margin-top: 19px; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.52; color: rgba(20, 62, 103, .76); }
+  .case__lead {
+    max-width: 44ch;
+    margin: 16px auto 0;
+    font-size: clamp(14px, 1vw, 17px);
+    line-height: 1.55;
+    color: rgba(20, 62, 103, .8);
+  }
 
   .case__cta {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    min-width: 210px;
+    gap: 22px;
     min-height: 48px;
     margin-top: 20px;
-    padding: 0 20px;
+    padding: 0 22px;
     border-radius: 999px;
     color: #fff;
     background: linear-gradient(135deg, #153d70, #072854);
     box-shadow: 0 14px 26px -16px rgba(6,32,67,.82);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 750;
     text-decoration: none;
     transition: transform 180ms ease, box-shadow 180ms ease;
   }
-
   .case__cta svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
   .case__cta:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -16px rgba(6,32,67,.92); }
   .case__cta:hover svg { transform: translateX(4px); }
   .case__cta:focus-visible { outline: 3px solid rgba(9,74,139,.48); outline-offset: 4px; }
 
-  .case__showcase { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: center; min-height: min(68svh, 650px); }
+  /* ---- Bodegón ---------------------------------------------------------- */
 
-  .case-portrait { display: none; margin: 0; pointer-events: none; }
-  .case-portrait img { display: block; width: 100%; height: auto; object-fit: contain; }
-
-  .case-monitor { position: absolute; top: 4%; right: 0; width: 90%; margin: 0; }
-  .case-monitor__frame { position: relative; padding: clamp(8px, .65vw, 12px); border: 2px solid rgba(255,255,255,.9); border-radius: 27px; background: linear-gradient(145deg, #e6edf3, #abb9c4); box-shadow: 0 30px 56px -36px rgba(5,38,76,.58); transform: perspective(1200px) rotateY(-1.5deg) rotateZ(-.6deg); }
-  .case-monitor__screen { display: block; aspect-ratio: 1815 / 867; overflow: auto; border-radius: 18px; background: #0b1725; scrollbar-width: none; }
-  .case-monitor__screen::-webkit-scrollbar { display: none; }
-  .case-monitor__screen picture { display: block; width: 100%; }
-  .case-monitor__frame img { display: block; width: 100%; height: auto; }
-  .case-monitor__camera { position: absolute; z-index: 2; top: 5px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #728494; transform: translateX(-50%); }
-  .case-monitor__neck { display: block; width: 17%; height: clamp(58px, 8vh, 80px); margin: -2px auto 0; background: linear-gradient(90deg, #9eacb8, #e8eff4 48%, #aebbc5); clip-path: polygon(26% 0,74% 0,92% 100%,8% 100%); }
-  .case-monitor__base { display: block; width: 38%; height: 18px; margin: -3px auto 0; border-radius: 50%; background: linear-gradient(180deg, #eef3f6, #8f9ca6); box-shadow: 0 14px 20px -14px rgba(5,38,76,.6); }
-
-  .case-phone { position: absolute; z-index: 3; left: 2%; bottom: 8%; width: 16%; aspect-ratio: .535; margin: 0; transform: rotate(-2deg); }
-  .case-phone__frame { position: relative; height: 100%; padding: 8px; overflow: hidden; border: 2px solid rgba(255,255,255,.86); border-radius: 28px; background: linear-gradient(#06090d,#06090d) content-box, linear-gradient(145deg,#e9eef1,#8c99a3) border-box; box-shadow: 0 25px 38px -22px rgba(4,29,60,.8); }
-  .case-phone__frame img { display: block; width: 100%; height: 100%; border-radius: 21px; object-fit: contain; object-position: center top; }
-  .case-phone__speaker { position: absolute; z-index: 2; top: 12px; left: 50%; width: 33%; height: 6px; border-radius: 99px; background: #070d14; transform: translateX(-50%); }
-
-  /* The hero's richer cloud/material treatment belongs only to the full
-     desktop scene. Compact tiers retain their lighter paint and geometry. */
-  @media (min-width: 1020px) {
-    :global(html[data-performance-tier='full']) .case { z-index: 3; overflow: visible; }
-    :global(html[data-performance-tier='full']) .case__cloud-body-default { display: none; }
-    :global(html[data-performance-tier='full']) .case__cloud-full { display: block; }
-    :global(html[data-performance-tier='full']) .case__cloud-full--body { opacity: .95; }
-    :global(html[data-performance-tier='full']) .case__cloud-full--sheen { opacity: .5; mix-blend-mode: soft-light; }
-
-    :global(html[data-performance-tier='full']) .case__cloud { display: none; }
-
-    :global(html[data-performance-tier='full']) .case__showcase {
-      display: grid;
-      min-height: min(76svh, 760px);
-      place-items: center;
-    }
-    :global(html[data-performance-tier='full']) .case-portrait {
-      display: block;
-      width: min(100%, clamp(600px, 52vw, 920px));
-    }
-    :global(html[data-performance-tier='full']) .case-monitor,
-    :global(html[data-performance-tier='full']) .case-phone,
-    :global(html[data-performance-tier='full']) .case-video {
-      display: none;
-    }
-
-    :global(html[data-performance-tier='full']) .case-monitor__frame {
-      padding: clamp(5px, .38vw, 7px);
-      border: 1px solid rgba(255,255,255,.78);
-      border-radius: 19px;
-      background: linear-gradient(145deg, rgba(255,255,255,.96) 0%, rgba(210,220,228,.98) 22%, rgba(141,154,165,.98) 62%, rgba(232,238,242,.98) 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(56,70,82,.28), 0 28px 54px -35px rgba(5,30,61,.72), 0 9px 18px -15px rgba(4,25,51,.58);
-      transform: perspective(1400px) rotateY(-.8deg) rotateZ(-.3deg);
-    }
-    :global(html[data-performance-tier='full']) .case-monitor__frame::after {
-      content: '';
-      position: absolute;
-      z-index: 3;
-      inset: 1px;
-      border: 1px solid rgba(255,255,255,.48);
-      border-radius: 17px;
-      box-shadow: inset 0 0 0 1px rgba(32,47,60,.12);
-      pointer-events: none;
-    }
-    :global(html[data-performance-tier='full']) .case-monitor__screen {
-      border-radius: 13px;
-      outline: 1px solid rgba(5,12,20,.72);
-      outline-offset: -1px;
-      background: #03070b;
-    }
-    :global(html[data-performance-tier='full']) .case-monitor__camera {
-      top: 2px;
-      width: 3px;
-      height: 3px;
-      background: radial-gradient(circle at 38% 35%, #8fc6e4 0 14%, #344b60 20% 48%, #0a121a 70%);
-      box-shadow: 0 0 0 1px rgba(15,28,39,.34);
-    }
-    :global(html[data-performance-tier='full']) .case-monitor__neck {
-      width: 13%;
-      margin-top: -1px;
-      background: linear-gradient(90deg, #a7b3bd 0%, #f4f7f9 46%, #dce3e8 58%, #98a6b1 100%);
-      clip-path: polygon(31% 0,69% 0,84% 100%,16% 100%);
-      filter: drop-shadow(0 8px 7px rgba(22,43,63,.14));
-    }
-    :global(html[data-performance-tier='full']) .case-monitor__base {
-      width: 34%;
-      height: 10px;
-      margin-top: -1px;
-      background: linear-gradient(180deg, #f7f9fa 0%, #d5dde3 42%, #8e9ba5 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 17px -13px rgba(5,38,76,.62);
-    }
-
-    :global(html[data-performance-tier='full']) .case-phone { transform: rotate(-1deg); }
-    :global(html[data-performance-tier='full']) .case-phone__frame {
-      padding: 4px;
-      border: 1px solid rgba(255,255,255,.78);
-      border-radius: 22px;
-      background: linear-gradient(#030609,#030609) content-box, linear-gradient(145deg,#fafcfd 0%,#b8c3cb 38%,#778691 67%,#e9eef1 100%) border-box;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 1px rgba(24,35,44,.45), 0 25px 42px -23px rgba(4,25,53,.86), 0 7px 15px -11px rgba(2,18,38,.7);
-    }
-    :global(html[data-performance-tier='full']) .case-phone__frame::after {
-      content: '';
-      position: absolute;
-      z-index: 3;
-      inset: 1px;
-      border: 1px solid rgba(255,255,255,.46);
-      border-radius: 20px;
-      box-shadow: inset 0 0 0 1px rgba(12,22,30,.26);
-      pointer-events: none;
-    }
-    :global(html[data-performance-tier='full']) .case-phone__frame img {
-      border-radius: 17px;
-      object-fit: contain;
-      object-position: center top;
-      image-rendering: auto;
-    }
-    :global(html[data-performance-tier='full']) .case-phone__speaker {
-      top: 7px;
-      width: 24%;
-      height: 3px;
-      background: linear-gradient(180deg,#05090d,#19232b);
-      box-shadow: 0 1px 0 rgba(255,255,255,.08);
-    }
-  }
-
-  .case-video { position: absolute; z-index: 4; top: 23%; right: -1%; width: 27%; margin: 0; padding: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,.95); border-radius: 22px; background: #f8fbfd; box-shadow: 0 24px 40px -26px rgba(7,38,75,.72); }
-  .case-video img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 18px; object-fit: cover; }
-  .case-video__play { position: absolute; inset: 50% auto auto 50%; display: grid; width: 54px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(255,255,255,.95); border-radius: 50%; background: rgba(248,252,255,.92); box-shadow: 0 9px 20px -13px rgba(4,29,60,.9); color: #102f5f; transform: translate(-50%,-50%); }
-  .case-video__play svg { width: 25px; fill: currentColor; }
-
-  .case__proof { align-self: start; }
-  .case-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .case-metric { display: grid; min-width: 0; min-height: 124px; padding: 13px 8px; justify-items: center; align-content: center; border: 1px solid rgba(255,255,255,.82); border-radius: 20px; background: rgba(249,252,255,.74); box-shadow: 0 16px 30px -27px rgba(5,38,76,.6); text-align: center; transition: transform 180ms ease, background-color 180ms ease; }
-  .case-metric:hover { transform: translateY(-4px); background: rgba(255,255,255,.88); }
-  .case-metric__icon { display: grid; width: 36px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: rgba(228,242,252,.94); color: #155da4; box-shadow: 0 8px 16px -13px rgba(5,38,76,.8); }
-  .case-metric__icon svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .case-metric strong { margin-top: 7px; font-size: clamp(20px, 1.55vw, 27px); line-height: 1; color: #102f5f; }
-  .case-metric > span:last-child { max-width: 13ch; margin-top: 6px; font-size: 10px; line-height: 1.3; color: rgba(18,54,92,.8); }
-
-  .case__verified { display: flex; align-items: center; gap: 10px; margin-top: 13px; font-size: 10px; line-height: 1.35; color: rgba(17,55,94,.72); }
-  .case__verified strong { display: block; color: #123765; }
-  .case__verified-icon { display: grid; width: 32px; flex: 0 0 32px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: rgba(246,251,255,.78); color: #2b81d4; }
-  .case__verified-icon svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-
-  .case-testimonial { position: absolute; z-index: 5; right: 0; bottom: clamp(22px, 3.5vh, 40px); width: min(25%, 304px); padding: 21px; border: 1px solid rgba(255,255,255,.92); border-radius: 26px; background: rgba(249,252,255,.9); box-shadow: 0 24px 42px -30px rgba(5,38,76,.66); transform: rotate(.8deg); }
-  .case-testimonial__stars { color: #f0b858; font-size: 16px; letter-spacing: .08em; }
-  .case-testimonial blockquote { margin: 11px 0 15px; font-size: 13px; line-height: 1.45; color: #163864; }
-  .case-testimonial footer { display: flex; align-items: center; gap: 11px; }
-  .case-testimonial__avatar { display: block; width: 48px; height: 48px; flex: 0 0 48px; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; object-fit: cover; box-shadow: 0 8px 18px -12px rgba(5,38,76,.8); }
-  .case-testimonial footer > span:last-child { display: grid; }
-  .case-testimonial footer strong { font-size: 12px; }
-  .case-testimonial footer small { margin-top: 2px; font-size: 10px; line-height: 1.35; color: rgba(20,58,96,.67); }
+  .case__showcase { width: min(100%, 760px); }
+  .case-portrait { margin: 0; }
+  .case-portrait img { display: block; width: 100%; height: auto; }
 
   @media (min-width: 1200px) {
-    .case-testimonial {
-      width: min(37.5%, 456px);
-      padding: clamp(27px, 1.7vw, 32px);
-      border-radius: 36px;
-    }
-
-    .case-testimonial__stars { font-size: 22px; }
-    .case-testimonial blockquote {
-      max-width: 32ch;
-      margin: 17px 0 24px;
-      font-size: clamp(16px, 1vw, 18px);
-      line-height: 1.5;
-    }
-    .case-testimonial footer { gap: 16px; }
-    .case-testimonial__avatar { width: 72px; height: 72px; flex-basis: 72px; }
-    .case-testimonial footer strong { font-size: 16px; }
-    .case-testimonial footer small { margin-top: 4px; font-size: 12px; }
+    /* Tope por altura: en pantallas anchas y bajas el bodegón no puede
+       empujar la segunda fila fuera de la primera pantalla. */
+    .case__showcase { width: min(100%, 920px, calc(62vh * 1448 / 1086)); }
   }
 
-  .case--enhanced [data-case-reveal] { opacity: 0; transform: translateY(18px); }
-  .case--enhanced.is-visible [data-case-reveal] { opacity: 1; transform: translateY(0); transition: opacity 520ms ease, transform 620ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--case-order, 0) * 70ms); }
+  /* ---- Lo que hicimos -------------------------------------------------- */
 
-  @media (max-width: 1199px) {
-    .case__inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; width: min(100% - 56px, 920px); height: auto; min-height: 100svh; padding: 44px 0; gap: 14px; text-align: center; }
-    .case__copy { justify-self: center; max-width: 720px; padding: 22px 52px 26px; }
-    .case__copy-cloud { inset: -24px -32px -28px; }
-    .case__eyebrow { margin-inline: auto; }
-    .case__lead { margin-inline: auto; }
-    .case__title { font-size: clamp(40px, 5.8vw, 54px); }
-    .case__lead { margin-top: 16px; }
-    .case__cta { margin-top: 17px; }
-    .case__showcase { grid-column: 1; grid-row: 2; width: min(100%, 780px); min-height: clamp(350px, 38svh, 420px); margin: 22px auto 0; }
-    .case-monitor { top: 0; right: 8%; width: 84%; }
-    .case-monitor__neck { height: clamp(50px, 6vh, 68px); }
-    .case-phone { left: 10%; bottom: 7%; width: 14%; }
-    .case-video { top: 22%; right: 5%; width: 23%; }
-    .case__proof { grid-row: 3; width: min(100%, 720px); margin: 0 auto; }
-    .case-metric { min-height: 102px; }
-    .case-testimonial { position: relative; grid-row: 4; right: auto; bottom: auto; width: min(100%, 560px); margin: 0 auto; padding: 16px 20px; text-align: left; transform: none; }
-    .case-testimonial blockquote { margin-block: 8px 12px; }
-    .case__verified { justify-content: center; text-align: left; }
+  .case__proof { width: min(100%, 660px); }
+  .case__proof-title {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #134f8f;
+  }
+  /* Nueve trabajos: pastillas que fluyen. El detalle aparece al pasar por
+     encima en escritorio y queda siempre accesible como texto. */
+  .case-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .case-metric {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 15px 6px 7px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 999px;
+    background: rgba(249,252,255,.86);
+    box-shadow: 0 12px 24px -20px rgba(5,38,76,.6);
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+  .case-metric:hover { transform: translateY(-2px); background: #fff; }
+  .case-metric__icon { display: grid; flex: 0 0 32px; width: 32px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #e4f2fc, #cfe6f8); color: #155da4; }
+  .case-metric__icon svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .case-metric__text strong { font-size: 14px; line-height: 1.2; color: #102f5f; white-space: nowrap; }
+  .case-metric__text > span {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    width: max-content;
+    max-width: 220px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: #0b2c58;
+    color: #fff;
+    font-size: 12.5px;
+    line-height: 1.35;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .case-metric:hover .case-metric__text > span { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---- Reseña ----------------------------------------------------------- */
+
+  .case-testimonial {
+    width: min(100%, 560px);
+    margin: 0;
+    padding: clamp(20px, 1.8vw, 30px);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 28px;
+    background: rgba(249,252,255,.92);
+    box-shadow: 0 24px 42px -30px rgba(5,38,76,.66);
+    box-sizing: border-box;
+  }
+  .case-testimonial__stars { color: #f0b858; font-size: 18px; letter-spacing: .08em; }
+  .case-testimonial blockquote { margin: 10px 0 16px; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.5; color: #163864; }
+  .case-testimonial figcaption { display: flex; align-items: center; gap: 14px; }
+  .case-testimonial__avatar { display: block; width: 56px; height: 56px; flex: 0 0 56px; border: 2px solid rgba(255,255,255,.9); border-radius: 50%; object-fit: cover; box-shadow: 0 8px 18px -12px rgba(5,38,76,.8); }
+  .case-testimonial figcaption > span { display: grid; }
+  .case-testimonial figcaption strong { font-size: 15px; }
+  .case-testimonial figcaption small { margin-top: 2px; font-size: 13px; line-height: 1.35; color: rgba(20,58,96,.7); }
+
+  @media (min-width: 1200px) {
+    .case-testimonial { justify-self: center; }
   }
 
-  @media (min-width: 700px) and (max-width: 1199px) and (max-height: 1050px) {
-    .case__inner { padding-block: 34px; gap: 12px; }
-    .case__copy { padding: 22px 56px 26px; }
-    .case__eyebrow { min-height: 34px; }
-    .case__title { margin-top: 14px; font-size: clamp(38px, 5.2vw, 48px); }
-    .case__lead { margin-top: 11px; font-size: 14px; }
-    .case__cta { min-height: 44px; margin-top: 12px; }
-    .case__showcase { min-height: clamp(330px, 36svh, 370px); }
-    .case-monitor { right: 10%; width: 80%; }
-    .case-phone { left: 12%; width: 13%; }
-    .case-video { right: 8%; width: 21%; }
-    .case-metric { min-height: 94px; padding-block: 9px; }
-    .case-metric__icon { width: 31px; }
-    .case-metric strong { font-size: 21px; }
-    .case__verified { margin-top: 9px; }
-    .case-testimonial { padding: 14px 18px; }
-    .case-testimonial__stars { font-size: 14px; }
-    .case-testimonial blockquote { font-size: 12px; }
-    .case-testimonial__avatar { width: 42px; height: 42px; flex-basis: 42px; }
-  }
-
-  @media (min-width: 700px) and (max-width: 1199px) and (max-height: 820px) {
-    .case__inner { grid-template-columns: minmax(330px, .78fr) minmax(470px, 1.22fr); grid-template-rows: auto auto; width: min(100% - 48px, 1120px); height: 100svh; min-height: 680px; padding-block: 28px; gap: 12px 26px; text-align: left; }
-    .case__copy { grid-column: 1; grid-row: 1; align-self: end; max-width: 430px; padding: 24px 0; }
-    .case__copy-cloud { inset: -12px -38px -14px -34px; }
-    .case__eyebrow, .case__lead { margin-inline: 0; }
-    .case__title { font-size: clamp(31px, 3.4vw, 36px); }
-    .case__showcase { grid-column: 2; grid-row: 1 / span 2; width: 100%; min-height: 470px; }
-    .case-monitor { top: 8%; right: 1%; width: 90%; }
-    .case-phone { left: 2%; bottom: 9%; width: 15%; }
-    .case-video { top: 24%; right: 0; width: 26%; }
-    .case__proof { grid-column: 1; grid-row: 2; width: 100%; align-self: start; }
-    .case-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .case-metric { min-height: 82px; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; justify-items: start; text-align: left; }
-    .case-metric__icon { grid-row: 1 / span 2; align-self: center; }
-    .case-metric strong { margin-top: 0; }
-    .case-metric > span:last-child { max-width: none; margin-top: 2px; }
-    .case__verified { justify-content: flex-start; }
-    .case-testimonial { position: absolute; right: 0; bottom: 22px; width: 230px; margin: 0; }
-  }
-
-  @media (min-width: 1020px) and (max-width: 1199px) and (max-height: 820px) {
-    :global(html[data-device-class='desktop']) .case { overflow: clip; }
-    :global(html[data-performance-tier='full']) .case__inner { min-height: 100svh; }
-    .case__copy { padding-left: 42px; }
-  }
-
-  @media (min-width: 700px) and (max-width: 1019px) {
-    .case__cloud-body-default { display: none; }
-    .case__cloud-tablet { display: block; }
-
-    .case__showcase {
-      display: grid;
-      place-items: center;
-    }
-
-    .case-portrait {
-      display: block;
-      width: min(100%, clamp(560px, 80vw, 700px));
-    }
-
-    .case-monitor,
-    .case-phone,
-    .case-video {
-      display: none;
-    }
-
-    .case-monitor__frame {
-      padding: 5px;
-      border: 1px solid rgba(255,255,255,.82);
-      border-radius: 19px;
-      background: linear-gradient(145deg, #f6f9fb 0%, #c7d1d8 38%, #8998a3 70%, #eef3f6 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 1px rgba(48,63,75,.24), 0 24px 42px -30px rgba(5,38,76,.72);
-      transform: perspective(1300px) rotateY(-.7deg) rotateZ(-.25deg);
-    }
-
-    .case-monitor__screen {
-      border-radius: 13px;
-      outline: 1px solid rgba(5,12,20,.68);
-      outline-offset: -1px;
-    }
-
-    .case-monitor__camera {
-      top: 2px;
-      width: 3px;
-      height: 3px;
-      background: radial-gradient(circle at 38% 35%, #8fc6e4 0 14%, #344b60 20% 48%, #0a121a 70%);
-    }
-
-    .case-monitor__neck {
-      width: 13%;
-      height: clamp(46px, 5.5vh, 60px);
-      margin-top: -1px;
-      background: linear-gradient(90deg, #a7b3bd 0%, #f4f7f9 46%, #dce3e8 58%, #98a6b1 100%);
-      clip-path: polygon(31% 0,69% 0,84% 100%,16% 100%);
-      filter: drop-shadow(0 7px 6px rgba(22,43,63,.13));
-    }
-
-    .case-monitor__base {
-      width: 33%;
-      height: 11px;
-      margin-top: -1px;
-      background: linear-gradient(180deg, #f7f9fa 0%, #d5dde3 42%, #8e9ba5 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 11px 16px -13px rgba(5,38,76,.58);
-    }
-
-    .case-phone {
-      transform: rotate(-1deg);
-    }
-
-    .case-phone__frame {
-      padding: 4px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 20px;
-      background: linear-gradient(#030609,#030609) content-box, linear-gradient(145deg,#fafcfd 0%,#b8c3cb 38%,#778691 67%,#e9eef1 100%) border-box;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.94), inset 0 -1px 1px rgba(24,35,44,.4), 0 22px 36px -23px rgba(4,25,53,.82);
-    }
-
-    .case-phone__frame img {
-      border-radius: 15px;
-      object-fit: contain;
-      object-position: center top;
-      image-rendering: auto;
-    }
-
-    .case-phone__speaker {
-      top: 7px;
-      width: 24%;
-      height: 3px;
-      background: linear-gradient(180deg,#05090d,#19232b);
-    }
-
-    .case-video {
-      padding: 3px;
-      border-width: 1px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(218,227,233,.96));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 22px 38px -28px rgba(7,38,75,.78);
-    }
-
-    .case-video img {
-      border-radius: 12px;
-    }
-
-    .case-video__play {
-      width: 44px;
-      border-width: 1px;
-      box-shadow: 0 8px 17px -12px rgba(4,29,60,.88);
-    }
-  }
+  /* ---- Móvil ------------------------------------------------------------ */
 
   @media (max-width: 699px) {
     .case__cloud--one { width: 84vw; height: 34vw; }
     .case__cloud--two { width: 110vw; height: 42vw; left: 5vw; }
     .case__cloud--three { width: 82vw; height: 36vw; }
-    .case__inner { width: 100%; height: auto; min-height: 0; padding: 68px 18px 72px; gap: 38px; }
-    .case__copy { max-width: 410px; padding: 30px clamp(16px, 5vw, 22px) 38px; }
-    .case__copy-cloud { inset: -22px -24px -28px; }
-    .case__copy-cloud .case__cloud-shape--wide { display: none; }
-    .case__copy-cloud .case__cloud-shape--mobile { display: block; }
-    .case__eyebrow { min-height: 38px; padding-inline: 14px; font-size: 10px; }
-    .case__title { margin-top: 19px; font-size: clamp(30px, 8.7vw, 41px); line-height: 1; }
-    .case__lead { max-width: 37ch; margin-top: 17px; font-size: 14px; line-height: 1.5; }
-    .case__cta { min-width: 216px; min-height: 48px; margin-top: 20px; }
-    .case__showcase { width: 100%; min-height: clamp(445px, 135vw, 540px); margin: 12px 0 30px; }
-    .case-monitor { top: 0; right: 0; width: 100%; }
-    .case-monitor__frame { padding: 7px; border-radius: 25px; transform: none; }
-    .case-monitor__screen { aspect-ratio: .68; border-radius: 18px; }
-    .case-monitor__frame img { object-position: center top; }
-    .case-monitor__neck, .case-monitor__base { display: none; }
-    .case-phone { display: none; }
-    .case-video { display: none; }
-    .case-video img { border-radius: 12px; }
-    .case-video__play { width: 42px; }
-    .case__proof { width: 100%; margin: 0; overflow: visible; }
-    .case-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; }
-    .case-metric { min-height: 124px; padding: 14px 10px; }
-    .case-metric strong { font-size: 24px; }
-    .case-metric > span:last-child { max-width: 15ch; font-size: 10px; }
-    .case__verified { display: none; }
-    .case-testimonial { width: 100%; padding: 21px; border-radius: 24px; }
-    .case-testimonial blockquote { margin-block: 10px 16px; font-size: 14px; }
-    .case-testimonial__avatar { width: 52px; height: 52px; flex-basis: 52px; }
+    .case__inner { width: calc(100% - 32px); padding: 72px 0 84px; gap: 26px; }
+    .case__copy { padding: 20% 12% 19%; }
+    .case__cloud-svg--wide { display: none; }
+    .case__cloud-svg--tall { display: block; }
+    .case__title { font-size: clamp(26px, 7.6vw, 36px); }
+    .case__lead { font-size: 14px; }
+    .case-metric__text strong { font-size: 13.5px; }
   }
+
+
+  /* ---- Niveles de rendimiento ------------------------------------------ */
+
+  @media (min-width: 1020px) {
+    :global(html[data-performance-tier='full']) .case { z-index: 3; overflow: visible; }
+    :global(html[data-performance-tier='full']) .case__cloud { display: none; }
+  }
+  :global(html[data-performance-tier='lite']) .case__cloud-svg { filter: none; }
+
+  .case--enhanced [data-case-reveal] { opacity: 0; transform: translateY(18px); }
+  .case--enhanced.is-visible [data-case-reveal] { opacity: 1; transform: translateY(0); transition: opacity 520ms ease, transform 620ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--case-order, 0) * 70ms); }
 
   @media (prefers-reduced-motion: reduce) {
     .case--enhanced [data-case-reveal], .case--enhanced.is-visible [data-case-reveal] { opacity: 1; transform: none; transition: none; }
-    .case__cta, .case-video, .case-metric { transition: none; }
+    .case__cta, .case-metric, .case-metric__text > span { transition: none; }
   }
 </style>

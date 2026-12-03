@@ -4,10 +4,10 @@ import ServiceInterestTracker from '../components/contact/ServiceInterestTracker
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import WebIcon from '../components/web/WebIcon.astro';
 import Base from '../layouts/Base.astro';
-import { createServiceSchema } from '../lib/seo';
+import { createBreadcrumbSchema, createServiceSchema } from '../lib/seo';
 
 const contactHref = '/contacto?interes=desarrollo-web';
-const seoDescription = 'Diseñamos páginas web rápidas, profesionales y orientadas a conversión para negocios y empresas que quieren mejorar su presencia y captar clientes.';
+const seoDescription = 'Diseño y desarrollo de páginas web para negocios de Ávila y Toledo: rápidas, fáciles de usar en el móvil, con SEO local y pensadas para que te contacten.';
 const serviceSchema = createServiceSchema(
   Astro.site ?? new URL(Astro.url.origin),
   '/desarrollo-web',
@@ -15,6 +15,7 @@ const serviceSchema = createServiceSchema(
   seoDescription,
   'Diseño y desarrollo web profesional',
 );
+const breadcrumbSchema = createBreadcrumbSchema(Astro.site ?? new URL(Astro.url.origin), [{ name: 'Desarrollo web', path: '/desarrollo-web' }]);
 
 const headerNav = [
   { label: 'Servicios', href: '/servicios' },
@@ -121,10 +122,10 @@ const included = [
 ---
 
 <Base
-  title="Desarrollo Web para Negocios | Altaria Lights"
+  title="Diseño Web en Ávila y Toledo para Negocios | Altaria Lights"
   description={seoDescription}
   canonical="/desarrollo-web"
-  schema={serviceSchema}
+  schema={[serviceSchema, breadcrumbSchema]}
 >
   <ServiceInterestTracker interest="desarrollo-web" />
   <FloatingHeader
@@ -692,7 +693,7 @@ const included = [
     padding-inline: 5px;
     place-items: center;
     border-radius: 999px;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 820;
     color: #fff;
     background: #1472cc;
@@ -705,6 +706,8 @@ const included = [
     line-height: 1.25;
     color: #0d376e;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .web-process__card h3 {
@@ -716,9 +719,10 @@ const included = [
   .web-benefit p,
   .web-included__card p {
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
     color: #587796;
+    overflow-wrap: break-word;
   }
 
   .web-benefits {
@@ -819,7 +823,7 @@ const included = [
 
   .web-funnel__stages p {
     margin-top: 2px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
     color: #587796;
   }
@@ -904,7 +908,7 @@ const included = [
   }
 
   .web-price__notice p {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
     color: #496d91;
   }
@@ -977,18 +981,22 @@ const included = [
     }
   }
 
-  @media (max-width: 1199px) {
-    .web-hero__inner {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: 20px;
-    }
-
+  /* Nueve columnas solo caben con >=108px por tarjeta: «DESARROLLAMOS»
+     a 12px en mayúsculas. Por debajo de 1440 el recorrido pasa a cinco. */
+  @media (max-width: 1439px) {
     .web-process__grid {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
     .web-process__card:not(:last-child)::after {
       display: none;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .web-hero__inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 20px;
     }
 
     .web-included__grid {
@@ -1078,14 +1086,14 @@ const included = [
 
   @media (max-width: 699px) {
     .web-eyebrow {
-      font-size: 9px;
+      font-size: 10.5px;
     }
 
     .web-button {
       width: 100%;
       min-height: 48px;
       padding-inline: 18px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     .web-hero {
@@ -1177,11 +1185,11 @@ const included = [
 
     .web-process__card h3 {
       margin-top: 8px;
-      font-size: 11px;
+      font-size: clamp(11px, 3.4vw, 13px);
     }
 
     .web-process__card p {
-      font-size: 10px;
+      font-size: clamp(12px, 3.3vw, 13px);
       line-height: 1.42;
     }
 
@@ -1214,11 +1222,11 @@ const included = [
     }
 
     .web-funnel__stages strong {
-      font-size: 11px;
+      font-size: 12.5px;
     }
 
     .web-funnel__stages p {
-      font-size: 9px;
+      font-size: 12px;
     }
 
     .web-price__offer {
@@ -1240,7 +1248,7 @@ const included = [
     }
 
     .web-price__notice p {
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .web-price__cta {
@@ -1284,6 +1292,13 @@ const included = [
 
     .web-final-cta .web-button {
       justify-self: stretch;
+    }
+  }
+
+  /* A 280px la tarjeta deja ~92px: «DESARROLLAMOS» no cabe con 10px de margen interior. */
+  @media (max-width: 359px) {
+    .web-process__card {
+      padding-inline: 6px;
     }
   }
 </style>

@@ -117,7 +117,7 @@ const routeDots = {
             para resultados que se notan.
           </p>
           <a class="how__cta" href="/medir-nivel-digital">
-            <span>Empezamos... ??</span>
+            <span>Mide tu nivel digital</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h13M14 7l5 5-5 5"></path>
             </svg>
@@ -263,9 +263,16 @@ const routeDots = {
   }
 
   .how__intro { position: relative; z-index: 2; min-width: 0; }
-  .how__cloud { position: relative; left: clamp(-52px, -3vw, -18px); width: min(110%, 720px); aspect-ratio: 900 / 650; }
-  .how__cloud-shape { width: 100%; height: 100%; overflow: visible; }
-  .how__copy { position: absolute; inset: 25% 17% 17% 21%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  /* La nube se dibuja ALREDEDOR del texto, no al revés. El bloque de
+     texto está en flujo y la nube lo amplía en proporción a su propio
+     tamaño: el texto ocupa siempre el 21–79 % del ancho y el 29–78 % del
+     alto de la silueta, la zona en la que todas las esquinas caen dentro
+     de los lóbulos. Antes el texto iba encajado en una caja de aspecto
+     fijo y, como texto y nube escalaban distinto, en algunas anchuras el
+     botón quedaba pegado al borde. */
+  .how__cloud { position: relative; isolation: isolate; width: max-content; max-width: 100%; margin: 0 auto; }
+  .how__cloud-shape { position: absolute; z-index: -1; top: -59%; left: -36.2%; width: 172.4%; max-width: none; height: 204%; overflow: visible; }
+  .how__copy { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 
   .how__title {
     display: grid;
@@ -346,7 +353,7 @@ const routeDots = {
   .how-step h3 { font-size: clamp(18px, 1.25vw, 24px); font-weight: 790; line-height: 1.1; letter-spacing: -0.03em; color: #102f5f; }
   .how-step__description { display: grid; margin-top: 11px; font-size: clamp(12px, 0.82vw, 15px); line-height: 1.38; color: rgba(20, 62, 103, 0.78); }
   .how-step__description span { display: block; }
-  .how-step__benefit { display: flex; align-items: center; gap: 8px; margin-top: 11px; font-size: clamp(11px, 0.72vw, 13px); line-height: 1.3; color: rgba(20, 62, 103, 0.74); }
+  .how-step__benefit { display: flex; align-items: center; gap: 8px; margin-top: 11px; font-size: clamp(12px, 0.75vw, 13px); line-height: 1.3; color: rgba(20, 62, 103, 0.74); }
   .how-step__benefit svg { width: 19px; flex: 0 0 19px; fill: #3a94ea; }
   .how-step__benefit circle { stroke: #3a94ea; stroke-width: 0; }
   .how-step__benefit path { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -364,8 +371,6 @@ const routeDots = {
 
   @media (min-width: 1020px) and (max-width: 1199px) {
     .how__inner { grid-template-columns: minmax(370px, 0.84fr) minmax(510px, 1.16fr); width: calc(100% - 48px); gap: 12px; }
-    .how__cloud { left: -30px; width: 112%; }
-    .how__copy { inset: 25% 17% 17% 21%; }
     .how__title { font-size: clamp(31px, 3.05vw, 36px); }
     .how__sub { margin-top: 12px; font-size: 13px; }
     .how__cta { min-width: 224px; min-height: 44px; margin-top: 14px; font-size: 12px; }
@@ -376,8 +381,8 @@ const routeDots = {
     .how-step__number { width: 40px; height: 37px; flex-basis: 40px; font-size: 19px; }
     .how-step__heading { gap: 9px; }
     .how-step h3 { font-size: 18px; }
-    .how-step__description { margin-top: 8px; font-size: 11.5px; }
-    .how-step__benefit { margin-top: 8px; font-size: 10.5px; }
+    .how-step__description { margin-top: 8px; font-size: 12.5px; }
+    .how-step__benefit { margin-top: 8px; font-size: 12px; }
     .how-step__benefit svg { width: 16px; flex-basis: 16px; }
   }
 
@@ -388,7 +393,6 @@ const routeDots = {
       height: min(100svh, 1180px);
     }
 
-    .how__cloud { width: min(108%, 820px); }
     .how__title { font-size: 70px; }
     .how__process { height: min(78svh, 900px); }
     .how__station { width: min(70%, 620px); }
@@ -398,8 +402,8 @@ const routeDots = {
   @media (min-width: 700px) and (max-width: 1019px) {
     .how__inner { display: block; width: min(100% - 56px, 780px); height: auto; padding: 34px 0 88px; }
     .how__intro { display: grid; place-items: center; }
-    .how__cloud { left: auto; width: min(96%, 650px); }
-    .how__copy { inset: 24% 18% 17% 20%; align-items: center; text-align: center; }
+    .how__intro { padding: 70px 0 60px; }
+    .how__copy { align-items: center; text-align: center; }
     .how__title { font-size: clamp(42px, 6.2vw, 54px); }
     .how__sub { margin-top: 16px; font-size: 15px; }
     .how__cta { min-width: 252px; margin-top: 18px; }
@@ -424,15 +428,8 @@ const routeDots = {
     .how__sky-cloud--floor { width: 130vw; height: 44vw; left: -12vw; bottom: -15vw; }
     .how__inner { display: block; width: 100%; height: auto; padding: 52px 16px 84px; }
     .how__intro { display: grid; place-items: center; }
-    .how__cloud {
-      left: auto;
-      width: min(calc(100% + 56px), 470px);
-      margin-left: calc(50% - min(calc(50% + 28px), 235px));
-      justify-self: start;
-      aspect-ratio: 1.25;
-      transform: none;
-    }
-    .how__copy { inset: 18% 14% 13%; align-items: center; text-align: center; }
+    .how__intro { padding: 64px 0 50px; }
+    .how__copy { align-items: center; text-align: center; }
     .how__title { font-size: clamp(29px, 8.8vw, 40px); line-height: 1; }
     .how__sub { margin-top: 14px; font-size: clamp(12px, 3.45vw, 14px); line-height: 1.45; }
     .how__cta { width: min(100%, 254px); min-width: 0; min-height: 48px; margin-top: 17px; font-size: 12px; }
@@ -447,25 +444,24 @@ const routeDots = {
     .how-step__heading { gap: 8px; }
     .how-step__number { width: 38px; height: 37px; flex-basis: 38px; border-radius: 13px; font-size: 18px; }
     .how-step h3 { min-width: 0; font-size: clamp(18px, 5.2vw, 23px); }
-    .how-step__description { margin-top: 12px; font-size: clamp(11px, 3.15vw, 13px); line-height: 1.42; }
-    .how-step__benefit { align-items: flex-start; margin-top: 12px; font-size: clamp(10px, 2.9vw, 12px); }
+    .how-step__description { margin-top: 12px; font-size: clamp(12.5px, 3.4vw, 13.5px); line-height: 1.42; }
+    .how-step__benefit { align-items: flex-start; margin-top: 12px; font-size: clamp(12px, 3.2vw, 12.5px); }
     .how-step__benefit svg { width: 17px; flex-basis: 17px; margin-top: 1px; }
   }
 
   @media (max-width: 350px) {
     .how__inner { padding-inline: 12px; }
-    .how__cloud { width: calc(100% + 56px); aspect-ratio: 1.22; }
     .how__title { font-size: 28px; }
-    .how__sub { font-size: 11.5px; }
-    .how__cta { width: 244px; gap: 12px; padding-inline: 14px; font-size: 10.5px; }
+    .how__sub { font-size: 12.5px; }
+    .how__cta { width: 244px; gap: 12px; padding-inline: 14px; font-size: 12px; }
     .how-step { grid-template-columns: 102px minmax(0, 1fr); min-height: 210px; }
     .how-step__asset { width: 136%; margin-left: -16%; }
     .how-step__card { min-height: 196px; padding: 16px 10px 15px 7px; }
     .how-step__heading { gap: 6px; }
     .how-step__number { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; }
-    .how-step h3 { font-size: 17px; }
-    .how-step__description { font-size: 10.5px; }
-    .how-step__benefit { font-size: 9.5px; }
+    .how-step h3 { font-size: clamp(15px, 5.4vw, 17px); }
+    .how-step__description { font-size: 12px; }
+    .how-step__benefit { font-size: 12px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

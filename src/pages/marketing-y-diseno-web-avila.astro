@@ -1,0 +1,8 @@
+---
+import LocalLanding from '../components/local/LocalLanding.astro';
+import { localPages } from '../data/local-pages';
+
+const page = localPages[0];
+---
+
+<LocalLanding page={page} />

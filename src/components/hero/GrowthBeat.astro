@@ -69,7 +69,7 @@ const networkPoints = [
     position: absolute;
     left: 0;
     top: 0;
-    width: var(--flow-w);
+    width: min(var(--flow-w), var(--flow-h-cap));
     /* Above the growth copy block (5, its sibling here) so an open
        explanation card PAINTS over the headline when it reaches left past
        the ring, instead of the headline showing through it. Still below
@@ -90,6 +90,10 @@ const networkPoints = [
     position: relative;
     aspect-ratio: 900 / 820;
     isolation: isolate;
+    /* The cards are 24 % of the ring; their text sizes off the ring too
+       (FlowNode, cqi), or a short screen shrinks the ring but not the
+       words and the cards wrap into each other. */
+    container-type: inline-size;
     /* The cards settle out of a slight backward tilt; without a
        perspective here that rotationX would just squash them. */
     perspective: 1600px;

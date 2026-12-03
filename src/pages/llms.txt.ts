@@ -1,14 +1,28 @@
 import type { APIRoute } from 'astro';
+import { business, businessAreaLabel, businessBaseLabel } from '../data/business';
+import { fullName, team } from '../data/team';
 
 export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error('Astro site must be configured to generate llms.txt.');
 
   const url = (pathname: string) => new URL(pathname, site).href;
+  const NL = String.fromCharCode(10);
   const body = `# Altaria Lights
 
 > Altaria Lights es un estudio digital fundado por Martín Camarero que ayuda a negocios y empresas a construir, mejorar y conectar toda su parte digital.
 
 Trabajamos especialmente con negocios que desarrollan su actividad en el mundo físico y necesitan trasladar, mejorar o ampliar esa actividad mediante tecnología. Combinamos desarrollo web, marketing digital, software a medida, automatización y branding para mejorar su presencia, captación de clientes, operaciones y marca.
+
+## Dónde trabajamos
+
+Trabajamos con negocios de las provincias de ${businessAreaLabel}, y nos movemos por las dos para grabar y para reunirnos. Base actual: ${businessBaseLabel}. Localidades habituales: ${business.towns.join(', ')}.
+
+- [Marketing y diseño web en Ávila](${url('/marketing-y-diseno-web-avila')})
+- [Marketing y diseño web en Toledo](${url('/marketing-y-diseno-web-toledo')})
+
+## Equipo
+
+${team.map((member) => `- ${fullName(member)}: ${member.role}`).join(NL)}
 
 No somos exclusivamente una agencia de marketing, una empresa de desarrollo web o una empresa de software. Podemos trabajar distintas áreas digitales de un negocio y conectarlas dentro de una misma estrategia.
 
@@ -16,19 +30,24 @@ No somos exclusivamente una agencia de marketing, una empresa de desarrollo web 
 
 - [Todos los servicios](${url('/servicios')}): visión completa de las soluciones digitales de Altaria Lights.
 - [Desarrollo web](${url('/desarrollo-web')}): experiencias web modernas orientadas a imagen, conversión, velocidad y facilidad de uso.
-- [Marketing digital](${url('/marketing')}): estrategia para ganar visibilidad, construir confianza, captar clientes y mejorar la relación con la audiencia.
+- [Reels y redes sociales](${url('/marketing')}): reels y contenido mensual para redes sociales, con publicación y métricas. Cuatro paquetes mensuales con precio público (el primer mes de Esencial, 99 €), reel de prueba gratis (uno por negocio) y un pack único de mascota por 50 €, incluida en los paquetes desde Impulso.
 - [Software a medida](${url('/software')}): herramientas y automatizaciones para organizar procesos, ahorrar tiempo, reducir errores y operar mejor.
 - [Branding](${url('/branding')}): identidades coherentes en entornos digitales y físicos.
 
-## Caso real
+## Producto
 
 - [Altaria Cards](${url('/tarjetas-nfc-personalizadas')}): tarjetas NFC + QR para reseñas, redes sociales, WhatsApp, reservas y cartas digitales; configuración y consultas a medida.
 
-- [De Zamorano](${url('/proyectos/de-zamorano')}): digitalización de un restaurante con desarrollo web, reservas online, experiencia móvil, carta digital y SEO local.
+## Caso real
+
+- [De Zamorano](${url('/proyectos/de-zamorano')}): restaurante de Navaluenga (Ávila): web, reservas online, carta digital, SEO local, vídeos para redes, tarjetas de reseñas y de contacto, sistema de hostelería y club de fidelización.
 
 ## Contacto
 
 - [Contactar con Altaria Lights](${url('/contacto')})
+- Teléfono y WhatsApp: ${business.phone}
+- Email: ${business.email}
+${business.socials.map((social) => `- ${social.label}: ${social.url}`).join(NL)}
 `;
 
   return new Response(body, {

@@ -1,5 +1,6 @@
 ---
 import { createGmailUrl, createWhatsAppUrl } from '../../lib/contact/service-interests';
+import { business, businessAreaLabel, businessBaseLabel } from '../../data/business';
 
 const navigation = [
   {
@@ -13,6 +14,8 @@ const navigation = [
       { label: 'Altaria Cards · NFC + QR', href: '/tarjetas-nfc-personalizadas' },
       { label: 'Caso De Zamorano', href: '/proyectos/de-zamorano' },
       { label: 'Diagnóstico digital', href: '/medir-nivel-digital' },
+      { label: 'Marketing y web en Ávila', href: '/marketing-y-diseno-web-avila' },
+      { label: 'Marketing y web en Toledo', href: '/marketing-y-diseno-web-toledo' },
       { label: 'Contacto', href: '/contacto' },
     ],
   },
@@ -62,8 +65,12 @@ const emailFallbackHref = createGmailUrl([]);
             />
           </a>
           <p class="site-footer__tagline">Llevamos tu visión más allá.</p>
+          <address class="site-footer__where">
+            <p>Estudio digital en {businessAreaLabel}. Ahora en {businessBaseLabel}.</p>
+            <p><a href={business.phoneHref}>{business.phone.replace('+34 ', '')}</a> · <a href={`mailto:${business.email}`}>{business.email}</a></p>
+          </address>
 
-          <div class="site-footer__socials" aria-label="Contacto por WhatsApp o email">
+          <div class="site-footer__socials" aria-label="Contacto y redes sociales">
             <a
               class="site-footer__social site-footer__social--whatsapp"
               href={whatsappFallbackHref}
@@ -100,6 +107,27 @@ const emailFallbackHref = createGmailUrl([]);
                 decoding="async"
               />
             </a>
+            {business.socials.map((social) => (
+              <a
+                class:list={['site-footer__social', `site-footer__social--${social.label.toLowerCase()}`]}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label={`Altaria Lights en ${social.label} (${social.handle})`}
+              >
+                {social.label === 'Instagram' ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                    <circle cx="12" cy="12" r="4.1" />
+                    <circle class="site-footer__social-dot" cx="17.4" cy="6.6" r="1.25" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16.6 2.5h-3.3v12.9a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.8a7.6 7.6 0 0 0 4.4 1.4V6.9a4.4 4.4 0 0 1-4.4-4.4z" />
+                  </svg>
+                )}
+              </a>
+            ))}
           </div>
         </div>
 
@@ -295,8 +323,25 @@ const emailFallbackHref = createGmailUrl([]);
     color: #244a78;
   }
 
+  .site-footer__where {
+    margin-top: 10px;
+    font-style: normal;
+    font-size: clamp(13px, 0.9vw, 16px);
+    line-height: 1.5;
+    color: #244a78;
+  }
+
+  .site-footer__where a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
   .site-footer__socials {
     display: flex;
+    flex-wrap: wrap;
     margin-top: clamp(24px, 2.25vw, 36px);
     gap: 14px;
   }
@@ -583,7 +628,7 @@ const emailFallbackHref = createGmailUrl([]);
     }
 
     .site-footer__nav-group a {
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .site-footer__contact {
@@ -601,30 +646,32 @@ const emailFallbackHref = createGmailUrl([]);
     }
 
     .site-footer__contact p {
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .site-footer__cta {
       min-height: 44px;
       margin-top: 15px;
       padding-inline: 16px 12px;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .site-footer__bottom {
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
   }
 
   @media (min-width: 700px) and (max-width: 1019px) {
     .site-footer__canvas {
-      height: 108vw;
-      min-height: 900px;
-      max-height: 1050px;
+      height: auto;
+      min-height: min(108vw, 1050px);
     }
 
     .site-footer__inner {
-      inset: clamp(58px, 7vw, 82px) clamp(58px, 7.7vw, 72px) clamp(53px, 6.8vw, 70px);
+      position: relative;
+      inset: auto;
+      min-height: inherit;
+      padding: clamp(58px, 7vw, 82px) clamp(58px, 7.7vw, 72px) clamp(53px, 6.8vw, 70px);
     }
 
     .site-footer__top {
@@ -675,7 +722,7 @@ const emailFallbackHref = createGmailUrl([]);
 
     .site-footer__nav-group ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 11px;
+      gap: 0 16px;
     }
 
     .site-footer__nav-group a {
@@ -723,11 +770,15 @@ const emailFallbackHref = createGmailUrl([]);
 
   @media (max-width: 699px) {
     .site-footer__canvas {
-      height: 1080px;
+      height: auto;
+      min-height: 1080px;
     }
 
     .site-footer__inner {
-      inset: 48px clamp(35px, 10.4vw, 48px) 46px;
+      position: relative;
+      inset: auto;
+      min-height: inherit;
+      padding: 48px clamp(35px, 10.4vw, 48px) 46px;
     }
 
     .site-footer__top {
@@ -785,13 +836,15 @@ const emailFallbackHref = createGmailUrl([]);
     }
 
     .site-footer__nav-group ul {
-      margin: 2px 0 13px;
+      margin: 0 0 10px;
       grid-template-columns: 1fr;
-      gap: 4px;
+      gap: 0;
     }
 
     .site-footer__nav-group a {
-      min-height: 27px;
+      display: flex;
+      align-items: center;
+      min-height: 42px;
       font-size: clamp(14px, 4vw, 16px);
       line-height: 1.45;
     }
@@ -852,12 +905,9 @@ const emailFallbackHref = createGmailUrl([]);
   }
 
   @media (max-width: 350px) {
-    .site-footer__canvas {
-      height: 1160px;
-    }
 
     .site-footer__inner {
-      inset-inline: 32px;
+      padding-inline: 32px;
     }
 
     .site-footer__brand img {
@@ -877,6 +927,25 @@ const emailFallbackHref = createGmailUrl([]);
     .site-footer__cta {
       padding-left: 16px;
       font-size: 13px;
+    }
+  }
+
+  @media (pointer: coarse), (max-width: 1019px) {
+    .site-footer__legal a,
+    .site-footer__legal button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .site-footer__nav-group a {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+    }
+
+    .site-footer__legal {
+      row-gap: 0;
     }
   }
 

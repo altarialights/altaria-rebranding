@@ -263,23 +263,8 @@ html[data-performance-tier='lite'] body
 /* Home after the hero ---------------------------------------------------- */
 
 @media (min-width: 1020px) {
-  /* Full's approved composed portrait becomes the shared composition. It
-     also replaces three independently painted frames in cheaper tiers. */
-  html:is([data-performance-tier='balanced'], [data-performance-tier='lite']) body main .case__showcase {
-    display: grid;
-    min-height: min(76svh, 760px);
-    place-items: center;
-  }
-
-  html:is([data-performance-tier='balanced'], [data-performance-tier='lite']) body main .case-portrait {
-    display: block;
-    width: min(100%, clamp(600px, 52vw, 920px));
-  }
-
-  html:is([data-performance-tier='balanced'], [data-performance-tier='lite']) body main
-    :is(.case-monitor, .case-phone, .case-video) {
-    display: none;
-  }
+  /* The case study uses the composed portrait in every tier (see
+     CaseStudyZamorano.astro), so it needs no per-tier geometry here. */
 
   /* Balanced keeps the Full cloud bridges but removes their live blur.
      Lite omits this purely decorative paint; it occupies no layout space. */
@@ -355,4 +340,20 @@ html[data-performance-tier='balanced'] body .site-footer
 html[data-performance-tier='lite'] body .site-footer
   :is(.site-footer__social, .site-footer__contact, .site-footer__cta) {
   box-shadow: none;
+}
+
+/* Floating header. A fixed glass capsule is re-blurred on every scroll
+   frame, for the whole page, on top of whatever the hero is animating:
+   on a weak GPU that alone costs frames. Balanced keeps a lighter blur;
+   Lite trades it for an almost opaque fill that reads the same. */
+html[data-performance-tier='balanced'] .hdr__capsule {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-performance-tier='lite'] .hdr__capsule,
+html[data-performance-tier='lite'] .hdr__services-panel {
+  background-color: rgba(255, 253, 250, 0.94);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

@@ -1,12 +1,27 @@
 ---
-const titleLines = [
-  'YA HAS VISTO LO',
-  'QUE PODEMOS HACER...',
-  'LO HACEMOS ??',
-];
+import { business } from '../../data/business';
+import { createWhatsAppTextUrl } from '../../lib/contact/service-interests';
 
+const titleLines = ['Ya has visto', 'lo que podemos', 'hacer. ¿Empezamos?'];
+const whatsappHref = createWhatsAppTextUrl('Hola, he visto vuestra web y me gustaría contaros mi proyecto.');
+const quickActions = [
+  { label: 'WhatsApp', href: whatsappHref, external: true, icon: 'M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c.3 2.6 2.6 5.3 5.5 6.2l1.3-1.3-2-1-.9.8c-1-.4-2.1-1.5-2.5-2.5l.8-.9-1-2z' },
+  { label: 'Llamar', href: business.phoneHref, external: false, icon: 'M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z' },
+  { label: 'Agendar reunión', href: '/agendar-reunion', external: false, icon: 'M4 7.5h16v12H4zM7.5 3.5v7M16.5 3.5v7M4 11h16M8 15h3' },
+] as const;
 ---
 
+<!--
+  Cierre de la home. El texto y los botones van EN FLUJO dentro de la
+  nube y la nube es fondo dimensionado al contenido (como en el caso
+  De Zamorano): el botón empieza en la misma vertical que el titular y no
+  puede salirse de la silueta a ninguna anchura.
+
+  En escritorio, unas luces recorren el camino del escenario hacia el
+  portal. Son un SVG con el mismo viewBox que la imagen, así que escalan
+  con ella; no existen en tablet/móvil (otra composición), en Lite ni con
+  movimiento reducido.
+-->
 <section class="mirador" id="contacto" data-mirador aria-labelledby="mirador-title">
   <picture class="mirador__scene" data-mirador-scene aria-hidden="true">
     <source media="(max-width: 699px)" srcset="/media/final/optimized/mobile-941.webp" type="image/webp" />
@@ -21,78 +36,83 @@ const titleLines = [
     />
   </picture>
 
+  <svg class="mirador__path" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="mirador-spark">
+        <stop offset="0" stop-color="#fff" />
+        <stop offset=".35" stop-color="#fff4d6" stop-opacity=".9" />
+        <stop offset="1" stop-color="#ffd38a" stop-opacity="0" />
+      </radialGradient>
+      <path id="mirador-route" d="M723 941C860 840 1050 750 1219 688S1310 655 1333 649" />
+    </defs>
+    {[0, 1.6, 3.2].map((delay) => (
+      <circle r="14" fill="url(#mirador-spark)">
+        <animateMotion dur="4.8s" begin={`${delay}s`} repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".35 0 .25 1">
+          <mpath href="#mirador-route" />
+        </animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.8s" begin={`${delay}s`} repeatCount="indefinite" />
+        <animate attributeName="r" values="16;12;6" dur="4.8s" begin={`${delay}s`} repeatCount="indefinite" />
+      </circle>
+    ))}
+    <circle class="mirador__portal-glow" cx="1333" cy="600" r="70" fill="url(#mirador-spark)" />
+  </svg>
+
   <div class="mirador__copy-cloud" data-mirador-cloud>
     <svg class="mirador__cloud-shape" viewBox="0 0 900 650" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="mirador-v2-cloud-fill" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="620">
+        <linearGradient id="mirador-v3-cloud-fill" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="640">
           <stop offset="0" stop-color="#ffffff" />
           <stop offset="0.55" stop-color="#fafdff" />
           <stop offset="1" stop-color="#e6f1fa" />
         </linearGradient>
-        <radialGradient id="mirador-v2-cloud-sheen" gradientUnits="userSpaceOnUse" cx="315" cy="168" r="315">
-          <stop offset="0" stop-color="#fffdf5" stop-opacity="0.78" />
+        <radialGradient id="mirador-v3-cloud-sheen" gradientUnits="userSpaceOnUse" cx="315" cy="168" r="315">
+          <stop offset="0" stop-color="#fffdf5" stop-opacity="0.85" />
           <stop offset="1" stop-color="#fffdf5" stop-opacity="0" />
         </radialGradient>
-        <filter id="mirador-v2-cloud-soft" x="-14%" y="-18%" width="128%" height="136%">
-          <feGaussianBlur stdDeviation="3" />
-        </filter>
-        <filter id="mirador-v2-cloud-shadow" x="-22%" y="-36%" width="144%" height="172%">
-          <feGaussianBlur stdDeviation="18" />
-        </filter>
       </defs>
-      <g fill="#386e9a" fill-opacity="0.16" filter="url(#mirador-v2-cloud-shadow)" transform="translate(0 28)">
-        <ellipse cx="450" cy="368" rx="335" ry="205" />
-        <ellipse cx="175" cy="355" rx="112" ry="152" />
-        <ellipse cx="292" cy="252" rx="155" ry="158" />
-        <ellipse cx="460" cy="202" rx="190" ry="178" />
-        <ellipse cx="635" cy="260" rx="166" ry="160" />
-        <ellipse cx="744" cy="364" rx="116" ry="150" />
-        <ellipse cx="300" cy="495" rx="182" ry="116" />
-        <ellipse cx="490" cy="518" rx="220" ry="118" />
-        <ellipse cx="664" cy="486" rx="170" ry="112" />
+      <g fill="url(#mirador-v3-cloud-fill)">
+        <ellipse cx="450" cy="385" rx="340" ry="205" />
+        <ellipse cx="190" cy="380" rx="185" ry="160" />
+        <ellipse cx="300" cy="245" rx="200" ry="185" />
+        <ellipse cx="490" cy="200" rx="215" ry="190" />
+        <ellipse cx="690" cy="310" rx="200" ry="180" />
+        <ellipse cx="290" cy="505" rx="200" ry="125" />
+        <ellipse cx="500" cy="525" rx="235" ry="118" />
+        <ellipse cx="690" cy="490" rx="180" ry="115" />
       </g>
-      <g fill="url(#mirador-v2-cloud-fill)" filter="url(#mirador-v2-cloud-soft)">
-        <ellipse cx="450" cy="368" rx="335" ry="205" />
-        <ellipse cx="175" cy="355" rx="112" ry="152" />
-        <ellipse cx="292" cy="252" rx="155" ry="158" />
-        <ellipse cx="460" cy="202" rx="190" ry="178" />
-        <ellipse cx="635" cy="260" rx="166" ry="160" />
-        <ellipse cx="744" cy="364" rx="116" ry="150" />
-        <ellipse cx="300" cy="495" rx="182" ry="116" />
-        <ellipse cx="490" cy="518" rx="220" ry="118" />
-        <ellipse cx="664" cy="486" rx="170" ry="112" />
-      </g>
-      <g fill="url(#mirador-v2-cloud-sheen)" filter="url(#mirador-v2-cloud-soft)">
-        <ellipse cx="305" cy="220" rx="118" ry="92" />
-        <ellipse cx="460" cy="170" rx="145" ry="100" />
+      <g fill="url(#mirador-v3-cloud-sheen)" opacity=".7">
+        <ellipse cx="300" cy="210" rx="125" ry="95" />
+        <ellipse cx="470" cy="160" rx="150" ry="100" />
       </g>
     </svg>
 
     <div class="mirador__copy" data-mirador-copy>
+      <p class="mirador__eyebrow"><span aria-hidden="true"></span>El siguiente paso</p>
       <h2 class="mirador__title" id="mirador-title">
         {titleLines.map((line) => <span>{line}</span>)}
       </h2>
       <p class="mirador__lead">
-        Cuéntanos tu proyecto y descubramos juntos<br class="mirador__desktop-break" />
-        cómo llevarlo más allá de lo que imaginas.
+        Cuéntanos tu proyecto y te decimos cómo lo haríamos, cuánto costaría y cuándo estaría.
+        Sin compromiso.
       </p>
+      <a class="mirador__cta" href="/contacto">
+        <span>Hablemos de mi proyecto</span>
+        <span class="mirador__arrow" aria-hidden="true">→</span>
+      </a>
+      <ul class="mirador__quick" aria-label="Otras formas de contactar">
+        {quickActions.map((action) => (
+          <li>
+            <a
+              href={action.href}
+              {...(action.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={action.icon} /></svg>
+              <span>{action.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-
-    <a class="mirador__cta mirador__cta--cloud" href="/contacto">
-      <span>Hablemos de mi proyecto</span>
-      <span class="mirador__arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-
-  <div class="mirador__mobile-actions">
-    <a class="mirador__cta mirador__cta--mobile" href="/contacto">
-      <span>Hablemos de mi proyecto</span>
-      <span class="mirador__arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="mirador__cta mirador__cta--services" href="/servicios">
-      <span>Ver servicios</span>
-      <span class="mirador__arrow" aria-hidden="true">→</span>
-    </a>
   </div>
 </section>
 
@@ -112,6 +132,12 @@ const titleLines = [
       { rootMargin: '18% 0px 18% 0px', threshold: 0.02 },
     );
     observer.observe(section);
+  }
+
+  /* SMIL no obedece a CSS: con movimiento reducido o en Lite se paran. */
+  const path = section?.querySelector<SVGSVGElement>('.mirador__path');
+  if (path && (reduceMotion || document.documentElement.dataset.performanceTier === 'lite')) {
+    path.pauseAnimations();
   }
 </script>
 
@@ -137,111 +163,115 @@ const titleLines = [
     height: 19%;
     content: '';
     pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      var(--mirador-join-color) 0%,
-      rgba(234, 244, 251, 0.88) 18%,
-      rgba(234, 244, 251, 0.36) 58%,
-      rgba(234, 244, 251, 0) 100%
-    );
+    background: linear-gradient(180deg, var(--mirador-join-color) 0%, rgba(234, 244, 251, 0.88) 18%, rgba(234, 244, 251, 0.36) 58%, rgba(234, 244, 251, 0) 100%);
   }
 
   @media (min-width: 1020px) {
-    :global(html[data-performance-tier='full']) .mirador {
-      --mirador-join-color: #eaf4fb;
-      z-index: 1;
-    }
-
-    :global(html[data-performance-tier='full']) .mirador::after {
-      display: none;
-    }
-
+    :global(html[data-performance-tier='full']) .mirador { --mirador-join-color: #eaf4fb; }
+    :global(html[data-performance-tier='full']) .mirador::after { display: none; }
     :global(html[data-performance-tier='full']) .mirador__scene img {
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 12%, #000 34%);
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 12%, #000 34%);
     }
   }
 
-  .mirador__scene,
-  .mirador__scene img {
-    display: block;
-    width: 100%;
-  }
+  .mirador__scene, .mirador__scene img { display: block; width: 100%; }
+  .mirador__scene { position: relative; z-index: 0; line-height: 0; pointer-events: none; }
+  .mirador__scene img { height: auto; }
 
-  .mirador__scene {
-    position: relative;
-    z-index: 0;
-    line-height: 0;
-    pointer-events: none;
-  }
+  /* ---- Luces del camino -------------------------------------------------- */
 
-  .mirador__scene img {
-    height: auto;
-  }
+  .mirador__path { position: absolute; z-index: 1; top: 0; left: 0; display: none; width: 100%; height: auto; aspect-ratio: 1672 / 941; pointer-events: none; mix-blend-mode: screen; }
+  .mirador__portal-glow { opacity: .55; transform-box: fill-box; transform-origin: center; animation: mirador-breathe 4s ease-in-out infinite; }
+  @keyframes mirador-breathe { 0%, 100% { opacity: .35; transform: scale(.9); } 50% { opacity: .75; transform: scale(1.08); } }
 
+  @media (min-width: 1020px) {
+    .mirador__path { display: block; }
+  }
+  :global(html[data-performance-tier='lite']) .mirador__path { display: none; }
+
+  /* ---- Nube y texto --------------------------------------------------- */
+
+  /* La nube se dibuja ALREDEDOR del texto. El bloque va en flujo y la
+     silueta lo amplía en proporción a su propio tamaño (los porcentajes
+     de top/height salen del alto del bloque y los de left/width de su
+     ancho), así que el texto cae siempre en el 17–83 % del ancho y el
+     25–82 % del alto de la nube, donde todas sus esquinas están dentro
+     de los lóbulos. Ninguna anchura puede dejar el botón al borde. */
   .mirador__copy-cloud {
-    --cloud-shift-x: 0%;
     position: absolute;
     z-index: 2;
-    top: clamp(112px, 14.5%, 190px);
-    left: max(3.8vw, calc((100vw - 2300px) / 2));
-    width: min(46vw, 900px);
-    aspect-ratio: 1.31;
+    top: 50%;
+    left: calc(max(3.8vw, calc((100vw - 2300px) / 2)) + clamp(100px, 9.5vw, 230px));
     color: var(--ink-navy);
-    transform: translateX(var(--cloud-shift-x));
+    translate: 0 -42%;
   }
 
   .mirador__cloud-shape {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    z-index: -1;
+    top: -43.9%;
+    left: -25.8%;
+    width: 151.6%;
+    max-width: none;
+    height: 175.4%;
     overflow: visible;
+    filter: drop-shadow(0 24px 22px rgba(54, 124, 174, 0.24));
   }
+  :global(html[data-performance-tier='lite']) .mirador__cloud-shape { filter: none; }
 
   .mirador__copy {
-    position: absolute;
-    inset: 24% 9% 22% 20%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    width: max-content;
+    max-width: min(42vw, 640px);
   }
 
+  .mirador__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(11px, 0.75vw, 13px);
+    font-weight: 780;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1a6fbe;
+  }
+  .mirador__eyebrow span { width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #1a6fbe, rgba(26, 111, 190, 0)); }
+
   .mirador__title {
+    margin-top: clamp(10px, 0.9vw, 16px);
     font-family: var(--font-display);
     padding-block: 0.08em 0.03em;
-    font-size: clamp(29px, 3.05vw, 60px);
+    font-size: clamp(28px, 2.85vw, 56px);
     font-weight: 900;
     line-height: 1.03;
     letter-spacing: -0.005em;
+    text-transform: uppercase;
     color: var(--ink-navy);
     -webkit-text-stroke: 0.012em var(--ink-navy);
   }
-
-  .mirador__title span {
-    display: block;
-    white-space: nowrap;
-  }
+  .mirador__title span { display: block; white-space: nowrap; }
 
   .mirador__lead {
-    margin-top: clamp(13px, 1.3vw, 25px);
-    font-size: clamp(12.5px, 1.08vw, 21px);
-    line-height: 1.44;
+    max-width: 40ch;
+    margin-top: clamp(12px, 1.1vw, 20px);
+    font-size: clamp(13px, 1vw, 19px);
+    line-height: 1.5;
     color: #3c5e88;
   }
 
   .mirador__cta {
-    position: absolute;
-    bottom: 11%;
-    left: 20%;
     display: inline-flex;
-    min-height: clamp(44px, 3.4vw, 60px);
-    margin: 0;
+    min-height: clamp(46px, 3.3vw, 58px);
+    margin-top: clamp(16px, 1.5vw, 26px);
     padding: 0.72em 1em 0.72em 1.35em;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(22px, 2.5vw, 48px);
+    gap: clamp(22px, 2.4vw, 44px);
     border-radius: 999px;
-    font-size: clamp(13px, 1.02vw, 19px);
+    font-size: clamp(13px, 1vw, 18px);
     font-weight: 720;
     line-height: 1;
     color: #fff;
@@ -250,226 +280,67 @@ const titleLines = [
     text-decoration: none;
     transition: transform 180ms ease, box-shadow 180ms ease;
   }
+  .mirador__arrow { font-size: 1.3em; font-weight: 450; line-height: 0; transition: transform 180ms ease; }
+  .mirador__cta:hover { transform: translateY(-2px); box-shadow: 0 18px 25px -14px rgba(8, 47, 99, 0.82); }
+  .mirador__cta:hover .mirador__arrow { transform: translateX(4px); }
 
-  .mirador__arrow {
-    font-size: 1.3em;
-    font-weight: 450;
-    line-height: 0;
-    transition: transform 180ms ease;
+  .mirador__quick { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(12px, 1vw, 16px) 0 0; padding: 0; list-style: none; }
+  .mirador__quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px 0 11px;
+    border: 1px solid rgba(20, 80, 140, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    font-size: clamp(12.5px, 0.82vw, 15px);
+    font-weight: 680;
+    color: #0b4f8f;
+    text-decoration: none;
+    transition: transform 160ms ease, border-color 160ms ease;
   }
+  .mirador__quick a:hover { transform: translateY(-2px); border-color: rgba(20, 80, 140, 0.4); }
+  .mirador__quick svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-  .mirador__cta--mobile {
-    display: none;
-  }
+  /* ---- Entrada (Balanced) --------------------------------------------- */
 
-  .mirador__mobile-actions,
-  .mirador__cta--services {
-    display: none;
-  }
+  .mirador--motion .mirador__scene, .mirador--motion .mirador__copy-cloud { opacity: 0; }
+  .mirador--motion .mirador__scene { transition: opacity 760ms var(--ease-out); }
+  .mirador--motion .mirador__copy-cloud { transform: translateY(20px); transition: opacity 620ms 90ms var(--ease-out), transform 760ms 90ms var(--ease-out); }
+  .mirador--motion.is-visible .mirador__scene, .mirador--motion.is-visible .mirador__copy-cloud { opacity: 1; }
+  .mirador--motion.is-visible .mirador__copy-cloud { transform: translateY(0); }
 
-  .mirador__cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 25px -14px rgba(8, 47, 99, 0.82);
-  }
-
-  .mirador__cta:hover .mirador__arrow {
-    transform: translateX(4px);
-  }
-
-  .mirador--motion .mirador__scene,
-  .mirador--motion .mirador__copy-cloud {
-    opacity: 0;
-  }
-
-  .mirador--motion .mirador__scene {
-    transition: opacity 760ms var(--ease-out);
-  }
-
-  .mirador--motion .mirador__copy-cloud {
-    transform: translate(var(--cloud-shift-x), 20px);
-    transition: opacity 620ms 90ms var(--ease-out), transform 760ms 90ms var(--ease-out);
-  }
-
-  .mirador--motion.is-visible .mirador__scene,
-  .mirador--motion.is-visible .mirador__copy-cloud {
-    opacity: 1;
-  }
-
-  .mirador--motion.is-visible .mirador__copy-cloud {
-    transform: translate(var(--cloud-shift-x), 0);
-  }
-
-  @media (min-width: 1020px) {
-    .mirador__copy-cloud {
-      top: 50%;
-      translate: 0 -50%;
-    }
-  }
-
-  @media (min-width: 1020px) and (max-width: 1199px) {
-    .mirador__copy-cloud {
-      width: 47vw;
-    }
-
-    .mirador__copy {
-      right: 9%;
-      left: 20%;
-    }
-
-    .mirador__cta {
-      left: 20%;
-    }
-
-    .mirador__title {
-      font-size: clamp(28px, 2.9vw, 35px);
-    }
-
-    .mirador__lead {
-      font-size: clamp(12px, 1.15vw, 14px);
-    }
-  }
+  /* ---- Tablet ------------------------------------------------------------ */
 
   @media (min-width: 700px) and (max-width: 1019px) {
-    .mirador {
-      --mirador-join-color: #f6fbfe;
-      margin-top: -24px;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 100%);
-      mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 100%);
-    }
-
-    .mirador::after {
-      height: 17%;
-    }
-
-    .mirador__copy-cloud {
-      top: 7.5%;
-      left: 5%;
-      width: min(70vw, 650px);
-      aspect-ratio: 1.29;
-    }
-
-    .mirador__copy {
-      inset: 24% 9% 22% 20%;
-    }
-
-    .mirador__cta {
-      bottom: 10%;
-      left: 20%;
-    }
-
-    .mirador__title {
-      font-size: clamp(29px, 4.25vw, 42px);
-    }
-
-    .mirador__lead {
-      font-size: clamp(13px, 1.75vw, 17px);
-    }
-
-    .mirador__cta {
-      min-height: 48px;
-      font-size: clamp(13px, 1.6vw, 16px);
-    }
+    .mirador { --mirador-join-color: #f6fbfe; margin-top: -24px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 100%); mask-image: linear-gradient(180deg, transparent 0, #000 20px, #000 100%); }
+    .mirador::after { height: 17%; }
+    .mirador__copy-cloud { top: 15%; left: 50%; translate: -50% 0; }
+    .mirador__copy { align-items: center; max-width: min(64vw, 520px); text-align: center; }
+    .mirador__title { font-size: clamp(28px, 4.4vw, 40px); }
+    .mirador__lead { font-size: clamp(14px, 1.8vw, 16px); }
+    .mirador__cta { font-size: 15px; }
+    .mirador__quick { justify-content: center; }
   }
 
+  /* Móvil: no una burbuja alta, sino un banco de nube más ancho que la
+     pantalla. Los lóbulos laterales se salen por los bordes (la sección
+     recorta) y lo que se lee es la cresta, como en el cielo del hero. */
   @media (max-width: 699px) {
-    .mirador {
-      --mirador-join-color: #f6fbfe;
-      margin-top: -14px;
-      box-shadow: 0 -8px 0 var(--mirador-join-color);
-    }
-
-    .mirador::after {
-      height: 19%;
-    }
-
-    .mirador__copy-cloud {
-      --cloud-shift-x: -50%;
-      top: 4%;
-      left: 50%;
-      width: min(90vw, 420px);
-      aspect-ratio: 1.18;
-    }
-
-    .mirador__copy {
-      inset: 24% 10% 12%;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .mirador__title {
-      font-size: clamp(21.5px, 6.6vw, 31px);
-      line-height: 1.03;
-    }
-
-    .mirador__lead {
-      max-width: 30ch;
-      margin-top: clamp(10px, 3vw, 15px);
-      font-size: clamp(12.2px, 3.45vw, 15px);
-      line-height: 1.45;
-    }
-
-    .mirador__desktop-break {
-      display: none;
-    }
-
-    .mirador__mobile-actions {
-      position: absolute;
-      z-index: 3;
-      top: 52%;
-      left: 50%;
-      display: grid;
-      width: min(82vw, 300px);
-      gap: 10px;
-      transform: translateX(-50%);
-    }
-
-    .mirador__mobile-actions .mirador__cta {
-      position: static;
-      display: inline-flex;
-      width: 100%;
-      min-height: 46px;
-      padding-inline: 18px 15px;
-      gap: 10px;
-      font-size: clamp(12.5px, 3.5vw, 15px);
-      transform: none;
-    }
-
-    .mirador__cta--cloud {
-      display: none;
-    }
-
-    .mirador__mobile-actions .mirador__cta--services {
-      border: 1px solid rgba(13, 91, 159, .24);
-      color: #0b4f8f;
-      background: rgba(248, 252, 255, .94);
-      box-shadow: 0 12px 22px -16px rgba(8, 47, 99, .42);
-    }
-
-    .mirador__mobile-actions .mirador__cta:hover {
-      transform: translateY(-2px);
-    }
-  }
-
-  @media (max-width: 350px) {
-    .mirador__copy-cloud {
-      top: 2%;
-      width: 88vw;
-    }
-
-    .mirador__cta {
-      padding-inline: 15px 13px;
-      font-size: 12px;
-    }
+    .mirador { --mirador-join-color: #f6fbfe; margin-top: -14px; box-shadow: 0 -8px 0 var(--mirador-join-color); }
+    .mirador__copy-cloud { top: 9%; left: 50%; width: calc(100vw - 48px); translate: -50% 0; }
+    .mirador__cloud-shape { top: -34%; left: -38%; width: 176%; height: 160%; }
+    .mirador__copy { align-items: center; width: auto; max-width: none; text-align: center; }
+    .mirador__title { font-size: clamp(22px, 6.6vw, 30px); }
+    .mirador__lead { max-width: 32ch; font-size: clamp(13px, 3.6vw, 15px); }
+    .mirador__cta { width: 100%; max-width: 330px; padding-inline: 20px 16px; font-size: clamp(14px, 3.8vw, 16px); }
+    .mirador__quick { justify-content: center; }
+    .mirador__quick a { min-height: 44px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mirador__scene,
-    .mirador__copy-cloud,
-    .mirador__cta,
-    .mirador__arrow {
-      opacity: 1;
-      transition: none;
-    }
+    .mirador__scene, .mirador__copy-cloud, .mirador__cta, .mirador__arrow, .mirador__quick a { opacity: 1; transition: none; }
+    .mirador__portal-glow { animation: none; }
   }
 </style>

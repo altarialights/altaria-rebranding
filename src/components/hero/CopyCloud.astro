@@ -106,9 +106,26 @@ const DESKTOP_SHAPES: Record<number, CloudShape> = {
   },
 };
 
+/* The CTA lives under the sub-copy, so the belly has to hold a button,
+   not just a line of text. Measured clearance under the button was
+   2–22px at 1024–1440 — it read as about to slip off the cloud. The belly
+   is therefore lowered and widened here, uniformly for the whole family;
+   the crown, which is what clears the headline, is untouched. */
+const BELLY_DROP = 100;
+const withRoomForCta = (shape: CloudShape): CloudShape => ({
+  h: shape.h + BELLY_DROP + 60,
+  lobes: shape.lobes.map(([cx, cy, rx, ry], index): Lobe => {
+    if (index === 1) return [cx - 14, cy + 44, rx + 16, ry + 56];
+    if (index === 6) return [cx - 30, cy + BELLY_DROP * 0.55, rx + 44, ry + BELLY_DROP * 0.8];
+    if (index === 7) return [cx, cy + BELLY_DROP * 0.6, rx + 36, ry + BELLY_DROP * 0.78];
+    if (index === 8) return [cx + 12, cy + BELLY_DROP * 0.4, rx + 34, ry + BELLY_DROP * 0.58];
+    return [cx, cy, rx, ry];
+  }),
+});
+
 const shapeSets = [
   { key: 'compact', shape: COMPACT_SHAPES[variant] },
-  { key: 'desktop', shape: DESKTOP_SHAPES[variant] },
+  { key: 'desktop', shape: withRoomForCta(DESKTOP_SHAPES[variant]) },
 ] as const;
 ---
 

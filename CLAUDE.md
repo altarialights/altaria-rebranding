@@ -128,6 +128,14 @@ Romper estos rompe la escena de formas poco evidentes. Ya ha pasado.
 - **Solo `[data-obj="phone|laptop|flow"]` llevan origen centrado.** Los
   bloques de texto también tienen `data-obj`, pero solo para el HUD; si se
   centran, la columna se va media pantalla fuera.
+- **Los dispositivos tienen tope por altura además de por ancho.** Los
+  anchos salen de `vw`, así que en pantallas anchas y bajas (1920×600,
+  2560×700) crecían más que el viewport. `--phone-h-cap`,
+  `--laptop-h-cap`, `--monitor-h-cap`, `--tablet-h-cap` y `--flow-h-cap`
+  (tokens.css) valen la proporción que ya tienen en 16:9 y se aplican
+  **fuera** del `clamp` en px; `--step-beat` lleva `min(…, 8vh)`. El hero
+  ligero (`performance/`) hace lo mismo con `max-width` en vh. Por debajo
+  de 1020 no hay tope.
 - **Nunca animar propiedades de layout** (`width`, `height`, `top`…). Todo
   con `transform` y `opacity`. *Animar el `width` del header era el 100 % del
   CLS del proyecto.*
@@ -225,6 +233,11 @@ Romper estos rompe la escena de formas poco evidentes. Ya ha pasado.
 - **`?still=1` congela también las animaciones CSS** (`global.css`, una
   regla sobre `[data-still='1']`). Sin eso el arnés de estabilidad
   fotografía una nube cruzando y da falsos positivos.
+- **Nombre, teléfono, base y zona de servicio viven solo en
+  `src/data/business.ts`.** De ahí salen el schema `ProfessionalService`,
+  el pie y `llms.txt`. Tienen que coincidir con la ficha de Google Business
+  Profile; si la base cambia de pueblo, se cambia ahí y en la ficha el mismo
+  día. Sin dirección postal: negocio de zona de servicio.
 - Las nubes son placeholders sustituibles cambiando **solo el `background`**
   de la regla `.plane--x .plane__body` en `CloudLayers.astro`. La geometría
   sale de `tokens.css`.

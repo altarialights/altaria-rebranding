@@ -33,6 +33,13 @@ export const intro = {
     lines: ["Tu negocio no es uno más.", "Su imagen tampoco debería serlo."],
     /** Discreet cue that appears ~1.5 s after load. */
     cue: "Descubre",
+    /**
+     * Qué hacemos y dónde, en una línea. Va dentro del indicador (entra y
+     * sale con él en los tres niveles) y como subtítulo en el hero móvil.
+     * Es lo único del hero que dice la zona: lo lee Google y lo lee quien
+     * llega desde una búsqueda local.
+     */
+    tagline: "Reels, webs y software para negocios de Ávila y Toledo",
 } as const;
 
 export const header = {
@@ -60,58 +67,60 @@ export const webBeat = {
 } as const;
 
 /**
- * The three states of the visual web demonstration inside the laptop.
+ * The miniature website that plays inside the laptop.
  *
- * This is deliberately qualitative: the small dashboard explains that a
- * website can produce measurable outcomes without presenting invented
- * percentages or results as if they belonged to a real Altaria project.
+ * A SAMPLE site for a generic business ("Tu negocio"), not a client and
+ * not De Zamorano: no invented name, logo, prices, figures, ratings or
+ * testimonials. It sells what any good web does — vender online, imagen
+ * de marca, un escaparate abierto 24/7, respuestas automáticas, aparecer
+ * en Google — and the shop widget is a demonstration of the interaction
+ * with a deliberately generic «Producto», not a real order.
  */
 export const embeddedWeb = {
-    label: "Demostración visual de una web estratégica que genera confianza, facilita las ventas, construye marca y permite medir resultados.",
-    impact: {
-        title: ["Tu web habla", "antes que tú."],
-        sub: "La primera impresión importa.",
-        pillars: [
-            { id: "trust", label: "Confianza" },
-            { id: "sales", label: "Ventas" },
-            { id: "brand", label: "Marca" },
-            { id: "results", label: "Resultados" },
+    label: "Demostración de una web para cualquier negocio: escaparate abierto 24/7, tienda online, imagen de marca, respuestas automáticas y presencia en Google, con un pedido de ejemplo que se completa en tres toques.",
+    site: {
+        name: "Tu negocio",
+        links: ["Tienda", "Nosotros", "Contacto"],
+        cta: "Comprar",
+    },
+    hero: {
+        eyebrow: "Abierto mientras duermes",
+        title: ["Tu escaparate,", "abierto"],
+        accent: "24/7.",
+        sub: "Vende online, cuida tu imagen y responde a tus clientes sin estar pendiente del móvil.",
+        primary: "Ver la tienda",
+        secondary: "WhatsApp",
+        proofs: ["Rápida en el móvil", "Aparece en Google"],
+        chips: [
+            { id: "order", title: "Pedido nuevo", note: "Te llega al momento" },
+            { id: "chat", title: "Respuesta automática", note: "Por WhatsApp" },
         ],
     },
-    benefits: {
-        title: ["Una buena web", "trabaja por ti."],
+    features: {
+        eyebrow: "Lo que hace por ti",
+        title: ["Una web que vende,", "responde y se encuentra."],
         cards: [
-            {
-                id: "trust",
-                title: "Confianza",
-                body: "Que entren y confíen.",
-            },
-            {
-                id: "sales",
-                title: "Ventas",
-                body: "Que visiten y actúen.",
-            },
-            {
-                id: "brand",
-                title: "Marca",
-                body: "Que te recuerden.",
-            },
-            {
-                id: "results",
-                title: "Resultados",
-                body: "Que puedas mejorar.",
-            },
+            { id: "shop", title: "Tienda online", body: "Vende tus productos sin abrir la puerta." },
+            { id: "brand", title: "Imagen de marca", body: "Que se vea quién eres de un vistazo." },
+            { id: "chat", title: "Respuestas automáticas", body: "Preguntas frecuentes y formularios que llegan a tu WhatsApp." },
+            { id: "search", title: "Aparece en Google", body: "Que te encuentren cuando te buscan." },
         ],
     },
-    results: {
-        title: ["Una web", "convierte."],
-        sub: "Más oportunidades, mejor rendimiento.",
-        modules: [
-            { id: "clicks", label: "Más clics" },
-            { id: "contacts", label: "Más contactos" },
-            { id: "conversion", label: "Más conversión" },
-            { id: "performance", label: "Mejor rendimiento" },
-        ],
+    shop: {
+        eyebrow: "Tienda online",
+        title: ["Compran", "sin esperarte."],
+        sub: "Eligen, pagan y a ti te llega el pedido. Aunque sea domingo.",
+        productName: "Producto",
+        productNote: "Elige y pide desde el móvil",
+        optionLabel: "Acabado",
+        options: ["Claro", "Natural", "Oscuro"],
+        deliveryLabel: "Entrega",
+        deliveries: ["A domicilio", "Recogida"],
+        quantityLabel: "Cantidad",
+        quantity: "1",
+        submit: "Añadir y pedir",
+        successTitle: "¡Pedido recibido!",
+        successNote: "Te llega el aviso al momento.",
     },
 } as const;
 

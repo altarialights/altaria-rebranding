@@ -52,7 +52,9 @@ const { id, title, sub, cta, tier } = Astro.props;
     left: -13%;
     top: -22%;
     width: 112%;
-    height: 138%;
+    /* Más fondo bajo el botón: con 138 % el CTA quedaba a ras del borde
+       inferior en portátiles bajos. */
+    height: 150%;
     border-radius: 48% 52% 44% 56% / 54% 47% 53% 46%;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(228, 241, 251, 0.98));
     box-shadow: 0 22px 46px rgba(57, 110, 156, 0.2);

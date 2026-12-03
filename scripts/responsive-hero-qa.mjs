@@ -151,7 +151,7 @@ networkPage.on('request', (request) => responsiveRequests.push(request.url()));
 await networkPage.goto(base, { waitUntil: 'domcontentloaded' });
 await networkPage.waitForSelector('[data-responsive-hero][data-initialised="true"]');
 const forbidden = responsiveRequests.filter((url) =>
-  /hero-full|hero-balanced|hero-lite|hero-tier-bootstrap|performance-hero-timeline|reel-poster\.jpg|reel-mobile\.mp4/.test(url),
+  /hero-full|hero-balanced|hero-lite|hero-tier-bootstrap|performance-hero-timeline|reel-poster\.jpg|reel-mobile\.mp4|hero-reels\//.test(url),
 );
 results.push({
   test: 'responsive-network-isolation',

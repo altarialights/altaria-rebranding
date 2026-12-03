@@ -132,6 +132,11 @@ export function createWhatsAppMessage(
     return `Hola, he estado viendo vuestra web y me gustaría que me contarais más sobre los servicios de ${formatSpanishList(labels)}.`;
 }
 
+/** Enlace de WhatsApp con un texto ya escrito, listo para enviar. */
+export function createWhatsAppTextUrl(text: string): string {
+    return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;
+}
+
 export function createWhatsAppUrl(
     interests: readonly ServiceInterest[],
 ): string {

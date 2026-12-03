@@ -32,6 +32,7 @@ import { intro } from '../../data/hero';
   </h1>
 
   <p class="intro__cue" data-intro-cue>
+    <span class="intro__tagline">{intro.tagline}</span>
     <span>{intro.cue}</span>
     <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1v19m0 0 4.4-4.6M6 20l-4.4-4.6" /></svg>
   </p>
@@ -160,6 +161,22 @@ import { intro } from '../../data/hero';
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.95);
     text-shadow: 0 1px 10px rgba(60, 110, 160, 0.45);
+  }
+
+  .intro__tagline {
+    /* Va sobre el banco de nubes blanco: en blanco no se leía. */
+    margin-bottom: 0.9rem;
+    padding: 0.5em 1.1em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 24px -18px rgba(12, 52, 96, 0.7);
+    font-size: clamp(14px, 1.05vw, 18px);
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    white-space: nowrap;
+    color: #0f3d73;
+    text-shadow: none;
   }
 
   .intro__cue svg {

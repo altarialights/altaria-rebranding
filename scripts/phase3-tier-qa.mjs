@@ -207,7 +207,7 @@ function assertRuntimeIsolation(value, requests, tier) {
        inactive tier is absent, not that the selected tree has no lazy media. */
     assert.ok(value.lateMedia <= 1);
   }
-  assert.equal(requests.some((url) => /reel-altaria\.mp4(?:$|\?)/.test(url)), false);
+  assert.equal(requests.some((url) => /hero-reels\/[\w-]+-720x1280\.mp4(?:$|\?)/.test(url)), false);
 }
 
 function assertBootBeforeRuntime(value, tier) {

@@ -2,6 +2,7 @@
 import FloatingHeader from '../../components/hero/FloatingHeader.astro';
 import SiteFooter from '../../components/sections/SiteFooter.astro';
 import Base from '../../layouts/Base.astro';
+import { deliverableIconPath, deZamoranoDeliverables, deZamoranoHighlights, deZamoranoTestimonial } from '../../data/de-zamorano';
 
 const contactHref = '/contacto?interes=desarrollo-web&origen=de-zamorano';
 
@@ -11,12 +12,7 @@ const headerNav = [
   { label: 'Proceso', href: '/#como-funciona' },
 ] as const;
 
-const metrics = [
-  { value: '+132%', label: 'Más reservas directas', icon: 'calendar' },
-  { value: '+58%', label: 'Mejor imagen de marca', icon: 'star' },
-  { value: '+41%', label: 'Más confianza del usuario', icon: 'shield' },
-  { value: '+62%', label: 'Reservas online en 3 meses', icon: 'chart' },
-] as const;
+const metrics = deZamoranoHighlights;
 
 const journey = [
   {
@@ -51,63 +47,26 @@ const journey = [
   },
 ] as const;
 
-const solutions = [
-  {
-    number: '01',
-    title: 'Web corporativa',
-    description: 'Diseño premium que refleja la identidad, el origen y la experiencia del restaurante.',
-    asset: 'portatil-web-480.webp',
-  },
-  {
-    number: '02',
-    title: 'Reservas online',
-    description: 'Sistema de reservas propio y directo para reducir fricción y dependencia de terceros.',
-    asset: 'calendario-480.webp',
-  },
-  {
-    number: '03',
-    title: 'Experiencia móvil',
-    description: 'Navegación móvil rápida, clara y orientada a llevar al usuario hasta la acción.',
-    asset: 'movil-web-480.webp',
-  },
-  {
-    number: '04',
-    title: 'SEO local',
-    description: 'Estructura optimizada para mejorar la visibilidad del restaurante y su ubicación.',
-    asset: 'google-maps-480.webp',
-  },
-  {
-    number: '05',
-    title: 'Carta digital',
-    description: 'Una carta accesible, fácil de consultar y preparada para abrir el apetito.',
-    asset: 'carta-480.webp',
-  },
-  {
-    number: '06',
-    title: 'Fotografía y contenido',
-    description: 'Contenido visual pensado para transmitir el producto, la cocina y la experiencia.',
-    asset: 'camarero-480.webp',
-  },
-] as const;
+const solutions = deZamoranoDeliverables.map((item, index) => ({
+  number: String(index + 1).padStart(2, '0'),
+  title: item.title,
+  description: item.detail,
+  asset: item.image,
+}));
 
 const impactPoints = [
-  'Mayor visibilidad y acceso directo a reservas',
-  'Una imagen digital coherente con la experiencia',
-  'Menor dependencia de intermediarios',
-  'Más control sobre carta, contenido y conversión',
+  'Reservas directas desde su propia web',
+  'Una imagen digital coherente con la experiencia del restaurante',
+  'Carta y contenido que controla el propio restaurante',
+  'Una web preparada para las búsquedas locales',
 ] as const;
 
-const metricIconPath = (icon: string) => {
-  if (icon === 'calendar') return 'M4 7.5h16v12H4zM7 3.5v7M17 3.5v7M4 11h16';
-  if (icon === 'star') return 'm12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z';
-  if (icon === 'shield') return 'M12 3.5 19 6v5.2c0 4.4-2.8 7.6-7 9.3-4.2-1.7-7-4.9-7-9.3V6zM9 12l2 2 4-5';
-  return 'M5 20V12M10 20V8M15 20V4M20 20V10M3 20h19';
-};
+
 ---
 
 <Base
-  title="Digitalización de De Zamorano | Caso Real | Altaria Lights"
-  description="Caso real de digitalización de un restaurante: web, reservas online, experiencia móvil, carta digital y SEO local para De Zamorano."
+  title="De Zamorano, Navaluenga (Ávila) | Caso Real | Altaria Lights"
+  description="Caso real: el restaurante De Zamorano, en Navaluenga (Ávila). Web, reservas online, carta digital, SEO local, vídeos para redes, tarjetas NFC, sistema de hostelería y club de fidelización."
   canonical="/proyectos/de-zamorano"
   type="article"
   imageAlt="Proyecto de digitalización y desarrollo web del restaurante De Zamorano"
@@ -177,19 +136,16 @@ const metricIconPath = (icon: string) => {
             </div>
           </div>
 
-          <div class="dz-proof" aria-label="Resultados del proyecto">
+          <div class="dz-proof" aria-label="Lo que hicimos">
             <ul class="dz-metrics">
               {metrics.map((metric) => (
                 <li>
-                  <span class="dz-metric__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={metricIconPath(metric.icon)}/></svg></span>
-                  <strong>{metric.value}</strong><span>{metric.label}</span>
+                  <span class="dz-metric__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={deliverableIconPath[metric.icon]}/></svg></span>
+                  <strong>{metric.title}</strong><span>{metric.detail}</span>
                 </li>
               ))}
             </ul>
-            <p class="dz-verified">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.3-2.8 7.6-7 9.5C7.8 18.6 5 15.3 5 11V6zM8.5 12l2.2 2.2 4.8-5"/></svg></span>
-              <span><strong>Resultados medidos. Impacto real.</strong> Datos verificados durante los primeros 3 meses en línea.</span>
-            </p>
+
           </div>
         </div>
 
@@ -245,7 +201,7 @@ const metricIconPath = (icon: string) => {
                 <p>{solution.description}</p>
               </div>
               <img
-                src={`/media/de-zamorano/optimized/${solution.asset}`}
+                src={solution.asset}
                 width="480"
                 height="480"
                 alt=""
@@ -260,13 +216,11 @@ const metricIconPath = (icon: string) => {
       <section class="dz-panel dz-impact dz-reveal" id="resultados" aria-labelledby="dz-impact-title">
         <div class="dz-impact__summary">
           <header class="dz-section-heading dz-section-heading--left">
-            <p>Impacto conseguido</p>
-            <h2 id="dz-impact-title">Resultados que se pueden saborear</h2>
-            <span>Una experiencia digital más clara, cuidada y orientada a generar relación directa con el cliente.</span>
+            <p>Cómo queda</p>
+            <h2 id="dz-impact-title">Lo que tiene ahora De Zamorano</h2>
+            <span>Una presencia digital propia, cuidada y pensada para que el cliente llegue directo al restaurante.</span>
           </header>
-          <ul class="dz-impact__metrics" aria-label="Métricas verificadas">
-            {metrics.map((metric) => <li><strong>{metric.value}</strong><span>{metric.label}</span></li>)}
-          </ul>
+
           <ul class="dz-impact__points">
             {impactPoints.map((point) => <li><span aria-hidden="true">✓</span>{point}</li>)}
           </ul>
@@ -275,7 +229,7 @@ const metricIconPath = (icon: string) => {
         <div class="dz-impact__story" id="testimonio">
           <blockquote>
             <p class="dz-impact__stars" aria-label="Cinco estrellas">★★★★★</p>
-            <p>“Altaria Lights entendió nuestras necesidades y superó nuestras expectativas.”</p>
+            <p>“{deZamoranoTestimonial.quote}”</p>
             <footer>
               <img src="/media/de-zamorano/optimized/alfredo-160.jpg" width="160" height="160" alt="" loading="lazy" decoding="async"/>
               <span><strong>Alfredo Zamorano.</strong><small>Director General, De Zamorano</small></span>

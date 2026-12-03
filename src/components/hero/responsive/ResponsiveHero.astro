@@ -110,8 +110,7 @@ const responsiveMenuDescriptions = [
         }
       </h1>
       <p class="rh-intro__sub">
-        <span class="rh-intro__sub-tablet">Su imagen tampoco debería serlo.</span>
-        <span class="rh-intro__sub-mobile">Marketing. Web. Software. Marca.</span>
+        {intro.tagline}
       </p>
       <div class="rh-intro__actions">
         <a class="rh-intro__cta" href="/contacto">
@@ -393,7 +392,7 @@ const responsiveMenuDescriptions = [
 
   .rh-intro__eyebrow {
     margin-bottom: 13px;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 750;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -556,7 +555,7 @@ const responsiveMenuDescriptions = [
 
   .rh-service__eyebrow {
     margin-bottom: 7px;
-    font-size: 9px;
+    font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -572,7 +571,7 @@ const responsiveMenuDescriptions = [
 
   .rh-service__description {
     margin-top: 9px;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.35;
     color: var(--ink-soft);
   }
@@ -590,6 +589,15 @@ const responsiveMenuDescriptions = [
     color: #fff;
     background: #2c86d5;
     font-size: 14px;
+  }
+
+  /* The arrow is drawn at 28–32px, but a finger needs ~44: the hit area
+     reaches 8px past the circle without changing what is painted. */
+  .rh-service__decorative-arrow::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
   }
 
   .rh-carousel__arrow,
@@ -930,7 +938,7 @@ const responsiveMenuDescriptions = [
       align-self: start;
       padding-top: 11px;
       font-family: 'Lemon Milk', var(--font-sans);
-      font-size: 9px;
+      font-size: 10.5px;
       letter-spacing: 0.12em;
       color: #2b81d4;
       transition: color 160ms ease;
@@ -953,7 +961,7 @@ const responsiveMenuDescriptions = [
 
     .rh-menu__copy small {
       max-width: 34ch;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.35;
       color: rgba(8, 46, 93, 0.64);
     }
@@ -981,7 +989,7 @@ const responsiveMenuDescriptions = [
 
     .rh-menu__aside-eyebrow {
       font-family: 'Lemon Milk', var(--font-sans);
-      font-size: 9px;
+      font-size: 10.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #2b81d4;
@@ -989,7 +997,7 @@ const responsiveMenuDescriptions = [
 
     .rh-menu__aside-copy {
       max-width: 32ch;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.35;
       color: rgba(8, 46, 93, 0.66);
     }
@@ -1008,7 +1016,7 @@ const responsiveMenuDescriptions = [
       color: #fff;
       background: #145998;
       box-shadow: 0 12px 22px -16px rgba(8, 51, 98, 0.92);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 750;
       text-decoration: none;
       transition: transform 180ms ease, background-color 160ms ease;
@@ -1084,7 +1092,7 @@ const responsiveMenuDescriptions = [
     }
 
     .rh-service__description {
-      font-size: 10.5px;
+      font-size: 12px;
     }
 
     .rh-product {
@@ -1121,7 +1129,7 @@ const responsiveMenuDescriptions = [
     }
 
     .rh-product__eyebrow {
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.13em;
       text-transform: uppercase;
@@ -1139,14 +1147,14 @@ const responsiveMenuDescriptions = [
     .rh-product__copy > span:nth-child(3) {
       max-width: 48ch;
       margin-top: 8px;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.4;
       color: var(--ink-soft);
     }
 
     .rh-product__cta {
       margin-top: 11px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 760;
       color: #176ebc;
     }
@@ -1164,7 +1172,7 @@ const responsiveMenuDescriptions = [
 
     .rh-principles li {
       padding-left: 12px;
-      font-size: clamp(10px, 1.35vw, 12px);
+      font-size: clamp(12px, 1.4vw, 13px);
       white-space: nowrap;
     }
   }
@@ -1285,7 +1293,7 @@ const responsiveMenuDescriptions = [
       width: min(100%, 270px);
       min-height: 50px;
       padding-inline: 18px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     .rh-intro {
@@ -1445,7 +1453,7 @@ const responsiveMenuDescriptions = [
     }
 
     .rh-service__eyebrow {
-      font-size: 10px;
+      font-size: 10.5px;
     }
 
     .rh-service h3 {
@@ -1579,7 +1587,7 @@ const responsiveMenuDescriptions = [
       max-width: 100%;
       margin-top: 5px;
       overflow: hidden;
-      font-size: clamp(7px, 2.25vw, 10px);
+      font-size: 10px;
       letter-spacing: -0.01em;
       text-overflow: ellipsis;
       text-transform: uppercase;
@@ -1588,6 +1596,24 @@ const responsiveMenuDescriptions = [
 
     .rh-shortcuts small {
       display: none;
+    }
+
+    /* Six labels in one row only fit from ~430px; below that they were
+       shrinking to 7px and ending in an ellipsis. Two rows of three keep
+       every label whole and readable. */
+    @media (max-width: 429px) {
+      .rh-shortcuts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 2px;
+      }
+
+      .rh-shortcuts button {
+        min-height: 80px;
+      }
+
+      .rh-shortcuts strong {
+        font-size: 10.5px;
+      }
     }
 
     .rh-principles {

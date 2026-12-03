@@ -25,7 +25,7 @@ const destinations = [
   </header>
   <form class="ac-wizard ac-form ph-no-capture" novalidate data-cards-config data-mode={mode} data-google-maps-api-key={import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ?? ''} data-ph-no-replay data-ph-sensitive>
     <nav class="ac-stepper" aria-label="Pasos del configurador">
-      {steps.map((label, i) => <button type="button" data-go-step={i + 1} aria-current={i === 0 ? 'step' : undefined}><span>{i + 1}</span>{label}</button>)}
+      {steps.map((label, i) => <button type="button" data-go-step={i + 1} aria-current={i === 0 ? 'step' : undefined}><span class="ac-stepper__num">{i + 1}</span><span class="ac-stepper__label">{label}</span></button>)}
     </nav>
     <div class="ac-wizard__body">
       <div class="ac-wizard__panel">

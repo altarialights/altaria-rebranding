@@ -189,7 +189,7 @@ const swatches = ['#016ffc', '#2b81d4', '#0f2c56', '#ffffff'];
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(var(--tablet-w-min), var(--tablet-w), var(--tablet-w-max));
+    width: min(clamp(var(--tablet-w-min), var(--tablet-w), var(--tablet-w-max)), var(--tablet-h-cap));
     z-index: 3;
     opacity: 0;
     will-change: transform;

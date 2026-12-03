@@ -45,6 +45,7 @@ const { tier } = Astro.props;
           {intro.lines.map((line, index) => <span data-perf-intro-line={index}>{line}</span>)}
         </h1>
         <p data-perf-intro-cue>
+          <span class="performance-hero__tagline">{intro.tagline}</span>
           <span>{intro.cue}</span>
           <i aria-hidden="true">↓</i>
         </p>
@@ -159,6 +160,22 @@ const { tier } = Astro.props;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.96);
     transform: translateX(-50%);
+  }
+
+  .performance-hero__tagline {
+    /* Va sobre el banco de nubes blanco: en blanco no se leía. */
+    margin-bottom: 0.9rem;
+    padding: 0.5em 1.1em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 24px -18px rgba(12, 52, 96, 0.7);
+    font-size: clamp(14px, 1.05vw, 18px);
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    white-space: nowrap;
+    color: #0f3d73;
+    text-shadow: none;
   }
 
   .performance-hero__intro p i {

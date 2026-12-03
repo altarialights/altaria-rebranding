@@ -74,7 +74,7 @@
      never moving again: at 2560 the headline was the same size as on a
      laptop with a third more sky around it, which is most of why the big
      screens read as empty. It keeps climbing now. */
-  --step-beat: clamp(46px, 4.2vw, 104px);
+  --step-beat: min(clamp(46px, 4.2vw, 104px), 8vh);
   /* Opening statement: dominates the viewport. */
   --step-intro: clamp(58px, 8.8vw, 172px); /* ceiling; fitIntro() scales down */
 
@@ -148,6 +148,19 @@
 
   --tablet-w: calc(31vw * var(--dev-k));
   --tablet-w-max: calc(660px * var(--dev-k));
+
+  /* Height caps. The widths above follow vw, so on a short, wide screen
+     (1920×600, 2560×700, a scaled 1536×730) every device grew taller
+     than the viewport: the phone slid under the header and the ring was
+     cut at the bottom. Each cap is the proportion the device already has
+     on a 16:9 screen, so 1366×768, 1440×900 and 1920×1080 are untouched;
+     only aspect ratios wider than that are held back. Applied OUTSIDE the
+     px clamp, because the clamp's floor is what overflowed. */
+  --phone-h-cap: 32vh;
+  --laptop-h-cap: 68vh;
+  --monitor-h-cap: 62vh;
+  --tablet-h-cap: 56vh;
+  --flow-h-cap: 82vh;
   --tablet-w-min: calc(460px * var(--dev-k));
 
   /* ---- Device 3D --------------------------------------------------
@@ -229,7 +242,7 @@
     --monitor-w-max: calc(700px * var(--dev-k));
     --tablet-w-max: calc(600px * var(--dev-k));
     --flow-w: 620px;
-    --step-beat: clamp(42px, 4.2vw, 64px);
+    --step-beat: min(clamp(42px, 4.2vw, 64px), 8vh);
     --laptop-persp: 2050px;
   }
 }
@@ -257,7 +270,7 @@
     --tablet-w-max: calc(470px * var(--dev-k));
     --flow-w: 580px;
     --canvas-inset: 7.5vw;
-    --step-beat: clamp(40px, 4vw, 58px);
+    --step-beat: min(clamp(40px, 4vw, 58px), 8vh);
   }
 }
 
@@ -286,7 +299,7 @@
     --flow-w: 560px;
     --canvas-inset: 5.5vw;
     --gutter: 4vw;
-    --step-beat: clamp(34px, 3.5vw, 48px);
+    --step-beat: min(clamp(34px, 3.5vw, 48px), 8vh);
     --step-intro: clamp(48px, 8.2vw, 118px);
     --header-h: 60px;
     --header-top: 20px;
@@ -320,7 +333,7 @@
     --dev-k: 0.7;
     --dev-top-clear: 13;
     --step-intro: clamp(42px, 7.4vw, 104px);
-    --step-beat: clamp(32px, 3vw, 44px);
+    --step-beat: min(clamp(32px, 3vw, 44px), 8vh);
   }
 }
 
@@ -331,6 +344,12 @@
 @media (max-width: 1019px) {
   :root {
     --dev-k: 1;
+    /* Compact choreography sizes by width alone. */
+    --phone-h-cap: 100vw;
+    --laptop-h-cap: 100vw;
+    --monitor-h-cap: 100vw;
+    --tablet-h-cap: 100vw;
+    --flow-h-cap: 100vw;
     --phone-w: 44vw;
     --phone-w-min: 190px;
     --phone-w-max: 280px;

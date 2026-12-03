@@ -7,14 +7,15 @@ import CaseStudyZamorano from '../components/sections/CaseStudyZamorano.astro';
 import HomeServices from '../components/sections/HomeServices.astro';
 import HowItWorks from '../components/sections/HowItWorks.astro';
 import FinalLookout from '../components/sections/FinalLookout.astro';
+import TeamSection from '../components/sections/TeamSection.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import CardsHero from '../components/tarjetas/CardsHero.astro';
 import '../styles/altaria-cards.css';
 ---
 
 <Base
-  title="Soluciones Digitales para Negocios | Altaria Lights"
-  description="Ayudamos a negocios y empresas a conectar su web, marketing, software y branding para ganar visibilidad, captar clientes y funcionar mejor."
+  title="Estudio Digital en Ávila y Toledo: Reels, Webs y Software | Altaria Lights"
+  description="Estudio digital para negocios de Ávila y Toledo: reels para redes sociales, diseño web, software a medida e imagen de marca, conectados para que te encuentren y te contacten."
 >
   <div class="viewport-outlet" data-viewport-header-outlet></div>
   <template data-viewport-header-template="desktop">
@@ -37,6 +38,7 @@ import '../styles/altaria-cards.css';
     <HomeServices />
     <CardsHero home />
     <HowItWorks />
+    <TeamSection />
     <FinalLookout />
   </main>
 
@@ -46,6 +48,7 @@ import '../styles/altaria-cards.css';
     <section class="viewport-noscript">
       <h1>Tu negocio no es uno más.</h1>
       <p>Su imagen tampoco debería serlo.</p>
+      <p>Reels, webs y software para negocios de Ávila y Toledo.</p>
       <a href="#como-funciona">Descubre cómo podemos ayudarte</a>
     </section>
   </noscript>

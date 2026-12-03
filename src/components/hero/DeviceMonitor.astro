@@ -177,7 +177,7 @@ import { softwareBeat } from '../../data/hero';
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(var(--monitor-w-min), var(--monitor-w), var(--monitor-w-max));
+    width: min(clamp(var(--monitor-w-min), var(--monitor-w), var(--monitor-w-max)), var(--monitor-h-cap));
     z-index: 3;
     opacity: 0;
     /* Promoted once, permanently, above the perspective. Never toggled —

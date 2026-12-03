@@ -1,6 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { beatsFull } from '../data/hero';
+import { applyHeroReel } from '../data/hero-reels';
+import { addMiniWeb, setMiniWebStill } from './embedded-web-timeline';
 import type { HeroTierRuntimeContext } from './hero-tier-bootstrap';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -49,11 +51,19 @@ const ADAPTIVE_BEAT_MAP = {
     tablet: { from: 0.766, settled: 0.798, exitAt: 0.852, exitDuration: 0.027 },
     flow: { from: 0.862, settled: 0.897, exitAt: 0.968, exitDuration: 0.025 },
   },
+  /* The miniature site inside the laptop is one page that scrolls:
+     portada → "lo que hace por ti" → tienda, where a sample order is placed. */
   miniweb: {
-    impact: { from: 0.218, built: 0.236, exitAt: 0.352, exitDuration: 0.014 },
-    benefits: { from: 0.359, built: 0.377, exitAt: 0.497, exitDuration: 0.014 },
-    results: { from: 0.504, built: 0.522, exitAt: 0.638, exitDuration: 0.014 },
+    heroIn: 0.214,
+    heroBuilt: 0.238,
+    toFeatures: 0.33,
+    featuresSettled: 0.356,
+    toBooking: 0.45,
+    bookingSettled: 0.476,
+    interactionFrom: 0.492,
+    interactionTo: 0.59,
   },
+
   live: {
     flow: [0.852, 0.966],
     tablet: [0.765, 0.852],
@@ -98,18 +108,6 @@ function setTabletInteractive(tablet: HTMLElement | null, active: boolean): void
   }
 }
 
-function setMiniwebAccessibility(root: HTMLElement, progress: number): void {
-  const active = progress < 0.36 ? 'impact' : progress < 0.505 ? 'benefits' : 'results';
-  const balanced = root.dataset.performanceTier === 'balanced';
-  const selector = balanced ? '[data-web-scene]' : '[data-perf-web-scene]';
-  for (const scene of qa<HTMLElement>(root, selector)) {
-    const id = balanced ? scene.dataset.webScene : scene.dataset.perfWebScene;
-    const current = id === active;
-    scene.classList.toggle('is-current', current);
-    scene.setAttribute('aria-hidden', String(!current));
-  }
-}
-
 const EASTER_WINDOWS: Record<string, readonly [number, number]> = {
   'birds-a': [0.09, 0.154],
   plane: [0.3, 0.375],
@@ -135,6 +133,7 @@ interface AdaptiveReel {
 function initialiseBalancedReel(root: HTMLElement, tier: AdaptiveTier): AdaptiveReel {
   const video = q<HTMLVideoElement>(root, '[data-perf-reel]');
   if (!video) return { update: () => {}, dispose: () => {} };
+  applyHeroReel(video, tier === 'lite' ? 'lite' : 'balanced');
 
   const deterministic = new URLSearchParams(window.location.search).get('still') === '1';
   let prepared = false;
@@ -426,10 +425,6 @@ function initialiseReduced(
   const objects = qa<HTMLElement>(root, '[data-perf-object]');
   const flow = q<HTMLElement>(root, '[data-perf-object="flow"]');
   const tablet = q<HTMLElement>(root, '[data-perf-object="tablet"]');
-  const scenes = qa<HTMLElement>(
-    root,
-    root.dataset.performanceTier === 'balanced' ? '[data-web-scene]' : '[data-perf-web-scene]'
-  );
 
   gsap.set(q(root, '[data-perf-intro]'), { autoAlpha: 0 });
   gsap.set(copies, { autoAlpha: 0 });
@@ -442,14 +437,7 @@ function initialiseReduced(
     flowImage.src = flowImage.dataset.src;
     flowImage.removeAttribute('data-src');
   }
-  gsap.set(scenes, { autoAlpha: 0, y: 0 });
-  gsap.set(
-    q(root, root.dataset.performanceTier === 'balanced'
-      ? '[data-web-scene="results"]'
-      : '[data-perf-web-scene="results"]'),
-    { autoAlpha: 1 }
-  );
-  setMiniwebAccessibility(root, 0.59);
+  setMiniWebStill(root);
   gsap.set(q(root, '[data-perf-brand-cloud]'), { autoAlpha: 0 });
   gsap.set(q(root, '[data-perf-brand-logo]'), { autoAlpha: 1 });
   if (header) gsap.set(header, { autoAlpha: 1, y: 0, scale: 1 });
@@ -587,8 +575,6 @@ function buildMotionTimeline(
   const flow = q<HTMLElement>(root, '[data-perf-object="flow"]');
   const allObjects = qa<HTMLElement>(root, '[data-perf-object]');
   const allCopies = qa<HTMLElement>(root, '[data-perf-copy]');
-  const webScenePrefix = tier === 'balanced' ? 'data-web-scene' : 'data-perf-web-scene';
-  const webScenes = qa<HTMLElement>(root, `[${webScenePrefix}]`);
   const cloudLogo = q<HTMLElement>(root, '[data-perf-brand-cloud]');
   const completeLogo = q<HTMLElement>(root, '[data-perf-brand-logo]');
   const cloudBank = q<HTMLElement>(root, '[data-perf-clouds]');
@@ -597,7 +583,6 @@ function buildMotionTimeline(
 
   gsap.set(allObjects, { autoAlpha: 0, transformOrigin: '50% 50%' });
   gsap.set(allCopies, { autoAlpha: 0 });
-  gsap.set(webScenes, { autoAlpha: 0, y: tier === 'balanced' ? 10 : 5 });
   gsap.set(header, { autoAlpha: 0, y: -52, scale: 0.97 });
   gsap.set(intro, { autoAlpha: 1 });
   gsap.set(introLines, { autoAlpha: 1, y: 0, scale: 1 });
@@ -681,35 +666,10 @@ function buildMotionTimeline(
     );
   }
 
-  const impact = q<HTMLElement>(root, `[${webScenePrefix}="impact"]`);
-  const benefits = q<HTMLElement>(root, `[${webScenePrefix}="benefits"]`);
-  const results = q<HTMLElement>(root, `[${webScenePrefix}="results"]`);
-  const { impact: wi, benefits: wb, results: wr } = ADAPTIVE_BEAT_MAP.miniweb;
-  timeline.fromTo(impact, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: wi.built - wi.from, ease: 'power1.out', immediateRender: false }, wi.from);
-  timeline.to(impact, { autoAlpha: 0, y: -7, duration: wi.exitDuration, ease: 'power1.in' }, wi.exitAt);
-  timeline.fromTo(benefits, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: wb.built - wb.from, ease: 'power1.out', immediateRender: false }, wb.from);
-  timeline.to(benefits, { autoAlpha: 0, y: -7, duration: wb.exitDuration, ease: 'power1.in' }, wb.exitAt);
-  timeline.fromTo(results, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: wr.built - wr.from, ease: 'power1.out', immediateRender: false }, wr.from);
-  timeline.to(results, { autoAlpha: 0, y: -7, duration: wr.exitDuration, ease: 'power1.in' }, wr.exitAt);
-
-  timeline.fromTo(
-    qa(root, '[data-perf-web-pillar]'),
-    { autoAlpha: 0, y: 5 },
-    { autoAlpha: 1, y: 0, duration: 0.012, stagger: 0.003, ease: 'power1.out', immediateRender: false },
-    0.236
-  );
-  timeline.fromTo(
-    qa(root, '[data-perf-web-benefit]'),
-    { autoAlpha: 0, y: 6 },
-    { autoAlpha: 1, y: 0, duration: 0.012, stagger: 0.003, ease: 'power1.out', immediateRender: false },
-    0.376
-  );
-  timeline.fromTo(
-    qa(root, '[data-perf-web-result]'),
-    { autoAlpha: 0, y: 5 },
-    { autoAlpha: 1, y: 0, duration: 0.012, stagger: 0.003, ease: 'power1.out', immediateRender: false },
-    0.521
-  );
+  addMiniWeb(timeline, root, ADAPTIVE_BEAT_MAP.miniweb, {
+    cursor: tier === 'balanced',
+    detail: tier === 'balanced',
+  });
 
   timeline.to(cloudLogo, { autoAlpha: 0, scale: 0.86, duration: 0.016, ease: 'power1.in' }, 0.79);
   timeline.to(completeLogo, { autoAlpha: 1, scale: 1, duration: 0.022, ease: 'back.out(1.35)' }, 0.797);
@@ -769,7 +729,6 @@ function buildMotionTimeline(
         stage.dataset.beat = String(beat.n);
         root.dataset.performanceBeat = beat.id;
       }
-      setMiniwebAccessibility(root, self.progress);
       setEasterPointerWindows(root, self.progress);
       const nextCopy = Object.entries(COPY_WINDOWS).find(([, [from, to]]) =>
         self.progress >= from + 0.012 && self.progress < to - 0.004

@@ -3,10 +3,10 @@ import FloatingHeader from '../components/hero/FloatingHeader.astro';
 import ServiceInterestTracker from '../components/contact/ServiceInterestTracker.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import Base from '../layouts/Base.astro';
-import { createServiceSchema } from '../lib/seo';
+import { createBreadcrumbSchema, createServiceSchema } from '../lib/seo';
 
 const contactHref = '/contacto?interes=branding';
-const seoDescription = 'Creamos identidades visuales coherentes para negocios y empresas, preparadas para funcionar con claridad tanto en entornos digitales como físicos.';
+const seoDescription = 'Identidad visual y branding para negocios de Ávila y Toledo: logotipo, colores, tipografías y aplicaciones listas para redes, web, rótulos y papelería.';
 const serviceSchema = createServiceSchema(
   Astro.site ?? new URL(Astro.url.origin),
   '/branding',
@@ -14,6 +14,7 @@ const serviceSchema = createServiceSchema(
   seoDescription,
   'Branding, identidad visual y aplicaciones de marca',
 );
+const breadcrumbSchema = createBreadcrumbSchema(Astro.site ?? new URL(Astro.url.origin), [{ name: 'Branding', path: '/branding' }]);
 
 const headerNav = [
   { label: 'Servicios', href: '/servicios' },
@@ -78,10 +79,10 @@ const benefitIconPaths: Record<string, string> = {
 ---
 
 <Base
-  title="Branding e Identidad Visual para Negocios | Altaria Lights"
+  title="Branding e Identidad Visual en Ávila y Toledo | Altaria Lights"
   description={seoDescription}
   canonical="/branding"
-  schema={serviceSchema}
+  schema={[serviceSchema, breadcrumbSchema]}
 >
   <ServiceInterestTracker interest="branding" />
   <FloatingHeader alwaysVisible brandHref="/" nav={headerNav} cta={{ label: 'Hablemos', href: contactHref }} />

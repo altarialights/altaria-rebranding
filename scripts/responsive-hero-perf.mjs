@@ -112,7 +112,7 @@ for (const item of cases) {
   }));
   const responsiveAssets = requestUrls.filter((url) => url.includes('/media/hero-responsive/optimized/'));
   const forbiddenDesktop = requestUrls.filter((url) =>
-    /hero-full|hero-balanced|hero-lite|hero-tier-bootstrap|performance-hero-timeline|reel-poster\.jpg|reel-mobile\.mp4/.test(url),
+    /hero-full|hero-balanced|hero-lite|hero-tier-bootstrap|performance-hero-timeline|reel-poster\.jpg|reel-mobile\.mp4|hero-reels\//.test(url),
   );
 
   results.push({

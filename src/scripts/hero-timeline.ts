@@ -29,6 +29,8 @@ import { beats, beatsFull } from '../data/hero';
 import { skyLife } from './sky-life';
 import { sunSignature } from './sun-signature';
 import { initFullTabletSwatches } from './full-tablet-swatches';
+import { applyHeroReel } from '../data/hero-reels';
+import { addMiniWeb, setMiniWebStill } from './embedded-web-timeline';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -215,14 +217,19 @@ const TABLET_CUE = {
 } as const;
 
 /** Stable/readable phases inside the open laptop, expressed in master time. */
+/* One unit = 1vh of the 1560vh desktop travel. The miniature site is a
+   page that scrolls: hero, then "lo que hace por ti", then the shop
+   card that a cursor configures and orders. Each stop holds for over 100vh. */
 const WEB_MINI = {
   start: fullAt(BASE_LAPTOP_CUE.done),
-  impactEnd: fullAt(BASE_LAPTOP_CUE.done) + 100 / 1560,
-  transitionOneEnd: fullAt(BASE_LAPTOP_CUE.done) + 140 / 1560,
-  benefitsBuildEnd: fullAt(BASE_LAPTOP_CUE.done) + 240 / 1560,
-  benefitsHoldEnd: fullAt(BASE_LAPTOP_CUE.done) + 340 / 1560,
-  transitionTwoEnd: fullAt(BASE_LAPTOP_CUE.done) + 380 / 1560,
-  resultsBuildEnd: fullAt(BASE_LAPTOP_CUE.done) + 440 / 1560,
+  heroIn: fullAt(BASE_LAPTOP_CUE.done) - fullDuration(0.025),
+  heroBuilt: fullAt(BASE_LAPTOP_CUE.done) + 14 / 1560,
+  toFeatures: fullAt(BASE_LAPTOP_CUE.done) + 130 / 1560,
+  featuresSettled: fullAt(BASE_LAPTOP_CUE.done) + 175 / 1560,
+  toBooking: fullAt(BASE_LAPTOP_CUE.done) + 300 / 1560,
+  bookingSettled: fullAt(BASE_LAPTOP_CUE.done) + 345 / 1560,
+  interactionFrom: fullAt(BASE_LAPTOP_CUE.done) + 375 / 1560,
+  interactionTo: fullAt(BASE_LAPTOP_CUE.done) + 520 / 1560,
   end: fullSeamRight - 2 / 1560,
 } as const;
 
@@ -783,6 +790,8 @@ interface Reel {
 
 function reelController(): Reel {
   const video = q<HTMLVideoElement>('[data-reel]');
+  // One of the four marketing reels, picked per load, before anything buffers.
+  if (video) applyHeroReel(video, 'full');
   let armed = false;
   let label = 'sin cargar';
   let wantsPlayback = false;
@@ -900,147 +909,27 @@ function deferredFlowImage(): { load(): void; update(p: number): void } {
 type Mode = 'full' | 'compact';
 
 /**
- * The three-screen demonstration inside the laptop. It is choreography
- * on the existing master timeline — never a nested scroller or a second
- * timeline. All movement is transform/opacity and therefore reversible.
+ * The miniature website inside the laptop: one page that scrolls, built
+ * on the master timeline (never a nested scroller or a second timeline).
+ * See embedded-web-timeline.ts.
  */
 function buildEmbeddedWeb(tl: gsap.core.Timeline): void {
-  const impact = '[data-web-scene="impact"]';
-  const benefits = '[data-web-scene="benefits"]';
-  const results = '[data-web-scene="results"]';
-
-  gsap.set('[data-web-experience]', { opacity: 1 });
-  gsap.set('[data-web-demo-chrome]', { opacity: 1 });
-  gsap.set(impact, { opacity: 1, yPercent: 0 });
-  gsap.set(benefits, { opacity: 0, yPercent: 8 });
-  gsap.set(results, { opacity: 0, yPercent: 8 });
-  gsap.set('[data-web-impact-copy], [data-web-impact-visual], [data-web-pillar]', {
-    opacity: 0,
-    y: 10,
-  });
-  gsap.set(`${benefits} [data-web-scene-title], ${benefits} [data-web-scene-sub]`, {
-    opacity: 0,
-    y: 8,
-  });
-  gsap.set('[data-web-benefit]', { opacity: 0, y: 10, scale: 0.97 });
-  gsap.set(`${results} [data-web-scene-title], ${results} [data-web-scene-sub]`, {
-    opacity: 0,
-    y: 8,
-  });
-  gsap.set('[data-web-metric]', { opacity: 0, y: 9, scale: 0.975 });
-  gsap.set('[data-web-chart]', { opacity: 0, scaleY: 0.68, transformOrigin: '50% 100%' });
-
-  /* The first screen resolves as the lid completes, then stays completely
-     still for 100vh of useful scroll. */
-  const impactIn = WEB_MINI.start - fullDuration(0.025);
-  tl.to(
-    '[data-web-impact-copy]',
-    { opacity: 1, y: 0, duration: fullDuration(0.022), ease: 'power3.out' },
-    impactIn
-  )
-    .to(
-      '[data-web-impact-visual]',
-      { opacity: 1, y: 0, duration: fullDuration(0.025), ease: 'power3.out' },
-      impactIn + fullDuration(0.006)
-    )
-    .to(
-      '[data-web-pillar]',
-      {
-        opacity: 1,
-        y: 0,
-        duration: fullDuration(0.012),
-        stagger: fullDuration(0.004),
-        ease: 'power2.out',
-      },
-      impactIn + fullDuration(0.012)
-    );
-
-  const transitionOne = WEB_MINI.transitionOneEnd - WEB_MINI.impactEnd;
-  tl.to(
-    impact,
-    { opacity: 0, yPercent: -8, duration: transitionOne, ease: 'power2.inOut' },
-    WEB_MINI.impactEnd
-  ).to(
-    benefits,
-    { opacity: 1, yPercent: 0, duration: transitionOne, ease: 'power2.inOut' },
-    WEB_MINI.impactEnd
-  );
-
-  /* Screen two builds, card by card, then has its own 100vh static hold. */
-  tl.to(
-    `${benefits} [data-web-scene-title], ${benefits} [data-web-scene-sub]`,
+  const laptop = q<HTMLElement>('[data-obj="laptop"]');
+  if (!laptop) return;
+  addMiniWeb(
+    tl,
+    laptop,
     {
-      opacity: 1,
-      y: 0,
-      duration: 16 / 1560,
-      stagger: 7 / 1560,
-      ease: 'power2.out',
+      heroIn: WEB_MINI.heroIn,
+      heroBuilt: WEB_MINI.heroBuilt,
+      toFeatures: WEB_MINI.toFeatures,
+      featuresSettled: WEB_MINI.featuresSettled,
+      toBooking: WEB_MINI.toBooking,
+      bookingSettled: WEB_MINI.bookingSettled,
+      interactionFrom: WEB_MINI.interactionFrom,
+      interactionTo: WEB_MINI.interactionTo,
     },
-    WEB_MINI.impactEnd + 22 / 1560
-  ).to(
-    '[data-web-benefit]',
-    {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 18 / 1560,
-      stagger: 18 / 1560,
-      ease: 'power3.out',
-    },
-    WEB_MINI.transitionOneEnd + 20 / 1560
-  );
-
-  const transitionTwo = WEB_MINI.transitionTwoEnd - WEB_MINI.benefitsHoldEnd;
-  tl.to(
-    `${benefits} [data-web-scene-title], ${benefits} [data-web-scene-sub]`,
-    { opacity: 0, y: -8, duration: 16 / 1560, ease: 'power2.in' },
-    WEB_MINI.benefitsHoldEnd
-  )
-    .to(
-      benefits,
-      { opacity: 0, yPercent: -8, duration: transitionTwo, ease: 'power2.inOut' },
-      WEB_MINI.benefitsHoldEnd
-    )
-    .to(
-      results,
-      { opacity: 1, yPercent: 0, duration: transitionTwo, ease: 'power2.inOut' },
-      WEB_MINI.benefitsHoldEnd
-    )
-    .to(
-      `${results} [data-web-scene-title], ${results} [data-web-scene-sub]`,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 16 / 1560,
-        stagger: 7 / 1560,
-        ease: 'power2.out',
-      },
-      WEB_MINI.benefitsHoldEnd + 24 / 1560
-    );
-
-  /* Qualitative modules only: no invented figures. Once built, the
-     results screen holds for ~160vh before the laptop is allowed to go. */
-  tl.to(
-    '[data-web-metric]',
-    {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 13 / 1560,
-      stagger: 12 / 1560,
-      ease: 'power3.out',
-    },
-    WEB_MINI.transitionTwoEnd + 8 / 1560
-  ).to(
-    '[data-web-chart]',
-    {
-      opacity: 1,
-      scaleY: 1,
-      duration: 12 / 1560,
-      stagger: 10 / 1560,
-      ease: 'power2.out',
-    },
-    WEB_MINI.transitionTwoEnd + 16 / 1560
+    { cursor: true, detail: true }
   );
 }
 
@@ -1235,14 +1124,23 @@ function buildTimeline(mode: Mode, onRender: (p: number) => void): gsap.core.Tim
      The offsets are functions of the live layout, so `invalidateOnRefresh`
      re-derives them and the choreography survives a resize. */
   const cluster = q<HTMLElement>('[data-flow-cluster]');
+  // left/top ARE the card centre (it is translated by −50 % on both axes).
   const radial = (el: HTMLElement, axis: 'x' | 'y'): number => {
     if (!cluster) return 0;
     const cw = cluster.clientWidth;
     const ch = cluster.clientHeight;
     return axis === 'x'
-      ? -(el.offsetLeft + el.offsetWidth / 2 - cw / 2) * 0.44
-      : -(el.offsetTop + el.offsetHeight / 2 - ch / 2) * 0.44;
+      ? -(el.offsetLeft - cw / 2) * 0.44
+      : -(el.offsetTop - ch / 2) * 0.44;
   };
+
+  /* The cards are centre-anchored with translate(-50%, -50%) in CSS, but
+     the moment GSAP writes x/y it rebuilds the whole transform from its
+     own parse of that matrix — which came out as (0, 0), (-50%, 0) or
+     (0, -50%) depending on the viewport, so cards landed half a card off
+     their slot and onto the business and each other. GSAP owns the
+     centring explicitly instead. */
+  gsap.set('[data-flow-node]', { xPercent: -50, yPercent: -50 });
 
   ['contenido', 'marca', 'web', 'software', 'contacto'].forEach((id, i) => {
     const card = q<HTMLElement>(`[data-flow-node="${id}"]`);
@@ -2042,23 +1940,15 @@ function buildReduced(): void {
   gsap.set('[data-ui-line]', { strokeDashoffset: 0 });
   /* Reduced motion shows the closing composition as a still, so the cards
      are visible from the start and must be usable from the start. */
-  gsap.set('[data-flow-node]', { opacity: 1 });
+  gsap.set('[data-flow-node]', { opacity: 1, xPercent: -50, yPercent: -50, x: 0, y: 0 });
   for (const el of document.querySelectorAll<HTMLElement>('[data-flow-node]')) el.inert = false;
   gsap.set('[data-flow-aura]', { opacity: 1, scale: 1 });
   gsap.set('[data-flow-core]', { opacity: 1, scale: 1, y: 0 });
   gsap.set('[data-flow-orbit], [data-flow-point]', { opacity: 1 });
   /* No internal sequence for reduced motion: show the useful conclusion
      as one stable, fully legible screen. */
-  gsap.set('[data-web-experience], [data-web-demo-chrome]', { opacity: 1 });
-  gsap.set('[data-web-scene="impact"], [data-web-scene="benefits"]', {
-    opacity: 0,
-    yPercent: 0,
-  });
-  gsap.set('[data-web-scene="results"]', { opacity: 1, yPercent: 0 });
-  gsap.set(
-    '[data-web-scene="results"] [data-web-scene-title], [data-web-scene="results"] [data-web-scene-sub], [data-web-metric], [data-web-chart]',
-    { opacity: 1, x: 0, y: 0, scale: 1, scaleY: 1 }
-  );
+  const reducedLaptop = q<HTMLElement>('[data-obj="laptop"]');
+  if (reducedLaptop) setMiniWebStill(reducedLaptop);
   gsap.set('[data-header-capsule]', { opacity: 1, y: 0, scale: 1 });
   gsap.set('[data-intro-text]', { opacity: 0 });
   gsap.set('[data-intro-cue]', { opacity: 0 });
@@ -2190,11 +2080,11 @@ function initDebug(getState: () => HudState): void {
     if (q('[data-web-experience]')) {
       const screen = !full
         ? 'estática'
-        : p < WEB_MINI.impactEnd
-          ? 'impacto'
-          : p < WEB_MINI.benefitsHoldEnd
-            ? 'beneficios'
-            : 'resultados';
+        : p < WEB_MINI.toFeatures
+          ? 'portada'
+          : p < WEB_MINI.toBooking
+            ? 'servicios'
+            : 'tienda';
       set('[data-hud-dz]', `miniweb · ${screen}`);
     }
 
@@ -2314,21 +2204,6 @@ function renderSurfaceLifecycle(full: boolean): {
         ['[data-obj="monitor"]', Math.max(0, MONITOR_CUE.a - safety), MONITOR_CUE.outTo + 2 / 1560],
         ['[data-obj="tablet"]', Math.max(0, TABLET_CUE.a - safety), TABLET_CUE.outTo + 2 / 1560],
         ['[data-obj="flow"]', Math.max(0, fullAt(0.786) - safety), 1],
-        [
-          '[data-web-scene="impact"]',
-          Math.max(0, WEB_MINI.start - safety),
-          WEB_MINI.transitionOneEnd + 8 / 1560,
-        ],
-        [
-          '[data-web-scene="benefits"]',
-          WEB_MINI.impactEnd - 8 / 1560,
-          WEB_MINI.transitionTwoEnd + 8 / 1560,
-        ],
-        [
-          '[data-web-scene="results"]',
-          WEB_MINI.benefitsHoldEnd - 8 / 1560,
-          LAPTOP_CUE.outTo + 2 / 1560,
-        ],
       ]
     : [
         ['[data-intro]', 0, 0.128],

@@ -1,0 +1,200 @@
+/*
+ * Nubes de los heros de las páginas interiores
+ * (servicios, desarrollo web, marketing, software, branding, contacto y
+ * el caso De Zamorano).
+ *
+ * POR QUÉ EXISTE
+ * Cada página tenía el texto en posición absoluta dentro de una caja de
+ * proporción fija, con su propio porcentaje de ancho y su transform en
+ * cada punto de corte. Texto y nube escalaban con reglas distintas, así
+ * que en muchas anchuras el botón, la nota de precio o el subtítulo se
+ * salían de la silueta.
+ *
+ * CÓMO FUNCIONA AHORA
+ * El bloque de texto va en flujo y manda. La nube se dibuja ALREDEDOR de
+ * él: sus porcentajes de top/height salen del alto del bloque y los de
+ * left/width de su ancho, así que el texto ocupa siempre el 21–79 % del
+ * ancho y el 29–78 % del alto de la silueta. En ese rectángulo todos los
+ * puntos del borde caen dentro de los lóbulos con margen (medido con las
+ * elipses reales de las tres variantes: valor implícito ≤ 0,67).
+ * Mida lo que mida la pantalla y el texto, nada puede sobresalir.
+ *
+ * Los !important son deliberados: sustituyen la geometría que cada página
+ * repetía en sus puntos de corte. Solo tocan posición y tamaño; colores,
+ * tipografía y animaciones de entrada siguen siendo de cada página.
+ */
+
+:root body :is(
+  .services-hero__cloud,
+  .web-hero__cloud,
+  .marketing-hero__cloud,
+  .software-hero__cloud,
+  .branding-hero__cloud,
+  .contact-hero__cloud,
+  .dz-hero__cloud
+) {
+  position: relative !important;
+  isolation: isolate;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  flex: none !important;
+  /* Aire para lo que la silueta añade por arriba y por abajo. */
+  margin-block: clamp(64px, 8vw, 150px) clamp(48px, 5.5vw, 110px) !important;
+  /* La nube sobresale un tercio del bloque por la izquierda: se compensa
+     para que su borde quede en el margen de la página y no fuera. */
+  margin-inline: max(0px, calc(min(12vw, 190px) - 4vw)) auto !important;
+}
+
+:root body :is(
+  .services-hero__cloud,
+  .web-hero__cloud,
+  .marketing-hero__cloud,
+  .software-hero__cloud,
+  .branding-hero__cloud,
+  .contact-hero__cloud,
+  .dz-hero__cloud
+) > svg {
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: auto !important;
+  top: -59.2% !important;
+  left: -36.2% !important;
+  width: 172.4% !important;
+  height: 204.1% !important;
+  max-width: none !important;
+  transform: none !important;
+}
+
+:root body :is(
+  .services-hero__copy,
+  .web-hero__copy,
+  .marketing-hero__copy,
+  .software-hero__copy,
+  .branding-hero__copy,
+  .contact-hero__copy,
+  .dz-hero__copy
+) {
+  position: relative !important;
+  inset: auto !important;
+  width: max-content !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+/* El bloque mide lo que su elemento más ancho: el titular, en renglones
+   fijos, y el texto corrido, que tiene un tope de medida. Así ningún
+   renglón puede ser más ancho que el bloque y salirse de la nube. */
+:root body :is(
+  .services-hero__copy,
+  .web-hero__copy,
+  .marketing-hero__copy,
+  .software-hero__copy,
+  .branding-hero__copy,
+  .contact-hero__copy,
+  .dz-hero__copy
+) > :not(h1, h2) {
+  max-width: min(34vw, 31em);
+}
+
+/* Un titular sin renglones fijos se estiraría en una sola línea. */
+:root body :is(
+  .services-hero__copy,
+  .web-hero__copy,
+  .marketing-hero__copy,
+  .software-hero__copy,
+  .branding-hero__copy,
+  .contact-hero__copy,
+  .dz-hero__copy
+) > :is(h1, h2) {
+  max-width: min(40vw, 12.5em);
+}
+
+/* Tablet: una columna, nube centrada. */
+@media (max-width: 1019px) {
+  :root body :is(
+    .services-hero__cloud,
+    .web-hero__cloud,
+    .marketing-hero__cloud,
+    .software-hero__cloud,
+    .branding-hero__cloud,
+    .contact-hero__cloud,
+    .dz-hero__cloud
+  ) {
+    margin-inline: auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+
+  :root body :is(
+    .services-hero__copy,
+    .web-hero__copy,
+    .marketing-hero__copy,
+    .software-hero__copy,
+    .branding-hero__copy,
+    .contact-hero__copy,
+    .dz-hero__copy
+  ) {
+    max-width: none !important;
+  }
+
+  :root body :is(
+    .services-hero__copy,
+    .web-hero__copy,
+    .marketing-hero__copy,
+    .software-hero__copy,
+    .branding-hero__copy,
+    .contact-hero__copy,
+    .dz-hero__copy
+  ) > :not(h1, h2) {
+    max-width: min(60vw, 31em);
+  }
+}
+
+/* Móvil: el bloque usa casi todo el ancho y la nube, más ancha que la
+   pantalla, se lee como un banco de nubes (la sección recorta). */
+@media (max-width: 699px) {
+  :root body :is(
+    .services-hero__cloud,
+    .web-hero__cloud,
+    .marketing-hero__cloud,
+    .software-hero__cloud,
+    .branding-hero__cloud,
+    .contact-hero__cloud,
+    .dz-hero__cloud
+  ) {
+    width: 100% !important;
+    margin-block: 72px 56px !important;
+  }
+
+  :root body :is(
+    .services-hero__copy,
+    .web-hero__copy,
+    .marketing-hero__copy,
+    .software-hero__copy,
+    .branding-hero__copy,
+    .contact-hero__copy,
+    .dz-hero__copy
+  ) {
+    width: auto !important;
+    max-width: none !important;
+    padding-inline: clamp(8px, 4vw, 20px) !important;
+  }
+
+  :root body :is(
+    .services-hero__copy,
+    .web-hero__copy,
+    .marketing-hero__copy,
+    .software-hero__copy,
+    .branding-hero__copy,
+    .contact-hero__copy,
+    .dz-hero__copy
+  ) > * {
+    max-width: none;
+  }
+}

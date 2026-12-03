@@ -1,5 +1,6 @@
 ---
 import { socialBeat } from '../../../data/hero';
+import { defaultHeroReel } from '../../../data/hero-reels';
 
 interface Props {
   tier: 'balanced' | 'lite';
@@ -7,8 +8,8 @@ interface Props {
 
 const { tier } = Astro.props;
 const reel = tier === 'lite'
-  ? { src: '/media/performance/lite/reel-altaria-320x568.mp4', width: 320, height: 568 }
-  : { src: '/media/performance/balanced/reel-altaria-360x640.mp4', width: 360, height: 640 };
+  ? { src: defaultHeroReel.lite, width: 320, height: 568 }
+  : { src: defaultHeroReel.balanced, width: 360, height: 640 };
 ---
 
 <figure
@@ -22,7 +23,7 @@ const reel = tier === 'lite'
       <video
         data-perf-reel
         src={reel.src}
-        poster="/media/reel-poster.jpg"
+        poster={defaultHeroReel.poster}
         width={reel.width}
         height={reel.height}
         muted
@@ -125,6 +126,15 @@ const reel = tier === 'lite'
     .perf-phone {
       top: 15%;
       width: clamp(178px, 16vw, 210px);
+    }
+  }
+
+  /* Height cap: widths here follow vw, so on a wide, short screen
+     (1920×600, 2560×700) the device grew taller than the viewport. The
+     cap matches the 16:9 proportion, so normal screens are untouched. */
+  @media (min-width: 1020px) {
+    .perf-phone {
+      max-width: 30vh;
     }
   }
 </style>

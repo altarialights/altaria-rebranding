@@ -400,4 +400,13 @@ const swatches = ['#016ffc', '#2b81d4', '#0f2c56', '#ffffff'] as const;
       width: clamp(395px, 37vw, 450px);
     }
   }
+
+  /* Height cap: widths here follow vw, so on a wide, short screen
+     (1920×600, 2560×700) the device grew taller than the viewport. The
+     cap matches the 16:9 proportion, so normal screens are untouched. */
+  @media (min-width: 1020px) {
+    .perf-tablet {
+      max-width: 58vh;
+    }
+  }
 </style>

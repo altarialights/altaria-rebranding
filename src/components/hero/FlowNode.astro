@@ -108,6 +108,11 @@ const icons: Record<string, string> = {
   .card {
     position: absolute;
     width: 24%;
+    /* The WHOLE card scales with the ring (cqi of .flow), not just its
+       words: preview, padding and type are all em. A card sized in px on a
+       ring sized in vw is what made them collide on small rings and with
+       the business in the middle. One proportion, every viewport. */
+    font-size: clamp(11px, 2.3cqi, 17px);
     z-index: 5;
     display: flex;
     flex-direction: column;
@@ -298,14 +303,14 @@ const icons: Record<string, string> = {
   }
 
   .card strong {
-    font-size: var(--step-0);
+    font-size: 1.14em;
     font-weight: 650;
     letter-spacing: -0.015em;
     color: var(--ink);
   }
 
   .card em {
-    font-size: var(--step--1);
+    font-size: 0.94em;
     font-style: normal;
     line-height: 1.3;
     color: var(--ink-faint);
@@ -335,37 +340,39 @@ const icons: Record<string, string> = {
       0 30px 56px -22px rgba(120, 90, 30, 0.5);
   }
 
-  /* Placement — a TRUE circle, not an ellipse.
+  /* Slots derived from the business, not from a circle.
      ---------------------------------------------------------------
-     Five cards at 72° apart, starting at twelve o'clock and going
-     clockwise in the order the hero showed the services. The vertical
-     percentages are divided by the box's aspect ratio, because `top: %`
-     resolves against height and `left: %` against width: using the same
-     number for both would lay them out on an ellipse and the circle
-     would only be a circle on one viewport.
+     Measured on the image's opaque pixels, the business occupies
+     x 0.30–0.72 and y 0.31–0.66 of the ring width (W). A card is 0.24W
+     wide and at most 0.236W tall (the whole card is em on a cqi font, so
+     these proportions hold at every viewport). Each slot keeps ≥ 0.015W
+     of air to the business and to its neighbours:
 
-     Nothing is drawn between them. v9 wired them together with a blue
-     curve and the composition lost its calm — the ring now comes from
-     where the cards ARE and from the order they arrive in, which is the
-     more confident version of the same idea. */
+       contenido  above it   centre y 0.165W  → bottom 0.283W
+       contacto   left of it centre x 0.155W  → right 0.275W
+       marca      right of it centre x 0.855W → left 0.735W
+       software / web below it  centre y 0.788W → top 0.670W
+
+     top: % resolves against the height (0.911W), hence the division.
+     review/flowprobe.mjs checks these boxes on every target viewport. */
   .card--contenido {
-    left: 50.00%;
-    top: 14.33%;
+    left: 50%;
+    top: 18.11%;
   }
   .card--marca {
-    left: 80.91%;
-    top: 38.98%;
+    left: 85.5%;
+    top: 39.52%;
   }
   .card--web {
-    left: 69.10%;
-    top: 78.86%;
+    left: 67.5%;
+    top: 86.5%;
   }
   .card--software {
-    left: 30.90%;
-    top: 78.86%;
+    left: 32.5%;
+    top: 86.5%;
   }
   .card--contacto {
-    left: 19.09%;
-    top: 38.98%;
+    left: 15.5%;
+    top: 39.52%;
   }
 </style>

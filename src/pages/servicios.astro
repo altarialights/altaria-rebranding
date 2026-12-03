@@ -3,10 +3,11 @@ import FloatingHeader from '../components/hero/FloatingHeader.astro';
 import ServiceInterestTracker from '../components/contact/ServiceInterestTracker.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import Base from '../layouts/Base.astro';
-import { createServiceSchema } from '../lib/seo';
+import { createBreadcrumbSchema, createServiceSchema } from '../lib/seo';
+import { deliverableIconPath, deZamoranoHighlights, deZamoranoSummary, deZamoranoTestimonial } from '../data/de-zamorano';
 
 const contactHref = '/contacto?interes=servicios';
-const seoDescription = 'Conectamos desarrollo web, marketing digital, software a medida y branding para mejorar la presencia, captación y operaciones de tu negocio.';
+const seoDescription = 'Reels, diseño web, software a medida y branding para negocios de Ávila y Toledo. Un mismo estudio para que tu contenido, tu web y tus procesos vayan conectados.';
 const serviceSchema = createServiceSchema(
   Astro.site ?? new URL(Astro.url.origin),
   '/servicios',
@@ -14,6 +15,7 @@ const serviceSchema = createServiceSchema(
   seoDescription,
   'Desarrollo web, marketing digital, software a medida y branding',
 );
+const breadcrumbSchema = createBreadcrumbSchema(Astro.site ?? new URL(Astro.url.origin), [{ name: 'Servicios', path: '/servicios' }]);
 
 const services = [
   {
@@ -68,19 +70,14 @@ const headerNav = [
   { label: 'Proceso', href: '/#como-funciona' },
 ] as const;
 
-const results = [
-  { value: '+132%', label: 'Más reservas directas', icon: 'calendar' },
-  { value: '+58%', label: 'Mejor imagen de marca', icon: 'star' },
-  { value: '+41%', label: 'Más confianza del usuario', icon: 'shield' },
-  { value: '+62%', label: 'Reservas online en 3 meses', icon: 'chart' },
-] as const;
+const results = deZamoranoHighlights;
 ---
 
 <Base
-  title="Servicios Digitales para Negocios | Altaria Lights"
+  title="Servicios Digitales para Negocios en Ávila y Toledo | Altaria Lights"
   description={seoDescription}
   canonical="/servicios"
-  schema={serviceSchema}
+  schema={[serviceSchema, breadcrumbSchema]}
 >
   <ServiceInterestTracker interest="servicios" />
   <FloatingHeader
@@ -104,37 +101,28 @@ const results = [
           <svg viewBox="0 0 900 650" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="services-cloud-fill" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="620">
-                <stop offset="0" stop-color="#ffffff" />
-                <stop offset="0.55" stop-color="#fafdff" />
+                <stop offset="0" stop-color="#fff" />
+                <stop offset=".55" stop-color="#fafdff" />
                 <stop offset="1" stop-color="#e6f1fa" />
               </linearGradient>
               <radialGradient id="services-cloud-sheen" gradientUnits="userSpaceOnUse" cx="315" cy="168" r="315">
-                <stop offset="0" stop-color="#fffdf5" stop-opacity="0.78" />
-                <stop offset="1" stop-color="#fffdf5" stop-opacity="0" />
+                <stop offset="0" stop-color="#fff" stop-opacity=".88" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
               </radialGradient>
-              <filter id="services-cloud-soft" x="-14%" y="-18%" width="128%" height="136%">
-                <feGaussianBlur stdDeviation="3" />
-              </filter>
-              <filter id="services-cloud-shadow" x="-22%" y="-36%" width="144%" height="172%">
-                <feGaussianBlur stdDeviation="18" />
-              </filter>
             </defs>
-            <g fill="#386e9a" fill-opacity="0.16" filter="url(#services-cloud-shadow)" transform="translate(0 28)">
-              <ellipse cx="450" cy="368" rx="335" ry="205" /><ellipse cx="175" cy="355" rx="112" ry="152" />
-              <ellipse cx="292" cy="252" rx="155" ry="158" /><ellipse cx="460" cy="202" rx="190" ry="178" />
-              <ellipse cx="635" cy="260" rx="166" ry="160" /><ellipse cx="744" cy="364" rx="116" ry="150" />
-              <ellipse cx="300" cy="495" rx="182" ry="116" /><ellipse cx="490" cy="518" rx="220" ry="118" />
-              <ellipse cx="664" cy="486" rx="170" ry="112" />
+            <g fill="url(#services-cloud-fill)">
+              <ellipse cx="450" cy="385" rx="330" ry="200" />
+              <ellipse cx="205" cy="390" rx="180" ry="150" />
+              <ellipse cx="315" cy="255" rx="184" ry="175" />
+              <ellipse cx="485" cy="210" rx="210" ry="190" />
+              <ellipse cx="680" cy="320" rx="205" ry="180" />
+              <ellipse cx="300" cy="500" rx="190" ry="120" />
+              <ellipse cx="495" cy="520" rx="230" ry="122" />
+              <ellipse cx="680" cy="490" rx="178" ry="116" />
             </g>
-            <g fill="url(#services-cloud-fill)" filter="url(#services-cloud-soft)">
-              <ellipse cx="450" cy="368" rx="335" ry="205" /><ellipse cx="175" cy="355" rx="112" ry="152" />
-              <ellipse cx="292" cy="252" rx="155" ry="158" /><ellipse cx="460" cy="202" rx="190" ry="178" />
-              <ellipse cx="635" cy="260" rx="166" ry="160" /><ellipse cx="744" cy="364" rx="116" ry="150" />
-              <ellipse cx="300" cy="495" rx="182" ry="116" /><ellipse cx="490" cy="518" rx="220" ry="118" />
-              <ellipse cx="664" cy="486" rx="170" ry="112" />
-            </g>
-            <g fill="url(#services-cloud-sheen)" filter="url(#services-cloud-soft)">
-              <ellipse cx="305" cy="220" rx="118" ry="92" /><ellipse cx="460" cy="170" rx="145" ry="100" />
+            <g fill="url(#services-cloud-sheen)" opacity=".72">
+              <ellipse cx="305" cy="220" rx="118" ry="92" />
+              <ellipse cx="460" cy="170" rx="145" ry="100" />
             </g>
           </svg>
 
@@ -289,46 +277,24 @@ const results = [
         <header class="services-proof__heading">
           <p class="services-eyebrow">Un caso real</p>
           <h2 id="proof-title">Cuando todo trabaja junto, se nota.</h2>
-          <p>Resultados medidos durante los primeros tres meses del proyecto De Zamorano.</p>
+          <p>De Zamorano, un restaurante de Navaluenga (Ávila), tiene con nosotros {deZamoranoSummary}. Todo conectado.</p>
         </header>
 
         <div class="services-proof__metrics">
           {results.map((result) => (
             <article class="services-metric">
               <span class="services-metric__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  {result.icon === 'calendar' && (
-                    <>
-                      <rect x="4" y="5.5" width="16" height="14" rx="2.5" />
-                      <path d="M8 3.5v4M16 3.5v4M4 10h16M8 14h3M8 17h6" />
-                    </>
-                  )}
-                  {result.icon === 'star' && (
-                    <path d="m12 3 2.7 5.45 6.02.87-4.36 4.25 1.03 6L12 16.75 6.61 19.57l1.03-6-4.36-4.25 6.02-.87L12 3Z" />
-                  )}
-                  {result.icon === 'shield' && (
-                    <>
-                      <path d="M12 3.2 19 6v5.2c0 4.3-2.85 7.85-7 9.6-4.15-1.75-7-5.3-7-9.6V6l7-2.8Z" />
-                      <path d="m8.7 12 2.05 2.05 4.55-4.55" />
-                    </>
-                  )}
-                  {result.icon === 'chart' && (
-                    <>
-                      <path d="M5 20V10M10 20V5M15 20v-8M20 20V3M3 20h19" />
-                      <path d="m5 7 5-4 5 5 5-5" />
-                    </>
-                  )}
-                </svg>
+                <svg viewBox="0 0 24 24"><path d={deliverableIconPath[result.icon]} /></svg>
               </span>
-              <strong>{result.value}</strong>
-              <p>{result.label}</p>
+              <strong>{result.title}</strong>
+              <p>{result.detail}</p>
             </article>
           ))}
         </div>
 
         <div class="services-proof__note">
-          <span aria-hidden="true">✓</span>
-          <p><strong>Resultados medidos. Impacto real.</strong> Datos verificados durante los primeros 3 meses en línea.</p>
+          <span aria-hidden="true">★</span>
+          <p><strong>«{deZamoranoTestimonial.quote}»</strong> {deZamoranoTestimonial.author}, {deZamoranoTestimonial.role.replace(', De Zamorano', ' de De Zamorano')}.</p>
           <a href="/proyectos/de-zamorano">Ver caso real <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -457,6 +423,9 @@ const results = [
     width: 100%;
     height: 100%;
     overflow: visible;
+    /* Same cloud as every other service page: crisp edge, soft drop
+       shadow. It used to be the only one blurred by an SVG filter. */
+    filter: drop-shadow(0 20px 17px rgba(54, 124, 174, 0.22));
   }
 
   .services-hero__copy {
@@ -602,6 +571,8 @@ const results = [
     line-height: 1.02;
     color: #0d3265;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .service-card__copy > p:not(.service-card__eyebrow) {
@@ -639,6 +610,7 @@ const results = [
 
   .service-card__copy > a {
     display: inline-flex;
+    min-height: 44px;
     margin-top: auto;
     padding-top: 24px;
     align-items: center;
@@ -685,6 +657,8 @@ const results = [
     line-height: 1;
     color: #0d3265;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .services-product__copy > p:not(.service-card__eyebrow) {
@@ -723,7 +697,8 @@ const results = [
 
   .services-product__copy > a {
     display: inline-flex;
-    margin-top: 24px;
+    min-height: 44px;
+    margin-top: 12px;
     align-items: center;
     gap: 12px;
     color: #0c4d8d;
@@ -846,11 +821,13 @@ const results = [
     line-height: 1.02;
     color: #0d3265;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .services-system__node p {
     margin-top: 7px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
     color: #577795;
   }
@@ -945,8 +922,8 @@ const results = [
   .services-metric strong {
     display: block;
     margin-top: 13px;
-    font-size: clamp(30px, 3.1vw, 48px);
-    line-height: 1;
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.15;
     color: #0b3268;
   }
 
@@ -988,6 +965,8 @@ const results = [
 
   .services-proof__note a {
     display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     gap: 9px;
     font-weight: 720;
     color: #0c4d8d;
@@ -1094,6 +1073,22 @@ const results = [
     }
   }
 
+  @media (min-width: 1020px) and (max-width: 1199px) {
+    .services-system__node {
+      padding-right: 14px;
+      grid-template-columns: 66px minmax(0, 1fr);
+    }
+
+    .services-system__node img {
+      width: 62px;
+      height: 62px;
+    }
+
+    .services-system__node h3 {
+      font-size: 17px;
+    }
+  }
+
   @media (min-width: 700px) and (max-width: 1019px) {
     .services-hero__cloud > svg {
       transform: translateX(clamp(-28px, -2.5vw, -18px));
@@ -1102,7 +1097,7 @@ const results = [
 
   @media (max-width: 699px) {
     .services-eyebrow {
-      font-size: 10px;
+      font-size: 10.5px;
     }
 
     .services-button {
@@ -1142,14 +1137,14 @@ const results = [
 
     .services-hero__copy > p:last-of-type {
       margin-top: 13px;
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.45;
     }
 
     .services-hero__copy .services-button {
       min-height: 44px;
       margin-top: 16px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     .services-hero__visual {
@@ -1205,7 +1200,7 @@ const results = [
 
     .service-card__copy > p:not(.service-card__eyebrow) {
       margin-top: 9px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .service-card ul {
@@ -1213,7 +1208,7 @@ const results = [
     }
 
     .service-card__copy > a {
-      margin-top: 13px;
+      margin-top: 1px;
       padding-top: 0;
       font-size: 12px;
     }
@@ -1242,7 +1237,7 @@ const results = [
 
     .services-product__copy > p:not(.service-card__eyebrow) {
       margin-top: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .services-product__copy ul {
@@ -1252,7 +1247,7 @@ const results = [
     }
 
     .services-product__copy > a {
-      margin-top: 19px;
+      margin-top: 7px;
       justify-content: center;
     }
 
@@ -1309,11 +1304,11 @@ const results = [
     }
 
     .services-system__node h3 {
-      font-size: 17px;
+      font-size: clamp(14px, 5vw, 17px);
     }
 
     .services-system__node p {
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .services-system__center {
@@ -1363,7 +1358,7 @@ const results = [
     }
 
     .services-metric p {
-      font-size: 11px;
+      font-size: 12.5px;
     }
 
     .services-proof__note {
@@ -1372,7 +1367,22 @@ const results = [
     }
 
     .services-proof__note a {
+      margin-block: -12px;
       grid-column: 2;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .service-card {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+
+    .service-card__asset img {
+      width: 88px;
+    }
+
+    .service-card h3 {
+      font-size: 19px;
     }
   }
 

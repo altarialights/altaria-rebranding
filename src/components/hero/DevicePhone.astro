@@ -1,5 +1,6 @@
 ---
 import { socialBeat } from '../../data/hero';
+import { defaultHeroReel } from '../../data/hero-reels';
 
 /* --------------------------------------------------------------------
  * Rim bevels — the four corner arcs
@@ -144,8 +145,8 @@ for (const [sx, sy] of [
               <div class="phone__screen">
                 <video
                   data-reel
-                  src="/media/reel-altaria.mp4"
-                  poster="/media/reel-poster.jpg"
+                  src={defaultHeroReel.full}
+                  poster={defaultHeroReel.poster}
                   width="720"
                   height="1280"
                   muted
@@ -172,7 +173,7 @@ for (const [sx, sy] of [
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(var(--phone-w-min), var(--phone-w), var(--phone-w-max));
+    width: min(clamp(var(--phone-w-min), var(--phone-w), var(--phone-w-max)), var(--phone-h-cap));
     z-index: 3;
     opacity: 0;
     /* Promoted ONCE, permanently, and only here — above the perspective,
